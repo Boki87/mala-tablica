@@ -1,0 +1,14 @@
+{
+  "name": "mala-tablica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vežbanje tablice množenja i deljenja na srpskom, uz podršku za rad bez interneta.",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "node scripts/build.cjs",
+    "vercel-build": "npm test && npm run build"
+  },
+  "engines": {
+    "node": "26.x"
+  }
+}

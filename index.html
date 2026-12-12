@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#155e58">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mala tablica">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <meta name="description" content="Pet minuta usmenog vežbanja tablice množenja i deljenja. Za roditelje, uz pamćenje grešaka samo u ovom pregledaču.">
+  <title>Mala tablica — pet minuta vežbe</title>
+  <style>
+    :root { color-scheme: light; --ink: #173834; --muted: #5d726e; --teal: #155e58; --teal-dark: #104b46; --mint: #e5f3ed; --line: #dce6e2; --paper: #fff; --red: #a33d38; --red-bg: #fff0ed; --bg: #f3f7f5; --radius: 22px; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.55; }
+    button, select, input { font: inherit; }
+    button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .5; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #cd8a24; outline-offset: 4px; }
+    button { touch-action: manipulation; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.14; font-weight: 720; }
+    h2 { font-size: 1.3rem; letter-spacing: -.025em; }
+    h3 { font-size: 1rem; }
+    .muted { color: var(--muted); }
+    .small { font-size: .875rem; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin: auto; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar-inner { min-height: 90px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brandmark { width: 44px; height: 44px; border-radius: 14px; display: grid; grid-template-columns: 1fr 1fr; place-items: center; padding: 6px; background: var(--teal); color: #fff; font-size: 1rem; font-weight: 700; line-height: 1; transform: rotate(-4deg); }
+    .brand-name { font-size: 1.3rem; font-weight: 750; letter-spacing: -.04em; }
+    .brand-tag { color: var(--muted); font-size: .8125rem; }
+    nav { display: flex; padding: 5px; gap: 4px; background: var(--bg); border-radius: 13px; }
+    .tab { padding: 10px 16px; background: transparent; border: 0; color: var(--muted); border-radius: 9px; font-size: .9375rem; font-weight: 650; white-space: nowrap; }
+    .tab[aria-current="page"] { background: #fff; color: var(--teal); box-shadow: 0 1px 5px #17383412; }
+    .count { display: inline-grid; min-width: 23px; height: 23px; padding: 0 5px; place-items: center; margin-left: 6px; border-radius: 7px; background: #e1ebe5; color: var(--ink); font-size: .8125rem; }
+    main { padding-top: 40px; }
+    .intro { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 30px; }
+    .eyebrow { color: var(--teal); font-size: .75rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 12px; }
+    .intro p { margin-top: 12px; max-width: 590px; color: var(--muted); }
+    .intro-note { padding: 14px 18px; border-left: 2px solid #9bc3b0; max-width: 220px; font-size: .875rem; color: var(--muted); }
+    .intro-note strong { color: var(--ink); display: block; margin-bottom: 3px; }
+    .workspace { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 5px 20px #17383404; }
+    .setup { padding: 26px; }
+    .section-label { display: block; font-weight: 650; font-size: .9375rem; margin-bottom: 10px; }
+    fieldset { border: 0; margin: 24px 0 0; padding: 0; min-width: 0; }
+    legend { padding: 0; }
+    .mode-picker { display: flex; flex-direction: column; gap: 7px; }
+    .mode-option { position: relative; }
+    .mode-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .mode-option span { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 11px; padding: 10px 13px; font-size: .9375rem; }
+    .mode-option b { display: inline-grid; place-items: center; min-width: 30px; white-space: nowrap; color: var(--muted); font-size: 1.2rem; }
+    .mode-option input:checked + span { background: var(--mint); border-color: #9fc8b6; font-weight: 650; color: var(--teal); }
+    .mode-option input:focus-visible + span, .table-option input:focus-visible + span { outline: 3px solid #cd8a24; outline-offset: 3px; }
+    .mode-option input:disabled { cursor: not-allowed; }
+    .tables { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .table-option { position: relative; }
+    .table-option input { position: absolute; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .table-option span { display: grid; place-items: center; height: 42px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .table-option input:checked + span { color: #fff; border-color: var(--teal); background: var(--teal); font-weight: 650; }
+    .select-all { display: flex; justify-content: space-between; margin-top: 8px; }
+    .link-button { padding: 3px 0; border: 0; background: none; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; font-size: .875rem; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 650; line-height: 1.4; }
+    .btn:hover:not(:disabled) { background: #f1f6f3; }
+    .btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn.primary:hover:not(:disabled) { background: var(--teal-dark); }
+    .btn.danger { background: var(--red-bg); color: var(--red); border-color: #f0cdc6; }
+    .btn.danger:hover:not(:disabled) { background: #fbe2dc; }
+    .btn.quiet { border-color: transparent; background: transparent; color: var(--muted); }
+    .full { width: 100%; }
+    .start { margin-top: 22px; }
+    .selection-info { margin-top: 12px; font-size: .8125rem; color: var(--muted); text-align: center; min-height: 20px; }
+    .selection-error { margin-top: 8px; color: var(--red); font-size: .875rem; }
+    .setup-note { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
+    .practice-card { min-height: 550px; overflow: hidden; }
+    .ready { display: flex; min-height: 550px; padding: 45px 40px 30px; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .math-tiles { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; }
+    .math-tile { display: grid; place-items: center; width: 66px; height: 76px; background: var(--mint); border-radius: 17px; font-size: 2.5rem; font-weight: 650; }
+    .math-tile:first-child { transform: rotate(-10deg) translateY(4px); }
+    .math-tile:nth-child(2) { width: 48px; height: 58px; background: #fff0d8; font-size: 1.75rem; color: #95651a; transform: rotate(5deg) translateY(-13px); }
+    .math-tile:last-child { background: #e6edfb; color: #51629b; transform: rotate(9deg) translateY(3px); }
+    .ready h2 { font-size: 1.65rem; letter-spacing: -.035em; }
+    .ready > p { max-width: 360px; margin-top: 12px; color: var(--muted); }
+    .steps { display: flex; gap: 26px; justify-content: center; margin-top: 35px; padding-top: 25px; border-top: 1px solid var(--line); width: 100%; color: var(--muted); font-size: .875rem; }
+    .steps span { max-width: 125px; }
+    .steps strong { display: block; margin-bottom: 4px; color: var(--ink); }
+    .ready-foot { margin-top: 25px; font-size: .8125rem; color: var(--muted); }
+    .session-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 28px 18px; }
+    .session-type { font-size: .875rem; color: var(--muted); }
+    .timer { font-size: 1.9rem; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1.15; font-weight: 700; }
+    .timer.ending { color: var(--red); }
+    .timer-block { display: flex; align-items: center; gap: 13px; }
+    .timer-label { font-size: .75rem; color: var(--muted); }
+    .progress { height: 4px; background: #eef2ef; }
+    .progress-fill { height: 100%; width: 100%; background: #67a587; transition: width .3s linear; }
+    .question-area { padding: 26px 28px 10px; text-align: center; }
+    .task-label { font-size: .875rem; color: var(--muted); }
+    .equation { font-size: clamp(2.9rem, 5.9vw, 4.9rem); line-height: 1.35; letter-spacing: -.055em; font-weight: 700; margin: 18px 0 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .answer { color: var(--teal); }
+    .answer.concealed { color: #9baea3; }
+    .reveal { min-width: 175px; }
+    .learner-picker { display: flex; gap: 8px; }
+    .learner-picker .mode-option { flex: 1; }
+    .learner-picker .mode-option span { justify-content: center; padding: 12px 8px; }
+    .child-answer-form { max-width: 370px; margin: 0 auto; text-align: left; }
+    .child-answer-row { display: flex; gap: 10px; }
+    .child-answer-row input { width: 100%; min-width: 0; min-height: 54px; padding: 8px 14px; border: 2px solid #a8cbbb; border-radius: 11px; color: var(--ink); background: #fff; font-size: 1.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+    .child-feedback { min-height: 28px; margin: 16px 0 8px; font-weight: 650; }
+    .child-feedback.success { color: var(--teal); }
+    .child-help { max-width: 470px; margin: 14px auto; padding: 16px 18px; background: #edf5f1; border: 1px solid #cee0d5; border-radius: 13px; text-align: left; }
+    .child-help h3 { margin-bottom: 6px; }
+    .child-help p { line-height: 1.7; }
+    .child-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    .child-rule { margin: 12px 0 16px; font-size: .8125rem; color: var(--muted); }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; max-width: 300px; margin: 14px auto 0; }
+    .keypad button { min-height: 44px; font-size: 1.25rem; padding: 6px; }
+    .keypad .key-action { font-size: .875rem; }
+    .child-nudge { margin: 12px auto; max-width: 470px; padding: 12px 16px; border: 1px solid #e8d4a6; border-radius: 12px; background: #fff5df; color: #72521d; text-align: left; font-size: .9375rem; }
+    .child-nudge .link-button { color: #72521d; margin-left: 10px; }
+    .lock-note { color: var(--muted); font-size: .8125rem; margin-top: 14px; }
+    .pin-field { display: grid; gap: 6px; margin-top: 16px; font-weight: 650; }
+    .pin-field input { min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: #fff; font-size: 1.2rem; letter-spacing: .2em; }
+    body.child-session .equation { margin: 10px 0; font-size: clamp(2.7rem, 5vw, 4rem); }
+    body.child-session .question-area { padding-top: 18px; }
+    #parent-access { white-space: nowrap; }
+    @media (max-width: 720px) { #parent-access { margin-left: auto; order: 1; min-height: 38px; padding: 8px 12px; } .topbar nav { order: 2; } .child-feedback { margin-top: 12px; } }
+    .hint { font-size: .8125rem; color: var(--muted); margin: 11px 0 22px; }
+    kbd { font: inherit; font-size: .75rem; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--muted); }
+    .grading { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 0 28px; }
+    .grading .btn { flex-direction: column; gap: 4px; min-height: 74px; font-size: 1rem; }
+    .grading kbd { background: transparent; border-color: currentColor; color: inherit; opacity: .7; }
+    .feedback-row { min-height: 63px; margin: 14px 28px 0; display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: .8125rem; color: var(--muted); }
+    .session-bottom { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; background: #fafcfb; border-top: 1px solid var(--line); }
+    .live-counts { display: flex; flex-wrap: wrap; gap: 8px 15px; font-size: .875rem; color: var(--muted); }
+    .live-counts strong { color: var(--ink); }
+    .pause-banner { background: #fff3dc; color: #7c5518; border-bottom: 1px solid #f0dfbc; padding: 14px 24px; text-align: center; }
+    .target-note { padding: 10px 24px; background: #edf5f1; font-size: .8125rem; color: var(--teal); text-align: center; }
+    .summary { padding: 34px; }
+    .summary .seal { width: 52px; height: 52px; display: grid; place-items: center; color: var(--teal); background: var(--mint); border-radius: 50%; font-size: 1.6rem; margin-bottom: 18px; }
+    .summary h2 { font-size: 1.8rem; }
+    .summary > p { margin-top: 8px; }
+    .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 13px; margin: 25px 0; padding: 17px 0; }
+    .summary-stat { padding: 0 12px; text-align: center; border-right: 1px solid var(--line); }
+    .summary-stat:last-child { border: 0; }
+    .summary-stat strong { font-size: 1.8rem; font-weight: 700; display: block; line-height: 1.25; }
+    .summary-stat span { color: var(--muted); font-size: .8125rem; }
+    .summary-problems { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
+    .problem-chip { padding: 6px 11px; border-radius: 8px; background: var(--red-bg); color: var(--red); font-size: .875rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .practice-tip { display: flex; gap: 14px; padding: 20px 24px; margin-top: 20px; border: 1px solid var(--line); border-radius: 15px; color: var(--muted); font-size: .875rem; }
+    .practice-tip strong { color: var(--ink); }
+    .tip-icon { color: var(--teal); font-size: 1.3rem; line-height: 1.4; }
+    .review-intro { margin-bottom: 26px; }
+    .review-intro p { margin-top: 12px; max-width: 700px; }
+    .review-toolbar { display: flex; gap: 20px; align-items: end; flex-wrap: wrap; padding: 24px; border-bottom: 1px solid var(--line); }
+    .filter { display: grid; gap: 6px; font-size: .875rem; font-weight: 650; }
+    select { min-height: 43px; padding: 8px 36px 8px 12px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 9px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%235d726e' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+    .check-label { display: flex; gap: 8px; align-items: center; font-size: .875rem; color: var(--muted); min-height: 43px; }
+    input[type="checkbox"] { accent-color: var(--teal); width: 19px; height: 19px; flex-shrink: 0; }
+    .table-option input { width: 100%; height: 100%; }
+    .review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 18px 24px; }
+    .review-actions .muted { margin-left: auto; }
+    .table-scroll { overflow: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    th { font-size: .8125rem; font-weight: 650; color: var(--muted); background: #f7faf8; }
+    th, td { padding: 14px 18px; border-top: 1px solid var(--line); }
+    th:first-child, td:first-child { padding-right: 0; padding-left: 24px; width: 48px; }
+    td { font-size: .9375rem; }
+    .task-cell { font-size: 1.125rem; font-weight: 650; }
+    .task-cell small { display: block; font-size: .75rem; color: var(--muted); font-weight: 400; }
+    .status-tag { display: inline-block; padding: 4px 8px; border-radius: 7px; background: #fff1dd; color: #82591b; font-size: .8125rem; }
+    .status-tag.mastered { color: var(--teal); background: var(--mint); }
+    .empty { padding: 60px 24px; text-align: center; }
+    .empty .empty-icon { font-size: 2.3rem; color: #7aab91; margin-bottom: 12px; }
+    .empty p { max-width: 420px; margin: 9px auto 0; color: var(--muted); }
+    .review-explanation { padding: 20px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+    .review-pause { margin-bottom: 20px; border: 1px solid #f0dfbc; border-radius: 12px; }
+    .storage-notice { margin-top: 18px; border: 1px solid #f0dfbc; background: #fff3dc; border-radius: 12px; padding: 14px 18px; color: #7c5518; font-size: .875rem; }
+    .pwa-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 12px 16px; background: var(--mint); border: 1px solid var(--line); border-radius: 12px; font-size: .875rem; }
+    .pwa-panel p { flex: 1 1 220px; }
+    body.session-running .pwa-panel { display: none; }
+    #install-dialog ol { padding-left: 22px; }
+    #install-dialog li { margin-top: 8px; }
+    #install-dialog .btn { margin-top: 16px; }
+    footer { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; padding: 30px 0; margin-top: 16px; font-size: .8125rem; color: var(--muted); }
+    footer details { max-width: 590px; }
+    footer summary { cursor: pointer; color: var(--ink); font-weight: 650; font-size: .875rem; }
+    footer details p { margin-top: 10px; }
+    .footer-tools { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 9px; }
+    .footer-tools .link-button { font-size: .8125rem; }
+    .privacy { text-align: right; }
+    .privacy strong { color: var(--teal); font-weight: 650; }
+    dialog { border: 1px solid var(--line); border-radius: 20px; padding: 28px; max-width: 460px; width: calc(100% - 32px); color: var(--ink); box-shadow: 0 24px 70px #17383440; }
+    dialog::backdrop { background: #102f2a66; }
+    dialog p { color: var(--muted); margin-top: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 920px) { .workspace { grid-template-columns: 285px minmax(0, 1fr); gap: 18px; } .setup { padding: 22px; } .intro-note { display: none; } .session-head { padding: 20px; } .grading { padding: 0 20px; gap: 7px; } .session-bottom { padding: 18px 20px; gap: 10px; } .live-counts { gap: 8px; font-size: .8125rem; } .steps { gap: 15px; } }
+    @media (max-width: 720px) { .shell { width: calc(100% - 32px); } .topbar-inner { min-height: 118px; flex-wrap: wrap; gap: 12px; padding: 16px 0 10px; } .brandmark { width: 38px; height: 38px; border-radius: 12px; } .brand-name { font-size: 1.2rem; } nav { width: 100%; } .tab { flex: 1; padding: 8px 10px; } main { padding-top: 25px; } .intro { margin-bottom: 22px; } .intro p { font-size: .9375rem; } .workspace { grid-template-columns: 1fr; } .setup { padding: 22px; } fieldset { margin-top: 20px; } .mode-picker { flex-direction: row; } .mode-option { flex: 1; } .mode-option span { justify-content: center; flex-direction: column; gap: 0; padding: 9px 6px; font-size: .875rem; } .tables { grid-template-columns: repeat(10, 1fr); gap: 5px; } .table-option span { height: 40px; } .setup-note { display: none; } .practice-card, .ready { min-height: 400px; } .ready { padding: 35px 22px; } .ready h2 { font-size: 1.4rem; } .math-tiles { margin-bottom: 24px; } .steps { margin-top: 25px; padding-top: 20px; } body.session-running .setup, body.session-running .intro, body.session-running .practice-tip { display: none; } body.session-running main { padding-top: 18px; } .equation { font-size: clamp(2.6rem, 10vw, 4.5rem); } .question-area { padding: 24px 16px 8px; } .grading { padding: 0 16px; } .grading .btn { padding: 10px 7px; font-size: .9375rem; } .feedback-row { margin: 14px 16px 0; align-items: start; } .session-bottom { flex-wrap: wrap; } .hint kbd, .grading kbd { display: none; } .hint { margin-bottom: 18px; } .review-toolbar, .review-actions { padding: 18px; gap: 12px; } .review-actions .btn { flex: 1 1 180px; } .review-actions .muted { margin-left: 0; } .summary { padding: 25px 20px; } .summary h2 { font-size: 1.6rem; } .summary-stats { margin: 22px 0; } .summary-stat { padding: 0 6px; } .summary-stat strong { font-size: 1.5rem; } .summary .actions .btn { flex: 1 1 160px; } .privacy { text-align: left; } .review-intro h1 { font-size: 2rem; } }
+    @media (max-width: 720px) { .keyboard-hint { display: none; } .mode-option span { height: 100%; } }
+    @media (max-width: 380px) { .tables { grid-template-columns: repeat(5, 1fr); } .session-head { padding: 16px; gap: 8px; } .timer-block { gap: 8px; } .timer { font-size: 1.7rem; } .session-head .btn { padding: 8px 10px; } .live-counts { gap: 12px; } .equation { font-size: 2.6rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+    @media print { body { background: #fff; } nav, .setup, footer, .review-toolbar, .review-actions, td:first-child, th:first-child, td:last-child, th:last-child { display: none; } .shell { width: 100%; } .card { border: 0; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><div class="brandmark" aria-hidden="true"><span>×</span><span>÷</span><span>=</span><span>?</span></div><div><div class="brand-name">Mala tablica</div><div class="brand-tag">Veliki pomaci, po malo.</div></div></div>
+      <nav aria-label="Glavna navigacija"><button class="tab" id="practice-tab" aria-current="page">Vežbanje</button><button class="tab" id="review-tab">Pregled grešaka <span class="count" id="weak-count">0</span></button></nav>
+      <button class="btn" id="parent-access">Roditelj</button>
+    </div>
+  </header>
+  <div class="shell"><p id="storage-notice" class="storage-notice" role="status" hidden></p></div>
+  <div class="shell"><aside class="pwa-panel" aria-label="Instalacija aplikacije"><p id="pwa-status" role="status">Dodajte aplikaciju na početni ekran telefona.</p><button class="btn" id="install-app">Instaliraj aplikaciju</button></aside></div>
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <h2 id="install-title">Mala tablica na telefonu</h2>
+    <p id="install-context"></p>
+    <ol>
+      <li><strong>Android:</strong> otvorite u Chrome-u, pa u meniju ⋮ izaberite „Instaliraj aplikaciju” ili „Dodaj na početni ekran”.</li>
+      <li><strong>iPhone / iPad:</strong> otvorite u Safari-ju, dodirnite „Podeli”, pa „Dodaj na početni ekran”. Ako se pojavi opcija „Otvori kao veb-aplikaciju”, uključite je.</li>
+    </ol>
+    <p>Posle prvog uspešnog učitavanja aplikacija radi i bez interneta. Rezultati i PIN ostaju na tom uređaju. Pre prelaska sa pregledača na instaliranu aplikaciju sačuvajte kopiju rezultata; po potrebi je učitajte u aplikaciji.</p>
+    <button class="btn" id="native-install" hidden>Instaliraj</button>
+    <form method="dialog"><button class="btn">Zatvori</button></form>
+  </dialog>
+  <main class="shell">
+    <section id="practice-view" aria-label="Vežbanje tablice">
+      <div class="intro"><div><div class="eyebrow">Množenje i deljenje · tablice 1–10</div><h1>Malo vežbe.<br>Više sigurnosti.</h1><p id="intro-description">Vi čitate zadatak, dete odgovara naglas. Zabeležite kako je prošlo — za pet minuta ste gotovi.</p></div><div class="intro-note"><strong>Bez žurbe i pritiska.</strong>Sat je tu da vežba ostane kratka. Slobodno napravite pauzu.</div></div>
+      <div class="workspace">
+        <aside class="card setup" aria-labelledby="setup-title">
+          <h2 id="setup-title">Šta danas vežbamo?</h2>
+          <p class="lock-note" id="parent-lock-note"></p><button class="link-button" id="manage-pin">Podesi roditeljski PIN</button>
+          <fieldset id="mode-fieldset"><legend class="section-label">Režim vežbanja</legend><div class="learner-picker">
+            <label class="mode-option"><input type="radio" name="mode" value="parent" checked><span>Roditeljski</span></label>
+            <label class="mode-option"><input type="radio" name="mode" value="child"><span>Dečji</span></label>
+          </div></fieldset>
+          <fieldset id="operation-fieldset"><legend class="section-label">Vrsta zadataka</legend><div class="mode-picker">
+            <label class="mode-option"><input type="radio" name="operation" value="multiply"><span><b aria-hidden="true">×</b>Množenje</span></label>
+            <label class="mode-option"><input type="radio" name="operation" value="divide"><span><b aria-hidden="true">÷</b>Deljenje</span></label>
+            <label class="mode-option"><input type="radio" name="operation" value="mixed" checked><span><b aria-hidden="true">× ÷</b>Mešano</span></label>
+          </div></fieldset>
+          <fieldset id="tables-fieldset"><legend class="section-label">Izaberite tablice</legend><div class="tables" id="tables"></div><div class="select-all"><button class="link-button" id="all-tables">Izaberi sve</button><button class="link-button" id="no-tables">Poništi izbor</button></div></fieldset>
+          <p class="small muted" style="margin-top:12px">Izbor važi za oba činioca. Kod deljenja birate delilac i rezultat: za 7 i 8 dobijate i 56 ÷ 7 = 8.</p>
+          <fieldset id="reminder-fieldset"><legend class="section-label">Podsetnik u dečjem režimu</legend><label class="filter">Bez pokušaja ili pomoći<select id="nudge-seconds"><option value="30">30 sekundi</option><option value="45" selected>45 sekundi</option><option value="60">60 sekundi</option><option value="90">90 sekundi</option><option value="0">Isključen</option></select></label><label class="check-label"><input type="checkbox" id="nudge-sound">Blagi zvučni signal</label></fieldset>
+          <button class="btn primary full start" id="start-button">Započni 5 minuta</button>
+          <p class="selection-info" id="selection-info"></p><p class="selection-error" id="selection-error" role="alert" hidden>Izaberite bar jednu tablicu.</p>
+          <p class="setup-note">Greške pamtimo po konkretnom zadatku i vraćamo ih posle nekoliko drugih pitanja.</p>
+        </aside>
+        <div>
+          <section class="card practice-card" aria-label="Zadatak i rezultati">
+            <div class="ready" id="ready-panel"><div class="math-tiles" aria-hidden="true"><span class="math-tile">7</span><span class="math-tile">×</span><span class="math-tile">8</span></div><h2>Pet minuta, samo za vežbu.</h2><p id="ready-description">Izaberite tablice i započnite. Svaki put stiže jedno pitanje, a odgovor otkrivate kada želite.</p><div class="steps" id="ready-steps"><span><strong>Pročitajte</strong>jedan zadatak</span><span><strong>Saslušajte</strong>detetov odgovor</span><span><strong>Zabeležite</strong>kako je prošlo</span></div><div class="ready-foot" id="ready-foot">Nema upisivanja odgovora. Samo razgovor i malo vežbe.</div></div>
+            <div id="session-panel" hidden>
+              <div id="pause-banner" class="pause-banner" role="status" hidden>Vežba je pauzirana. Nastavite kada budete spremni.</div>
+              <div class="session-head"><div><h2 id="session-heading">Vaših 5 minuta</h2><div class="session-type" id="session-type"></div></div><div class="timer-block"><div><div class="timer-label">Preostalo</div><div class="timer" id="timer" role="timer" aria-label="Preostalo vreme">5:00</div></div><button class="btn" id="pause-button">Pauza</button></div></div>
+              <div class="progress" id="time-progress" role="progressbar" aria-label="Preostalo vreme za vežbu" aria-valuemin="0" aria-valuemax="300" aria-valuenow="300"><div class="progress-fill" id="progress-fill"></div></div>
+              <p class="target-note" id="target-note" hidden></p>
+              <div class="question-area"><p class="task-label" id="task-label"></p><div class="equation" aria-live="polite" aria-atomic="true"><span id="expression"></span> = <span class="answer concealed" id="answer">?</span></div><div id="parent-question-controls"><button class="btn reveal" id="reveal-button" aria-expanded="false">Prikaži odgovor</button><p class="hint">Najpre sačekajte odgovor naglas. <span class="keyboard-hint"><kbd>Space</kbd> otkriva rešenje.</span></p></div>
+                <div id="child-question-controls" hidden>
+                  <form class="child-answer-form" id="child-answer-form" novalidate><label class="section-label" for="child-answer">Tvoj odgovor</label><div class="child-answer-row"><input id="child-answer" type="text" inputmode="none" readonly maxlength="3" autocomplete="off" aria-describedby="child-input-error child-rule"><button class="btn primary" type="submit" id="child-check">Proveri</button></div><div class="keypad" id="child-keypad" role="group" aria-label="Tastatura za odgovor"></div><p class="selection-error" id="child-input-error" role="alert" hidden></p></form>
+                  <div class="child-nudge" id="child-nudge" role="status" aria-live="polite" hidden>Polako, imaš vremena. Ako zapneš, klikni „Treba mi pomoć”.<button class="link-button" type="button" id="dismiss-nudge">U redu</button></div>
+                  <p class="child-feedback" id="child-feedback" role="status" aria-live="polite"></p>
+                  <div class="child-help" id="child-help-panel" hidden><h3 id="child-help-title">Mali trag</h3><p id="child-help-text"></p></div>
+                  <div class="child-actions"><button class="btn" id="child-help-button" type="button">Treba mi pomoć</button><button class="btn primary" id="child-next" type="button" hidden>Sledeći zadatak</button></div>
+                  <p class="child-rule" id="child-rule">Računa se samostalan prvi pokušaj. Za teže zadatke tu je pomoć.</p>
+                </div>
+              </div>
+              <div class="grading" id="parent-grading"><button class="btn primary" id="correct-button">Tačno <kbd>1</kbd></button><button class="btn danger" id="wrong-button">Pogrešno <kbd>2</kbd></button><button class="btn" id="skip-button">Preskoči <kbd>3</kbd></button></div>
+              <div class="feedback-row" id="parent-feedback"><p id="grade-feedback" role="status" aria-live="polite">Odgovor možete oceniti i bez otkrivanja.</p><button class="link-button" id="undo-button" disabled>Vrati prethodno</button></div>
+              <div class="session-bottom"><div class="live-counts"><span><strong id="live-correct">0</strong> <span id="live-correct-label">tačno</span></span><span><strong id="live-wrong">0</strong> pogrešno</span><span id="live-skip-count"><strong id="live-skip">0</strong> preskočeno</span><span id="live-help-count" hidden><strong id="live-help">0</strong> uz pomoć</span></div><button class="link-button" id="finish-button">Završi vežbu</button></div>
+            </div>
+            <div class="summary" id="summary-panel" hidden><div class="seal" aria-hidden="true">✓</div><h2 id="summary-title" tabindex="-1">Vežba je završena.</h2><p class="muted" id="summary-description"></p><div class="summary-stats"><div class="summary-stat"><strong id="summary-correct">0</strong><span id="summary-correct-label">tačnih odgovora</span></div><div class="summary-stat"><strong id="summary-accuracy">—</strong><span id="summary-accuracy-label">tačnost bez preskakanja</span></div><div class="summary-stat"><strong id="summary-time">5:00</strong><span>vreme vežbanja</span></div></div><p class="small muted" id="summary-counts"></p><div id="summary-errors" style="margin-top:22px" hidden><h3>Ovome ćemo se još vratiti</h3><div class="summary-problems" id="summary-problems"></div><button class="btn" id="retry-errors">Vežbaj ove zadatke</button></div><p class="muted" id="summary-encouragement" style="margin-top:20px"></p><div class="actions"><button class="btn primary" id="again-button">Još jedna vežba</button><button class="btn" id="summary-review">Pregled svih grešaka</button></div></div>
+          </section>
+          <div class="practice-tip"><span class="tip-icon" aria-hidden="true">✳</span><p><strong>Greška je putokaz.</strong> <span id="practice-tip-text">Recite tačan odgovor i nastavite. Zadatak će se vratiti posle nekoliko drugih — da dete pokuša ponovo, iz sećanja.</span></p></div>
+        </div>
+      </div>
+    </section>
+    <section id="review-view" aria-labelledby="review-title" hidden>
+      <div class="review-intro"><div class="eyebrow">Mali podsetnik za sledeću vežbu</div><h1 id="review-title">Gde još vežbamo?</h1><p class="muted">Ovde su zadaci sa greškama, preskakanjima i pomoći pre odgovora. Izaberite nekoliko za ciljanu vežbu ili ponovite sve slabe zadatke iz ovog pregleda.</p></div>
+      <div class="pause-banner review-pause" id="review-paused" hidden>Tekuća vežba je pauzirana. <button class="link-button" id="back-to-session">Vrati se na vežbu</button></div>
+      <div class="card">
+        <div class="review-toolbar"><label class="filter">Vrsta zadataka<select id="review-operation"><option value="mixed">Množenje i deljenje</option><option value="multiply">Množenje</option><option value="divide">Deljenje</option></select></label><label class="filter">Tablica<select id="review-table"><option value="all">Sve tablice</option></select></label><label class="check-label"><input id="show-mastered" type="checkbox">Prikaži i uvežbane</label></div>
+        <div class="review-actions"><button class="btn primary" id="practice-weak">Vežbaj slabe zadatke</button><button class="btn" id="practice-selected" disabled>Vežbaj izabrane (0)</button><span class="muted small" id="review-count"></span></div>
+        <div id="review-empty" class="empty"><div class="empty-icon" aria-hidden="true">✳</div><h2 id="empty-title">Još nema zadataka za ponavljanje.</h2><p id="empty-description">Započnite kratku vežbu. Ovde će se pojaviti ono što treba još malo uvežbati.</p><button class="btn" id="empty-start" style="margin-top:20px">Idi na vežbanje</button></div>
+        <div class="table-scroll" id="review-table-wrap" hidden><table><caption class="sr-only">Rezultati po konkretnom zadatku</caption><thead><tr><th><input type="checkbox" id="select-visible" aria-label="Izaberi sve prikazane zadatke"></th><th scope="col">Zadatak</th><th scope="col">Pogrešno</th><th scope="col">Tačno</th><th scope="col">Preskočeno</th><th scope="col">Pomoć pre odgovora</th><th scope="col">Napredak</th><th scope="col"><span class="sr-only">Vežbaj zadatak</span></th></tr></thead><tbody id="review-rows"></tbody></table></div>
+        <p class="review-explanation">Posle greške, preskakanja ili pomoći pre odgovora zadatak ostaje za vežbu dok ne bude samostalno tačno rešen 3 puta uzastopno. Ispravke posle pomoći ne popravljaju prvi rezultat. Izbori u ovom pregledu važe za ciljanu vežbu; podešavanja redovne vežbe ostaju sačuvana.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"><div><details><summary>Kako radi ponavljanje?</summary>
+    <p>U redovnoj vežbi slabi zadaci dobijaju prednost. Posle greške sledi bar 3 druga pitanja, a posle tačnog odgovora razmak raste. Ako izaberete mali broj zadataka, razmak se prilagođava tom broju.</p>
+    <p>Za naredne dane pamti se termin ponavljanja: posle tačnog odgovora za 1, 3, 7, 14, pa 30 dana. Ako vežbate ranije, mogu se pojaviti i ti zadaci. Ciljana vežba koristi samo izabrane zadatke.</p>
+    <p>Za množenje se 7 × 8 i 8 × 7 pamte odvojeno. U dečjem režimu pauza, raniji izlazak i roditeljska podešavanja traže PIN. Osvežavanje nastavlja istu dečju sesiju sa istim prvim pokušajem i preostalim vremenom. Svaka ocena i stanje dečje sesije čuvaju se zajedno.</p>
+    <p>Prečice u roditeljskom režimu: <kbd>Space</kbd> odgovor, <kbd>1</kbd> tačno, <kbd>2</kbd> pogrešno, <kbd>3</kbd> preskoči, <kbd>P</kbd> pauza. Tačnost ne uključuje preskočene zadatke.</p>
+    <p>U dečjem režimu odgovor se unosi numeričkom tastaturom u aplikaciji ili fizičkom tastaturom. <kbd>Enter</kbd> u polju za odgovor proverava unos. Računa se samo prvi pokušaj. Pomoć pre odgovora beleži se posebno; ispravke ne menjaju prvi rezultat. Blagi podsetnik ne daje ocenu niti otkriva rešenje.</p>
+  </details><div class="footer-tools"><button class="link-button" id="export-button">Sačuvaj kopiju rezultata</button><button class="link-button" id="import-button">Učitaj kopiju</button><button class="link-button" id="reset-button">Obriši rezultate</button></div><input type="file" id="import-file" accept="application/json,.json" hidden><p id="data-message" role="status" class="small" style="margin-top:8px"></p></div><div class="privacy"><strong>Vaši rezultati ostaju kod vas.</strong><br>Bez naloga · bez reklama · radi bez interneta<br>Podaci se čuvaju samo u ovom pregledaču.</div></footer>
+  <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="actions"><button class="btn" id="dialog-cancel">Otkaži</button><button class="btn danger" id="dialog-confirm">Potvrdi</button></div></dialog>
+  <dialog id="pin-dialog" aria-labelledby="pin-title" aria-describedby="pin-description"><form id="pin-form" novalidate><h2 id="pin-title">Roditeljski PIN</h2><p id="pin-description"></p><label class="pin-field" id="current-pin-field">PIN<input id="current-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label><div id="new-pin-fields"><label class="pin-field">Novi PIN (4–6 cifara)<input id="new-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label><label class="pin-field">Ponovite novi PIN<input id="confirm-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label></div><p id="pin-error" class="selection-error" role="alert"></p><div class="actions"><button class="btn" type="button" id="pin-cancel">Otkaži</button><button class="btn primary" type="submit" id="pin-submit">Otključaj</button></div></form></dialog>
+  <noscript><p class="shell storage-notice">Za ovu aplikaciju je potrebno da omogućite JavaScript u pregledaču.</p></noscript>
+  <script id="tablica-core">
+    (() => {
+      'use strict';
+      const DAY = 86400000;
+      const SESSION_MS = 300000;
+      const OPERATIONS = ['multiply', 'divide', 'mixed'];
+      const DEFAULT_SETTINGS = { mode: 'parent', operation: 'mixed', tables: Array.from({ length: 10 }, (_, index) => index + 1), nudgeSeconds: 45, nudgeSound: false };
+      function problemFromId(id) {
+        const match = typeof id === 'string' && /^([md]):(10|[1-9]):(10|[1-9])$/.exec(id);
+        if (!match) return null;
+        const operation = match[1] === 'm' ? 'multiply' : 'divide';
+        const table = Number(match[2]);
+        const factor = Number(match[3]);
+        const left = operation === 'multiply' ? table : table * factor;
+        const right = operation === 'multiply' ? factor : table;
+        const answer = operation === 'multiply' ? table * factor : factor;
+        const expression = `${left} ${operation === 'multiply' ? '×' : '÷'} ${right}`;
+        return { id, operation, table, factor, left, right, answer, expression };
+      }
+      function makePool(settings) {
+        const prefixes = settings.operation === 'mixed' ? ['m', 'd'] : [settings.operation === 'multiply' ? 'm' : 'd'];
+        return prefixes.flatMap(prefix => settings.tables.flatMap(table => settings.tables.map(factor => `${prefix}:${table}:${factor}`)));
+      }
+      function isWeak(record) {
+        return Boolean(record && (record.wrong > 0 || record.skipped > 0 || record.helped > 0) && record.streak < 3);
+      }
+      function gradeRecord(previous, outcome, now) {
+        if (!['correct', 'wrong', 'skip', 'help'].includes(outcome)) throw new Error('Nepoznata ocena.');
+        const record = { correct: 0, wrong: 0, skipped: 0, helped: 0, streak: 0, lastAt: 0, dueAt: 0, lastOutcome: null, ...previous };
+        record.lastAt = now;
+        record.lastOutcome = outcome;
+        if (outcome === 'correct') {
+          record.correct += 1;
+          record.streak += 1;
+          record.dueAt = now + [1, 3, 7, 14, 30][Math.min(record.streak - 1, 4)] * DAY;
+        } else if (outcome === 'wrong') {
+          record.wrong += 1;
+          record.streak = 0;
+          record.dueAt = now;
+        } else {
+          if (outcome === 'help') record.helped += 1;
+          else record.skipped += 1;
+          record.streak = 0;
+          record.dueAt = now;
+        }
+        return record;
+      }
+      function nextProblem(pool, records, history, now, random = Math.random) {
+        if (!pool.length) return null;
+        const lastSeen = new Map();
+        history.forEach((entry, index) => lastSeen.set(entry.id, index));
+        const rows = pool.map(id => {
+          const record = records[id];
+          const lastIndex = lastSeen.has(id) ? lastSeen.get(id) : -1;
+          const desiredGap = record && ['wrong', 'skip', 'help'].includes(record.lastOutcome) ? 3 : isWeak(record) ? 5 + Math.max(0, record.streak - 1) * 3 : 8;
+          const gap = Math.min(desiredGap, pool.length - 1);
+          const eligible = lastIndex < 0 || history.length - lastIndex - 1 >= gap;
+          return { id, record, lastIndex, eligible };
+        });
+        let candidates = rows.filter(row => row.eligible);
+        if (!candidates.length) {
+          const oldest = Math.min(...rows.map(row => row.lastIndex));
+          candidates = rows.filter(row => row.lastIndex === oldest);
+        }
+        const weak = candidates.filter(row => isWeak(row.record) && (row.record.dueAt <= now || row.lastIndex >= 0));
+        if (weak.length && history.length % 3 !== 2) candidates = weak;
+        const weighted = candidates.map(row => ({ ...row, weight: !row.record ? 4 : isWeak(row.record) && (row.record.dueAt <= now || row.lastIndex >= 0) ? 6 : row.record.dueAt <= now ? 3 : .4 }));
+        let point = Math.max(0, Math.min(.999999, random())) * weighted.reduce((total, row) => total + row.weight, 0);
+        for (const row of weighted) {
+          point -= row.weight;
+          if (point < 0) return row.id;
+        }
+        return weighted[weighted.length - 1].id;
+      }
+      function validRecord(record) {
+        if (!record || typeof record !== 'object') return false;
+        const counters = ['correct', 'wrong', 'skipped', 'streak'];
+        const helped = record.helped === undefined ? 0 : record.helped;
+        return [...counters.map(key => record[key]), helped].every(value => Number.isSafeInteger(value) && value >= 0 && value <= 10000000)
+          && record.streak <= record.correct
+          && record.correct + record.wrong + record.skipped + helped > 0
+          && ['correct', 'wrong', 'skip', 'help'].includes(record.lastOutcome)
+          && (record.lastOutcome !== 'correct' || record.streak >= 1)
+          && (record.lastOutcome === 'correct' || record.streak === 0)
+          && (record.lastOutcome !== 'correct' || record.correct > 0)
+          && (record.lastOutcome !== 'wrong' || record.wrong > 0)
+          && (record.lastOutcome !== 'skip' || record.skipped > 0)
+          && (record.lastOutcome !== 'help' || helped > 0)
+          && ['lastAt', 'dueAt'].every(key => Number.isSafeInteger(record[key]) && record[key] >= 0 && record[key] <= 8640000000000000);
+      }
+      function normalizeData(input) {
+        if (!input || input.version !== 1 || !input.records || typeof input.records !== 'object' || Array.isArray(input.records)) throw new Error('Kopija nije u podržanom formatu.');
+        const records = {};
+        const entries = Object.entries(input.records);
+        if (entries.length > 200) throw new Error('Kopija ima previše zadataka.');
+        for (const [id, record] of entries) {
+          if (!problemFromId(id) || !validRecord(record)) throw new Error('Kopija sadrži neispravne rezultate.');
+          records[id] = { ...Object.fromEntries(['correct', 'wrong', 'skipped', 'streak', 'lastAt', 'dueAt', 'lastOutcome'].map(key => [key, record[key]])), helped: record.helped === undefined ? 0 : record.helped };
+        }
+        const settings = input.settings;
+        if (!settings || !OPERATIONS.includes(settings.operation) || !Array.isArray(settings.tables) || settings.tables.length > 10 || settings.tables.some(table => !Number.isInteger(table) || table < 1 || table > 10)) throw new Error('Podešavanja u kopiji nisu ispravna.');
+        const mode = settings.mode === undefined ? 'parent' : settings.mode;
+        if (!['parent', 'child'].includes(mode)) throw new Error('Režim vežbanja u kopiji nije ispravan.');
+        const nudgeSeconds = settings.nudgeSeconds === undefined ? 45 : settings.nudgeSeconds;
+        const nudgeSound = settings.nudgeSound === undefined ? false : settings.nudgeSound;
+        if (![0, 30, 45, 60, 90].includes(nudgeSeconds) || typeof nudgeSound !== 'boolean') throw new Error('Podešavanja podsetnika nisu ispravna.');
+        return { version: 1, settings: { mode, operation: settings.operation, tables: [...new Set(settings.tables)].sort((first, second) => first - second), nudgeSeconds, nudgeSound }, records };
+      }
+      function sessionCounts(history) {
+        return history.reduce((counts, entry) => { counts[entry.outcome] += 1; return counts; }, { correct: 0, wrong: 0, skip: 0, help: 0 });
+      }
+      function createChildQuestion() {
+        return { attempts: 0, firstOutcome: null, helpLevel: 0, solved: false };
+      }
+      function submitChildAnswer(problem, previous, raw) {
+        if (previous.solved) return { question: previous, outcome: null, error: null };
+        const text = typeof raw === 'string' ? raw.trim() : '';
+        if (!/^\d{1,3}$/.test(text)) return { question: previous, outcome: null, error: 'Upiši ceo broj od 0 do 999, pa klikni „Proveri”.' };
+        const solved = Number(text) === problem.answer;
+        const outcome = previous.firstOutcome ? null : solved ? 'correct' : 'wrong';
+        const attempts = previous.attempts + 1;
+        const question = { ...previous, attempts, firstOutcome: previous.firstOutcome || outcome, solved, helpLevel: solved ? previous.helpLevel : Math.max(previous.helpLevel, attempts >= 2 ? 2 : 1) };
+        return { question, outcome, error: null };
+      }
+      function requestChildHelp(previous) {
+        if (previous.solved) return { question: previous, outcome: null };
+        const outcome = previous.firstOutcome ? null : 'help';
+        return { question: { ...previous, firstOutcome: previous.firstOutcome || outcome, helpLevel: Math.min(2, previous.helpLevel + 1) }, outcome };
+      }
+      function canAdvanceChild(question) {
+        return question.solved || question.helpLevel >= 2;
+      }
+      function childHint(problem, level) {
+        if (level < 1) return '';
+        if (problem.operation === 'divide') {
+          return level === 1 ? `Koji broj pomnožen sa ${problem.right} daje ${problem.left}? Možeš da brojiš po ${problem.right} do ${problem.left}.` : `Deljenje proveravamo množenjem: ${problem.right} × ${problem.answer} = ${problem.left}, pa je ${problem.expression} = ${problem.answer}.`;
+        }
+        if (problem.left === 1 || problem.right === 1) {
+          return level === 1 ? 'Množenje brojem 1 zadržava drugi činilac. Pogledaj koji je to broj u zadatku.' : `${problem.expression} = ${problem.answer}. Kada množiš brojem 1, rezultat je drugi činilac.`;
+        }
+        const firstPart = problem.right > 5 ? 5 : problem.right - 1;
+        const secondPart = problem.right - firstPart;
+        return level === 1 ? `Razloži ${problem.right} na ${firstPart} i ${secondPart}. Izračunaj ${problem.left} × ${firstPart} i ${problem.left} × ${secondPart}, pa saberi proizvode.` : `${problem.expression} = ${problem.left} × ${firstPart} + ${problem.left} × ${secondPart} = ${problem.left * firstPart} + ${problem.left * secondPart} = ${problem.answer}.`;
+      }
+      function remainingTime(session, now) {
+        return Math.max(0, Math.min(SESSION_MS, session.paused ? session.remainingMs : session.deadline - now));
+      }
+      function editDigits(value, key, maxLength = 3) {
+        if (key === 'clear') return '';
+        if (key === 'backspace') return value.slice(0, -1);
+        return /^\d$/.test(key) && value.length < maxLength ? value + key : value;
+      }
+      function shouldNudge(session, remaining, seconds, visible, modalOpen) {
+        return Boolean(session && session.mode === 'child' && !session.paused && remaining > 0 && seconds > 0 && visible && !modalOpen && !session.childQuestion.solved && session.childQuestion.helpLevel < 2 && session.reminder.count < 2 && session.reminder.progressRemaining - remaining >= seconds * 1000);
+      }
+      function validPin(pin) { return typeof pin === 'string' && /^\d{4,6}$/.test(pin); }
+      function normalizePinCredential(value) {
+        if (!value || value.version !== 1 || value.iterations !== 150000 || typeof value.salt !== 'string' || typeof value.hash !== 'string' || !/^[a-f0-9]{32}$/.test(value.salt) || !/^[a-f0-9]{64}$/.test(value.hash)) throw new Error('Sačuvani PIN nije čitljiv.');
+        return { version: 1, iterations: 150000, salt: value.salt, hash: value.hash };
+      }
+      async function pinHash(pin, salt, provider) {
+        if (!provider || !provider.subtle) throw new Error('Ovaj pregledač ne podržava čuvanje PIN-a. Otvorite HTML datoteku direktno ili koristite lokalnu adresu.');
+        const key = await provider.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+        const saltBytes = Uint8Array.from(salt.match(/../g), part => parseInt(part, 16));
+        const bits = await provider.subtle.deriveBits({ name: 'PBKDF2', salt: saltBytes, iterations: 150000, hash: 'SHA-256' }, key, 256);
+        return [...new Uint8Array(bits)].map(value => value.toString(16).padStart(2, '0')).join('');
+      }
+      async function createPinCredential(pin, provider = globalThis.crypto) {
+        if (!validPin(pin)) throw new Error('PIN treba da ima 4 do 6 cifara.');
+        if (!provider || !provider.subtle) throw new Error('Ovaj pregledač ne podržava čuvanje PIN-a.');
+        const salt = [...provider.getRandomValues(new Uint8Array(16))].map(value => value.toString(16).padStart(2, '0')).join('');
+        return { version: 1, iterations: 150000, salt, hash: await pinHash(pin, salt, provider) };
+      }
+      async function verifyPin(pin, credential, provider = globalThis.crypto) {
+        if (!validPin(pin)) return false;
+        const stored = normalizePinCredential(credential);
+        const actual = await pinHash(pin, stored.salt, provider);
+        let difference = 0;
+        for (let index = 0; index < actual.length; index += 1) difference |= actual.charCodeAt(index) ^ stored.hash.charCodeAt(index);
+        return difference === 0;
+      }
+      function failedPinAttempt(security, now) {
+        if (security.lockedUntil > now) return security;
+        const failures = security.failures + 1;
+        return { ...security, failures: failures >= 5 ? 0 : failures, lockedUntil: failures >= 5 ? now + 30000 : 0 };
+      }
+      function normalizeChildSession(value) {
+        if (!value || value.version !== 1 || value.mode !== 'child' || !Array.isArray(value.pool) || !value.pool.length || value.pool.length > 200 || value.pool.some(id => !problemFromId(id)) || new Set(value.pool).size !== value.pool.length || !value.pool.includes(value.currentId)) throw new Error('Sačuvana dečja vežba nije čitljiva.');
+        if (!Array.isArray(value.history) || value.history.length > 5000 || value.history.some(entry => !entry || !value.pool.includes(entry.id) || !['correct', 'wrong', 'help'].includes(entry.outcome))) throw new Error('Sačuvani pokušaji nisu ispravni.');
+        const question = value.childQuestion;
+        if (!question || !Number.isSafeInteger(question.attempts) || question.attempts < 0 || question.attempts > 10000 || ![null, 'correct', 'wrong', 'help'].includes(question.firstOutcome) || ![0, 1, 2].includes(question.helpLevel) || typeof question.solved !== 'boolean') throw new Error('Sačuvani zadatak nije ispravan.');
+        if ((question.firstOutcome === null && (question.attempts !== 0 || question.helpLevel !== 0 || question.solved)) || (question.firstOutcome === 'correct' && (!question.solved || question.attempts !== 1 || question.helpLevel !== 0)) || (question.firstOutcome === 'wrong' && (question.attempts < 1 || question.helpLevel < 1 || (question.solved && question.attempts < 2))) || (question.firstOutcome === 'help' && question.helpLevel < 1) || (question.solved && question.attempts < 1)) throw new Error('Sačuvani prvi pokušaj nije ispravan.');
+        const last = value.history[value.history.length - 1];
+        if (question.firstOutcome && (!last || last.id !== value.currentId || last.outcome !== question.firstOutcome)) throw new Error('Sačuvani rezultat ne odgovara zadatku.');
+        if (typeof value.paused !== 'boolean' || !Number.isSafeInteger(value.deadline) || value.deadline < 0 || !Number.isFinite(value.remainingMs) || value.remainingMs < 0 || value.remainingMs > SESSION_MS || typeof value.answerText !== 'string' || !/^\d{0,3}$/.test(value.answerText)) throw new Error('Sačuvano vreme ili unos nisu ispravni.');
+        if (question.solved && Number(value.answerText) !== problemFromId(value.currentId).answer) throw new Error('Sačuvana ispravka nije ispravna.');
+        const reminder = value.reminder;
+        if (!reminder || !Number.isInteger(reminder.count) || reminder.count < 0 || reminder.count > 2 || !Number.isFinite(reminder.progressRemaining) || reminder.progressRemaining < 0 || reminder.progressRemaining > SESSION_MS) throw new Error('Sačuvani podsetnik nije ispravan.');
+        return { version: 1, mode: 'child', targeted: Boolean(value.targeted), pool: [...value.pool], currentId: value.currentId, history: value.history.map(entry => ({ id: entry.id, outcome: entry.outcome })), questionNumber: value.history.length + (question.firstOutcome ? 0 : 1), childQuestion: { attempts: question.attempts, firstOutcome: question.firstOutcome, helpLevel: question.helpLevel, solved: question.solved }, deadline: value.deadline, remainingMs: value.remainingMs, paused: value.paused, answerText: value.answerText, replaceAnswer: Boolean(value.replaceAnswer), reminder: { count: reminder.count, progressRemaining: reminder.progressRemaining, visible: Boolean(reminder.visible) } };
+      }
+      globalThis.TablicaCore = Object.freeze({ DAY, SESSION_MS, DEFAULT_SETTINGS, problemFromId, makePool, isWeak, gradeRecord, nextProblem, validRecord, normalizeData, sessionCounts, remainingTime, createChildQuestion, submitChildAnswer, requestChildHelp, canAdvanceChild, childHint, editDigits, shouldNudge, validPin, normalizePinCredential, createPinCredential, verifyPin, failedPinAttempt, normalizeChildSession });
+    })();
+  </script>
+  <script id="tablica-app">
+    (() => {
+      'use strict';
+      const Core = globalThis.TablicaCore;
+      const STORAGE_KEY = 'mala-tablica.v1';
+      const SECURITY_KEY = 'mala-tablica.security.v1';
+      const byId = id => document.getElementById(id);
+      let storageAvailable = true;
+      let data;
+      let session = null;
+      let summary = null;
+      let interval = null;
+      let answerVisible = false;
+      let selected = new Set();
+      let visibleReviewIds = [];
+      let lastGradeAt = -Infinity;
+      let pendingAction = null;
+      let security = { credential: null, failures: 0, lockedUntil: 0 };
+      let securityCorrupt = false;
+      let parentUnlocked = true;
+      let savedChildSession = null;
+      let pinAction = null;
+      let pinMode = 'verify';
+      let pinBusy = false;
+      let audioContext = null;
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        const parsed = stored ? JSON.parse(stored) : null;
+        data = parsed ? Core.normalizeData(parsed) : freshData();
+        if (parsed && parsed.activeChildSession) {
+          try { savedChildSession = Core.normalizeChildSession(parsed.activeChildSession); }
+          catch (error) { showStorageNotice('Prethodna dečja sesija nije čitljiva. Zabeleženi rezultati su sačuvani; roditeljski PIN i dalje štiti podešavanja.'); }
+        }
+      } catch (error) {
+        data = freshData();
+        storageAvailable = false;
+        showStorageNotice('Sačuvani podaci nisu dostupni ili nisu čitljivi. Vežba radi, ali se novi rezultati trenutno čuvaju samo dok je stranica otvorena. Možete ih sačuvati kao kopiju.');
+      }
+      try {
+        const stored = localStorage.getItem(SECURITY_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          security = { credential: Core.normalizePinCredential(parsed.credential), failures: Number.isInteger(parsed.failures) && parsed.failures >= 0 && parsed.failures < 5 ? parsed.failures : 0, lockedUntil: Number.isSafeInteger(parsed.lockedUntil) && parsed.lockedUntil >= 0 ? parsed.lockedUntil : 0 };
+          parentUnlocked = false;
+          data.settings.mode = 'child';
+        }
+      } catch (error) {
+        securityCorrupt = true;
+        parentUnlocked = false;
+        data.settings.mode = 'child';
+        showStorageNotice('Roditeljski PIN nije dostupan ili nije čitljiv. Podešavanja ostaju zaključana. Proverite da li je pregledaču dozvoljeno lokalno čuvanje.');
+      }
+      function freshData() {
+        return { version: 1, settings: { ...Core.DEFAULT_SETTINGS, tables: [...Core.DEFAULT_SETTINGS.tables] }, records: {} };
+      }
+      function showStorageNotice(message) {
+        byId('storage-notice').hidden = false;
+        byId('storage-notice').textContent = message;
+      }
+      function save() {
+        if (!storageAvailable) return;
+        try {
+          const activeChildSession = session && session.mode === 'child' ? { ...session, history: session.history.map(entry => ({ id: entry.id, outcome: entry.outcome })) } : null;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, activeChildSession }));
+        }
+        catch (error) {
+          storageAvailable = false;
+          showStorageNotice('Pregledač ne dozvoljava čuvanje ili nema dovoljno prostora. Rezultati su dostupni dok je ova stranica otvorena. Sačuvajte kopiju pre zatvaranja.');
+        }
+      }
+      function settingsLocked() { return securityCorrupt || Boolean(security.credential && !parentUnlocked); }
+      function saveSecurity(next) {
+        const serialized = JSON.stringify(next);
+        localStorage.setItem(SECURITY_KEY, serialized);
+        if (localStorage.getItem(SECURITY_KEY) !== serialized) throw new Error('Pregledač ne dozvoljava trajno čuvanje PIN-a.');
+        security = next;
+      }
+      function openPin(mode, action, description) {
+        if (securityCorrupt) { showStorageNotice('Sačuvani PIN nije čitljiv. Podešavanja su zaključana; proverite podatke pregledača.'); return; }
+        if (byId('pin-dialog').open) return;
+        pinMode = mode;
+        pinAction = action;
+        byId('pin-title').textContent = mode === 'setup' ? 'Podesite roditeljski PIN' : mode === 'change' ? 'Promenite roditeljski PIN' : 'Roditeljski PIN';
+        byId('pin-description').textContent = description || 'PIN prvi postavlja roditelj. Sačuvajte ga: biće potreban za izlazak, pauzu i promenu podešavanja.';
+        byId('current-pin-field').hidden = mode === 'setup';
+        byId('new-pin-fields').hidden = mode === 'verify';
+        byId('pin-submit').textContent = mode === 'verify' ? 'Otključaj' : 'Sačuvaj PIN';
+        ['current-pin', 'new-pin', 'confirm-pin'].forEach(id => { byId(id).value = ''; });
+        byId('pin-error').textContent = '';
+        byId('pin-dialog').showModal();
+        byId(mode === 'setup' ? 'new-pin' : 'current-pin').focus();
+      }
+      function requireParent(action, description) {
+        if (!settingsLocked() && (!session || session.mode !== 'child')) { action(); return; }
+        openPin('verify', action, description || 'Unesite roditeljski PIN za promenu podešavanja.');
+      }
+      function enterParent() {
+        parentUnlocked = true;
+        data.settings.mode = 'parent';
+        save();
+        syncSettings();
+      }
+      function parentAccess() {
+        if (session && session.mode === 'child') { finishSession(); return; }
+        if (!security.credential) { openPin('setup', () => { parentUnlocked = true; syncSettings(); }); return; }
+        if (parentUnlocked) {
+          parentUnlocked = false;
+          data.settings.mode = 'child';
+          save(); syncSettings(); showView('practice');
+        } else requireParent(enterParent);
+      }
+      async function submitPin(event) {
+        event.preventDefault();
+        if (pinBusy) return;
+        const now = Date.now();
+        if (security.lockedUntil > now) { byId('pin-error').textContent = `Sačekajte ${Math.ceil((security.lockedUntil - now) / 1000)} sekundi pa pokušajte ponovo.`; return; }
+        const current = byId('current-pin').value;
+        const next = byId('new-pin').value;
+        if (pinMode !== 'setup' && !Core.validPin(current)) { byId('pin-error').textContent = 'Unesite roditeljski PIN od 4 do 6 cifara.'; return; }
+        if (pinMode !== 'verify' && (!Core.validPin(next) || next !== byId('confirm-pin').value)) { byId('pin-error').textContent = 'Unesite isti PIN od 4 do 6 cifara u oba polja.'; return; }
+        pinBusy = true;
+        byId('pin-submit').disabled = true;
+        byId('pin-cancel').disabled = true;
+        try {
+          if (pinMode !== 'setup' && !await Core.verifyPin(current, security.credential)) {
+            saveSecurity(Core.failedPinAttempt(security, Date.now()));
+            byId('current-pin').value = '';
+            byId('pin-error').textContent = security.lockedUntil > Date.now() ? 'Više pogrešnih pokušaja. Sačekajte 30 sekundi.' : 'PIN nije tačan. Pokušajte ponovo.';
+            return;
+          }
+          const credential = pinMode === 'verify' ? security.credential : await Core.createPinCredential(next);
+          saveSecurity({ credential, failures: 0, lockedUntil: 0 });
+          const action = pinAction;
+          pinAction = null;
+          if (!session || session.mode !== 'child') parentUnlocked = true;
+          byId('pin-dialog').close();
+          if (action) action();
+          renderSettingsState();
+        } catch (error) { byId('pin-error').textContent = error.message || 'PIN nije mogao da se sačuva. Proverite dozvole pregledača za lokalno čuvanje.'; }
+        finally { pinBusy = false; byId('pin-submit').disabled = false; byId('pin-cancel').disabled = false; }
+      }
+      function prepareAudio() {
+        if (!data.settings.nudgeSound) return;
+        try {
+          const Audio = window.AudioContext || window.webkitAudioContext;
+          if (!Audio) return;
+          if (!audioContext) audioContext = new Audio();
+          if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+        } catch (error) { audioContext = null; }
+      }
+      function playNudgeTone() {
+        if (!audioContext || audioContext.state !== 'running' || document.hidden) return;
+        try {
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const start = audioContext.currentTime;
+          oscillator.type = 'sine'; oscillator.frequency.value = 660;
+          gain.gain.setValueAtTime(0, start); gain.gain.linearRampToValueAtTime(.035, start + .025); gain.gain.exponentialRampToValueAtTime(.0001, start + .18);
+          oscillator.connect(gain); gain.connect(audioContext.destination); oscillator.start(start); oscillator.stop(start + .2);
+          oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+        } catch (error) {}
+      }
+      function resetReminder(resetCount = false) {
+        byId('child-nudge').hidden = true;
+        if (!session || session.mode !== 'child') return;
+        session.reminder = { count: resetCount ? 0 : session.reminder.count, progressRemaining: Core.remainingTime(session, Date.now()), visible: false };
+      }
+      function maybeNudge(remaining) {
+        if (!Core.shouldNudge(session, remaining, data.settings.nudgeSeconds, !document.hidden, byId('pin-dialog').open || byId('confirm-dialog').open)) return;
+        session.reminder.count += 1;
+        session.reminder.progressRemaining = remaining;
+        session.reminder.visible = true;
+        byId('child-nudge').hidden = false;
+        if (data.settings.nudgeSound) playNudgeTone();
+        save();
+      }
+      function editChildAnswer(key) {
+        if (!childSessionReady() || session.childQuestion.solved) return;
+        prepareAudio();
+        const current = session.replaceAnswer && /^\d$/.test(key) ? '' : byId('child-answer').value;
+        byId('child-answer').value = Core.editDigits(current, key);
+        session.answerText = byId('child-answer').value;
+        session.replaceAnswer = false;
+        clearChildError(); save();
+        byId('child-answer').focus({ preventScroll: true });
+      }
+      function formatTime(milliseconds) {
+        const seconds = Math.ceil(milliseconds / 1000);
+        return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+      }
+      function taskCountLabel(count) {
+        const ending = count % 10;
+        const lastTwo = count % 100;
+        const word = ending === 1 && lastTwo !== 11 ? 'zadatak' : ending >= 2 && ending <= 4 && (lastTwo < 12 || lastTwo > 14) ? 'zadatka' : 'zadataka';
+        return `${count} ${word}`;
+      }
+      function makeElement(tag, className, content) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (content !== undefined) element.textContent = content;
+        return element;
+      }
+      function updateWeakCount() {
+        byId('weak-count').textContent = Object.values(data.records).filter(Core.isWeak).length;
+      }
+      function readSettings() {
+        if (settingsLocked() || session) { syncSettings(); return; }
+        data.settings = { mode: document.querySelector('input[name="mode"]:checked').value, operation: document.querySelector('input[name="operation"]:checked').value, tables: [...document.querySelectorAll('input[name="table"]:checked')].map(input => Number(input.value)), nudgeSeconds: Number(byId('nudge-seconds').value), nudgeSound: byId('nudge-sound').checked };
+        save();
+        renderSettingsState();
+      }
+      function syncSettings() {
+        byId('nudge-seconds').value = data.settings.nudgeSeconds;
+        byId('nudge-sound').checked = data.settings.nudgeSound;
+        document.querySelectorAll('input[name="mode"]').forEach(input => { input.checked = input.value === data.settings.mode; });
+        document.querySelectorAll('input[name="operation"]').forEach(input => { input.checked = input.value === data.settings.operation; });
+        document.querySelectorAll('input[name="table"]').forEach(input => { input.checked = data.settings.tables.includes(Number(input.value)); });
+        renderSettingsState();
+      }
+      function renderSettingsState() {
+        const childMode = data.settings.mode === 'child';
+        const locked = settingsLocked();
+        const count = Core.makePool(data.settings).length;
+        byId('selection-info').textContent = count ? `${taskCountLabel(count)} · 5 minuta` : 'Izaberite bar jednu tablicu';
+        byId('selection-error').hidden = count > 0;
+        byId('start-button').disabled = Boolean(session) || count === 0 || securityCorrupt;
+        ['operation-fieldset', 'mode-fieldset', 'tables-fieldset', 'reminder-fieldset'].forEach(id => { byId(id).disabled = Boolean(session) || locked; });
+        byId('manage-pin').textContent = security.credential ? 'Promeni roditeljski PIN' : 'Podesi roditeljski PIN';
+        byId('manage-pin').disabled = Boolean(session) || locked;
+        byId('parent-access').disabled = Boolean(session && session.mode === 'parent');
+        byId('parent-access').textContent = security.credential && parentUnlocked && !session ? 'Zaključaj' : 'Roditelj';
+        byId('parent-lock-note').textContent = locked ? 'Podešavanja su zaključana. Roditelj ih otključava PIN-om.' : security.credential ? 'Podešavanja su otključana do početka dečje vežbe ili klika na „Zaključaj”.' : 'Pre prve dečje vežbe roditelj postavlja PIN.';
+        byId('start-button').textContent = session ? 'Vežba je u toku' : 'Započni 5 minuta';
+        byId('review-tab').disabled = Boolean(session && session.mode === 'child') || locked;
+        byId('intro-description').textContent = childMode ? 'Izaberite tablice, pa dete samo upisuje odgovore. Aplikacija proverava prvi pokušaj i pomaže kad zapne.' : 'Vi čitate zadatak, dete odgovara naglas. Zabeležite kako je prošlo — za pet minuta ste gotovi.';
+        byId('ready-description').textContent = childMode ? 'Pročitaj zadatak i upiši svoj odgovor. Ako zapneš, dugme „Treba mi pomoć” daje trag i objašnjenje.' : 'Izaberite tablice i započnite. Svaki put stiže jedno pitanje, a odgovor otkrivate kada želite.';
+        const steps = childMode ? [['Pročitaj', 'jedan zadatak'], ['Upiši', 'svoj odgovor'], ['Proveri', 'i vežbaj dalje']] : [['Pročitajte', 'jedan zadatak'], ['Saslušajte', 'detetov odgovor'], ['Zabeležite', 'kako je prošlo']];
+        byId('ready-steps').replaceChildren(...steps.map(([title, description]) => { const step = makeElement('span'); step.append(makeElement('strong', '', title), document.createTextNode(description)); return step; }));
+        byId('ready-foot').textContent = childMode ? 'Računa se prvi pokušaj. Pomoć je uvek dostupna.' : 'Nema upisivanja odgovora. Samo razgovor i malo vežbe.';
+        byId('practice-tip-text').textContent = childMode ? 'Pokušaj samostalno. Ako je zadatak težak, zatraži pomoć. Ispravka služi za vežbu; u rezultatu ostaje prvi pokušaj.' : 'Recite tačan odgovor i nastavite. Zadatak će se vratiti posle nekoliko drugih — da dete pokuša ponovo, iz sećanja.';
+        setDataActionsDisabled(Boolean(session) || locked);
+      }
+      function showView(view) {
+        if (view === 'review' && (settingsLocked() || (session && session.mode === 'child'))) {
+          if (session) return;
+          requireParent(() => { enterParent(); showView('review'); }, 'Unesite PIN za pregled rezultata i roditeljska podešavanja.'); return;
+        }
+        if (view === 'review' && session && !session.paused) togglePause();
+        byId('practice-view').hidden = view !== 'practice';
+        byId('review-view').hidden = view !== 'review';
+        byId('practice-tab').toggleAttribute('aria-current', view === 'practice');
+        byId('review-tab').toggleAttribute('aria-current', view === 'review');
+        if (view === 'practice') byId('practice-tab').setAttribute('aria-current', 'page');
+        else { byId('review-tab').setAttribute('aria-current', 'page'); renderReview(); }
+        byId('review-paused').hidden = !session;
+      }
+      function startSession(ids) {
+        if (session) return;
+        if (securityCorrupt) return;
+        if (data.settings.mode === 'child' && !storageAvailable) { showStorageNotice('Za dečju vežbu sa PIN-om potrebno je lokalno čuvanje. Omogućite ga u pregledaču pre početka.'); return; }
+        if (data.settings.mode === 'parent' && settingsLocked()) { requireParent(() => { enterParent(); startSession(ids); }); return; }
+        if (data.settings.mode === 'child' && !security.credential) { openPin('setup', () => startSession(ids)); return; }
+        const pool = ids ? [...new Set(ids)].filter(id => Core.problemFromId(id)) : Core.makePool(data.settings);
+        if (!pool.length) { byId('selection-error').hidden = false; return; }
+        const now = Date.now();
+        session = { version: 1, pool, targeted: Boolean(ids), mode: data.settings.mode, history: [], questionNumber: 1, childQuestion: Core.createChildQuestion(), currentId: Core.nextProblem(pool, data.records, [], now), deadline: now + Core.SESSION_MS, remainingMs: Core.SESSION_MS, paused: false, answerText: '', replaceAnswer: false, reminder: { count: 0, progressRemaining: Core.SESSION_MS, visible: false } };
+        mountSession();
+      }
+      function mountSession() {
+        const pool = session.pool;
+        if (session.mode === 'child') { parentUnlocked = false; data.settings.mode = 'child'; prepareAudio(); }
+        summary = null;
+        answerVisible = false;
+        lastGradeAt = -Infinity;
+        document.body.classList.add('session-running');
+        document.body.classList.toggle('child-session', session.mode === 'child');
+        byId('ready-panel').hidden = true;
+        byId('summary-panel').hidden = true;
+        byId('session-panel').hidden = false;
+        byId('grade-feedback').textContent = 'Odgovor možete oceniti i bez otkrivanja.';
+        byId('child-answer').value = session.answerText;
+        byId('child-nudge').hidden = !session.reminder.visible;
+        clearChildError();
+        byId('session-heading').textContent = session.mode === 'child' ? 'Tvojih 5 minuta' : 'Vaših 5 minuta';
+        const sessionType = session.targeted ? `Ciljana vežba · ${taskCountLabel(pool.length)}` : { multiply: 'Množenje', divide: 'Deljenje', mixed: 'Množenje i deljenje' }[data.settings.operation];
+        byId('session-type').textContent = `${session.mode === 'child' ? 'Dečji' : 'Roditeljski'} režim · ${sessionType}`;
+        byId('target-note').hidden = !session.targeted && pool.length >= 5;
+        byId('target-note').textContent = pool.length === 1 ? 'Vežbate samo ovaj zadatak. Za veći razmak izaberite još zadataka.' : pool.length < 5 ? 'Vežbate mali skup zadataka, pa su razmaci između ponavljanja kraći.' : 'Ponavljaju se samo izabrani zadaci, uz razmak između pokušaja.';
+        showView('practice');
+        renderSettingsState();
+        renderSession();
+        if (!session) return;
+        save();
+        interval = setInterval(tick, 250);
+        byId('session-heading').setAttribute('tabindex', '-1');
+        byId('session-heading').focus({ preventScroll: true });
+        byId('session-panel').scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        if (session.mode === 'child') byId('child-answer').focus({ preventScroll: true });
+      }
+      function tick() {
+        if (!session) return;
+        const remaining = Core.remainingTime(session, Date.now());
+        byId('timer').textContent = formatTime(remaining);
+        byId('timer').classList.toggle('ending', remaining <= 30000);
+        byId('progress-fill').style.width = `${remaining / Core.SESSION_MS * 100}%`;
+        byId('time-progress').setAttribute('aria-valuenow', String(Math.ceil(remaining / 1000)));
+        if (remaining <= 0) finishSession(true);
+        else maybeNudge(remaining);
+      }
+      function renderSession() {
+        if (!session) return;
+        const childMode = session.mode === 'child';
+        const problem = Core.problemFromId(session.currentId);
+        const counts = Core.sessionCounts(session.history);
+        const showAnswer = childMode ? session.childQuestion.solved || session.childQuestion.helpLevel >= 2 : answerVisible;
+        byId('task-label').textContent = `${problem.operation === 'multiply' ? 'Množenje' : 'Deljenje'} · tablica ${problem.table} · pitanje ${session.questionNumber}`;
+        byId('expression').textContent = problem.expression;
+        byId('answer').textContent = showAnswer ? problem.answer : '?';
+        byId('answer').classList.toggle('concealed', !showAnswer);
+        byId('parent-question-controls').hidden = childMode;
+        byId('parent-grading').hidden = childMode;
+        byId('parent-feedback').hidden = childMode;
+        byId('child-question-controls').hidden = !childMode;
+        byId('finish-button').textContent = childMode ? 'Roditeljski izlaz' : 'Završi vežbu';
+        byId('reveal-button').textContent = answerVisible ? 'Sakrij odgovor' : 'Prikaži odgovor';
+        byId('reveal-button').setAttribute('aria-expanded', String(answerVisible));
+        byId('pause-banner').hidden = !session.paused;
+        byId('pause-button').textContent = session.paused ? 'Nastavi' : 'Pauza';
+        byId('child-nudge').hidden = session.paused || !session.reminder.visible;
+        ['correct-button', 'wrong-button', 'skip-button', 'reveal-button'].forEach(id => { byId(id).disabled = session.paused; });
+        byId('undo-button').disabled = session.paused || !session.history.length;
+        byId('live-correct').textContent = counts.correct;
+        byId('live-wrong').textContent = counts.wrong;
+        byId('live-skip').textContent = counts.skip;
+        byId('live-help').textContent = counts.help;
+        byId('live-skip-count').hidden = childMode;
+        byId('live-help-count').hidden = !childMode;
+        byId('live-correct-label').textContent = childMode ? 'tačno iz prve' : 'tačno';
+        if (childMode) renderChildQuestion(problem);
+        tick();
+      }
+      function renderChildQuestion(problem) {
+        const question = session.childQuestion;
+        const canAdvance = Core.canAdvanceChild(question);
+        byId('child-answer').disabled = session.paused || question.solved;
+        byId('child-check').disabled = session.paused || question.solved;
+        byId('child-keypad').querySelectorAll('button').forEach(button => { button.disabled = session.paused || question.solved; });
+        byId('child-help-button').hidden = question.solved || question.helpLevel >= 2;
+        byId('child-help-button').disabled = session.paused;
+        byId('child-help-button').textContent = question.helpLevel === 0 ? 'Treba mi pomoć' : 'Prikaži objašnjenje';
+        byId('child-next').hidden = !canAdvance;
+        byId('child-next').disabled = session.paused;
+        byId('child-next').textContent = question.solved ? 'Sledeći zadatak' : 'Nastavi posle objašnjenja';
+        byId('child-help-panel').hidden = question.helpLevel === 0;
+        byId('child-help-title').textContent = question.helpLevel >= 2 ? 'Hajde da razložimo' : 'Mali trag';
+        byId('child-help-text').textContent = Core.childHint(problem, question.helpLevel);
+        byId('child-feedback').classList.toggle('success', question.solved);
+        byId('child-feedback').textContent = question.solved ? question.firstOutcome === 'correct' ? 'Tačno iz prve, bravo!' : 'Tako je! Ispravka je za vežbu; prvi pokušaj ostaje zabeležen.' : question.helpLevel >= 2 ? 'Pročitaj objašnjenje. Možeš da probaš ponovo ili nastaviš dalje.' : question.firstOutcome === 'wrong' ? 'Pokušaj još jednom. Mali trag ti može pomoći.' : question.firstOutcome === 'help' ? 'Hajde korak po korak. Pogledaj mali trag.' : 'Upiši odgovor, pa klikni „Proveri”.';
+      }
+      function clearChildError() {
+        byId('child-input-error').hidden = true;
+        byId('child-input-error').textContent = '';
+        byId('child-answer').setAttribute('aria-invalid', 'false');
+      }
+      function recordOutcome(outcome) {
+        const id = session.currentId;
+        const previous = data.records[id] ? { ...data.records[id] } : null;
+        data.records[id] = Core.gradeRecord(previous, outcome, Date.now());
+        session.history.push({ id, outcome, previous });
+        save();
+        updateWeakCount();
+      }
+      function advanceQuestion() {
+        session.currentId = Core.nextProblem(session.pool, data.records, session.history, Date.now());
+        session.questionNumber += 1;
+        session.childQuestion = Core.createChildQuestion();
+        answerVisible = false;
+        byId('child-answer').value = '';
+        session.answerText = '';
+        session.replaceAnswer = false;
+        resetReminder(true);
+        clearChildError();
+        save();
+        renderSession();
+      }
+      function childSessionReady() {
+        if (!session || session.mode !== 'child' || session.paused) return false;
+        if (Core.remainingTime(session, Date.now()) <= 0) { finishSession(true); return false; }
+        return true;
+      }
+      function submitChild() {
+        if (!childSessionReady() || performance.now() - lastGradeAt < 300) return;
+        const result = Core.submitChildAnswer(Core.problemFromId(session.currentId), session.childQuestion, byId('child-answer').value);
+        byId('child-input-error').hidden = !result.error;
+        byId('child-input-error').textContent = result.error || '';
+        byId('child-answer').setAttribute('aria-invalid', String(Boolean(result.error)));
+        if (result.error) { byId('child-answer').focus({ preventScroll: true }); return; }
+        lastGradeAt = performance.now();
+        session.childQuestion = result.question;
+        session.replaceAnswer = !result.question.solved;
+        resetReminder();
+        if (result.outcome) recordOutcome(result.outcome);
+        save();
+        renderSession();
+        if (!session) return;
+        if (session.childQuestion.solved) byId('child-next').focus({ preventScroll: true });
+        else { byId('child-answer').focus({ preventScroll: true }); byId('child-answer').select(); }
+      }
+      function giveChildHelp() {
+        if (!childSessionReady()) return;
+        const result = Core.requestChildHelp(session.childQuestion);
+        session.childQuestion = result.question;
+        resetReminder();
+        if (result.outcome) recordOutcome(result.outcome);
+        save();
+        clearChildError();
+        renderSession();
+        if (session && session.childQuestion.helpLevel >= 2) byId('child-next').focus({ preventScroll: true });
+      }
+      function nextChildQuestion() {
+        if (!childSessionReady() || !Core.canAdvanceChild(session.childQuestion)) return;
+        advanceQuestion();
+        lastGradeAt = -Infinity;
+        if (session) byId('child-answer').focus({ preventScroll: true });
+      }
+      function toggleAnswer() {
+        if (!session || session.mode !== 'parent' || session.paused) return;
+        if (Core.remainingTime(session, Date.now()) <= 0) { finishSession(true); return; }
+        answerVisible = !answerVisible;
+        renderSession();
+      }
+      function grade(outcome) {
+        if (!session || session.mode !== 'parent' || session.paused || performance.now() - lastGradeAt < 300) return;
+        const now = Date.now();
+        if (Core.remainingTime(session, now) <= 0) { finishSession(true); return; }
+        lastGradeAt = performance.now();
+        const id = session.currentId;
+        recordOutcome(outcome);
+        const label = { correct: 'tačno', wrong: 'pogrešno', skip: 'preskočeno' }[outcome];
+        byId('grade-feedback').textContent = `${Core.problemFromId(id).expression} — ${label}.`;
+        advanceQuestion();
+      }
+      function undo() {
+        if (!session || session.mode !== 'parent' || session.paused || !session.history.length) return;
+        if (Core.remainingTime(session, Date.now()) <= 0) { finishSession(true); return; }
+        const entry = session.history.pop();
+        if (entry.previous) data.records[entry.id] = entry.previous;
+        else delete data.records[entry.id];
+        session.currentId = entry.id;
+        session.questionNumber = session.history.length + 1;
+        answerVisible = false;
+        lastGradeAt = -Infinity;
+        byId('grade-feedback').textContent = 'Poslednja ocena je poništena. Ocenite ovaj zadatak ponovo.';
+        save(); updateWeakCount(); renderSession();
+      }
+      function togglePause(parentAuthorized = false) {
+        if (!session) return;
+        if (session.mode === 'child' && !session.paused && !parentAuthorized) { requireParent(() => togglePause(true), 'Unesite roditeljski PIN da pauzirate vežbu.'); return; }
+        const now = Date.now();
+        const remaining = Core.remainingTime(session, now);
+        if (remaining <= 0) { finishSession(true); return; }
+        if (session.paused) { session.paused = false; session.deadline = now + session.remainingMs; }
+        else { session.remainingMs = remaining; session.paused = true; }
+        save();
+        renderSession();
+        if (session && session.mode === 'child' && !session.paused && !session.childQuestion.solved) byId('child-answer').focus({ preventScroll: true });
+      }
+      function finishSession(expired = false, parentAuthorized = false) {
+        if (!session) return;
+        if (session.mode === 'child' && !expired && !parentAuthorized) { requireParent(() => { finishSession(false, true); enterParent(); }, 'Unesite roditeljski PIN za raniji završetak dečje vežbe.'); return; }
+        clearInterval(interval);
+        summary = { ...session, elapsed: Core.SESSION_MS - Core.remainingTime(session, Date.now()) };
+        session = null;
+        save();
+        document.body.classList.remove('session-running', 'child-session');
+        byId('session-panel').hidden = true;
+        byId('summary-panel').hidden = false;
+        byId('review-paused').hidden = true;
+        renderSettingsState();
+        const counts = Core.sessionCounts(summary.history);
+        const childMode = summary.mode === 'child';
+        const scored = counts.correct + counts.wrong + counts.help;
+        const errors = [...new Set(summary.history.filter(entry => entry.outcome !== 'correct').map(entry => entry.id))];
+        byId('summary-title').textContent = expired ? 'Pet minuta je prošlo. Bravo za trud!' : 'Mala vežba je završena.';
+        byId('summary-description').textContent = summary.history.length ? 'Svaki pokušaj je korak napred. Rezultati su zabeleženi.' : 'Ovog puta nije bilo ocenjenih odgovora. Možete pokušati ponovo kada vam odgovara.';
+        byId('summary-correct').textContent = counts.correct;
+        byId('summary-correct-label').textContent = childMode ? 'tačno iz prve' : 'tačnih odgovora';
+        byId('summary-accuracy-label').textContent = childMode ? 'samostalno tačno iz prve' : 'tačnost bez preskakanja';
+        byId('summary-accuracy').textContent = scored ? `${Math.round(counts.correct / scored * 100)}%` : '—';
+        byId('summary-time').textContent = formatTime(summary.elapsed);
+        byId('summary-counts').textContent = childMode ? `Zabeleženih zadataka: ${summary.history.length} · Pogrešno iz prve: ${counts.wrong} · Pomoć pre odgovora: ${counts.help}. Ispravke ne menjaju prvi rezultat.` : `Ukupno pokušaja: ${summary.history.length} · Pogrešno: ${counts.wrong} · Preskočeno: ${counts.skip}`;
+        byId('summary-errors').hidden = errors.length === 0;
+        byId('summary-problems').replaceChildren(...errors.map(id => { const problem = Core.problemFromId(id); return makeElement('span', 'problem-chip', `${problem.expression} = ${problem.answer}`); }));
+        byId('summary-encouragement').textContent = errors.length ? 'Za danas je i ovo dovoljno. Slabijim zadacima možete se vratiti u sledećoj kratkoj vežbi.' : summary.history.length ? 'Lepo urađeno. Sledeći put nastavite kratko i opušteno.' : 'Prvo izaberite tablice koje želite da vežbate.';
+        byId('retry-errors').onclick = () => startSession(errors);
+        showView('practice');
+        byId('summary-title').focus({ preventScroll: true });
+        byId('summary-panel').scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
+      function filteredReview() {
+        const operation = byId('review-operation').value;
+        const table = byId('review-table').value;
+        const showMastered = byId('show-mastered').checked;
+        return Object.entries(data.records).map(([id, record]) => ({ problem: Core.problemFromId(id), record }))
+          .filter(({ problem, record }) => (record.wrong > 0 || record.skipped > 0 || record.helped > 0) && (showMastered || Core.isWeak(record)) && (operation === 'mixed' || operation === problem.operation) && (table === 'all' || problem.table === Number(table)))
+          .sort((first, second) => Number(Core.isWeak(second.record)) - Number(Core.isWeak(first.record)) || second.record.wrong - first.record.wrong || second.record.lastAt - first.record.lastAt || first.problem.id.localeCompare(second.problem.id));
+      }
+      function renderReview() {
+        const rows = filteredReview();
+        visibleReviewIds = rows.map(row => row.problem.id);
+        selected = new Set([...selected].filter(id => visibleReviewIds.includes(id)));
+        const weakIds = rows.filter(row => Core.isWeak(row.record)).map(row => row.problem.id);
+        byId('review-count').textContent = `Prikazano: ${rows.length}`;
+        byId('practice-weak').textContent = `Vežbaj slabe zadatke (${weakIds.length})`;
+        byId('practice-weak').disabled = !weakIds.length || Boolean(session);
+        byId('review-empty').hidden = rows.length > 0;
+        byId('review-table-wrap').hidden = rows.length === 0;
+        const hasHistory = Object.keys(data.records).length > 0;
+        byId('empty-title').textContent = hasHistory ? 'Nema zadataka za ovaj izbor.' : 'Još nema zadataka za ponavljanje.';
+        byId('empty-description').textContent = hasHistory ? 'Promenite filtere ili uključite uvežbane zadatke. Ako nema slabih zadataka, nastavite redovnu vežbu.' : 'Započnite kratku vežbu. Ovde će se pojaviti ono što treba još malo uvežbati.';
+        const elements = rows.map(({ problem, record }) => {
+          const row = document.createElement('tr');
+          const checkCell = document.createElement('td');
+          const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = selected.has(problem.id); checkbox.dataset.problem = problem.id; checkbox.setAttribute('aria-label', `Izaberi ${problem.expression}`);
+          checkbox.addEventListener('change', () => { if (checkbox.checked) selected.add(problem.id); else selected.delete(problem.id); updateSelection(); });
+          checkCell.append(checkbox);
+          const taskCell = makeElement('td', 'task-cell', `${problem.expression} = ${problem.answer}`);
+          taskCell.append(makeElement('small', '', `${problem.operation === 'multiply' ? 'Množenje' : 'Deljenje'} · tablica ${problem.table}`));
+          const statusCell = document.createElement('td');
+          const weak = Core.isWeak(record);
+          statusCell.append(makeElement('span', `status-tag${weak ? '' : ' mastered'}`, weak ? `${record.streak}/3 tačno u nizu` : 'Uvežbano'));
+          const actionCell = document.createElement('td');
+          const button = makeElement('button', 'link-button', 'Vežbaj'); button.disabled = Boolean(session); button.setAttribute('aria-label', `Vežbaj ${problem.expression}`); button.addEventListener('click', () => startSession([problem.id])); actionCell.append(button);
+          row.append(checkCell, taskCell, makeElement('td', '', record.wrong), makeElement('td', '', record.correct), makeElement('td', '', record.skipped), makeElement('td', '', record.helped || 0), statusCell, actionCell);
+          return row;
+        });
+        byId('review-rows').replaceChildren(...elements);
+        updateSelection();
+      }
+      function updateSelection() {
+        byId('practice-selected').textContent = `Vežbaj izabrane (${selected.size})`;
+        byId('practice-selected').disabled = !selected.size || Boolean(session);
+        byId('select-visible').checked = visibleReviewIds.length > 0 && selected.size === visibleReviewIds.length;
+        byId('select-visible').indeterminate = selected.size > 0 && selected.size < visibleReviewIds.length;
+      }
+      function confirmAction(title, description, label, action) {
+        byId('dialog-title').textContent = title;
+        byId('dialog-description').textContent = description;
+        byId('dialog-confirm').textContent = label;
+        pendingAction = action;
+        byId('confirm-dialog').showModal();
+        byId('dialog-cancel').focus();
+      }
+      function setDataActionsDisabled(disabled) {
+        ['import-button', 'reset-button', 'export-button'].forEach(id => { byId(id).disabled = disabled; });
+      }
+      for (let table = 1; table <= 10; table += 1) {
+        const label = makeElement('label', 'table-option');
+        const input = document.createElement('input'); input.type = 'checkbox'; input.name = 'table'; input.value = table; input.setAttribute('aria-label', `Tablica ${table}`);
+        label.append(input, makeElement('span', '', table)); byId('tables').append(label);
+        const option = document.createElement('option'); option.value = table; option.textContent = `Tablica ${table}`; byId('review-table').append(option);
+      }
+      for (const key of ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clear', '0', 'backspace']) {
+        const button = makeElement('button', `btn${key.length > 1 ? ' key-action' : ''}`, key === 'clear' ? 'Obriši' : key === 'backspace' ? '⌫' : key);
+        button.type = 'button';
+        if (key === 'backspace') button.setAttribute('aria-label', 'Obriši poslednju cifru');
+        button.addEventListener('click', () => editChildAnswer(key));
+        byId('child-keypad').append(button);
+      }
+      byId('parent-access').onclick = parentAccess;
+      byId('manage-pin').onclick = () => openPin(security.credential ? 'change' : 'setup', () => { parentUnlocked = true; syncSettings(); });
+      byId('pin-form').onsubmit = submitPin;
+      byId('pin-cancel').onclick = () => { if (!pinBusy) byId('pin-dialog').close(); };
+      byId('pin-dialog').addEventListener('cancel', event => { if (pinBusy) event.preventDefault(); });
+      byId('pin-dialog').addEventListener('close', () => { pinAction = null; ['current-pin', 'new-pin', 'confirm-pin'].forEach(id => { byId(id).value = ''; }); });
+      byId('dismiss-nudge').onclick = () => { resetReminder(); save(); };
+      ['nudge-seconds', 'nudge-sound'].forEach(id => byId(id).addEventListener('change', readSettings));
+      document.querySelectorAll('input[name="mode"], input[name="operation"], input[name="table"]').forEach(input => input.addEventListener('change', readSettings));
+      byId('all-tables').onclick = () => { document.querySelectorAll('input[name="table"]').forEach(input => { input.checked = true; }); readSettings(); };
+      byId('no-tables').onclick = () => { document.querySelectorAll('input[name="table"]').forEach(input => { input.checked = false; }); readSettings(); };
+      byId('start-button').onclick = () => startSession();
+      byId('child-answer-form').onsubmit = event => { event.preventDefault(); submitChild(); };
+      byId('child-help-button').onclick = giveChildHelp;
+      byId('child-next').onclick = nextChildQuestion;
+      byId('correct-button').onclick = () => grade('correct');
+      byId('wrong-button').onclick = () => grade('wrong');
+      byId('skip-button').onclick = () => grade('skip');
+      byId('reveal-button').onclick = toggleAnswer;
+      byId('pause-button').onclick = () => togglePause();
+      byId('undo-button').onclick = undo;
+      byId('finish-button').onclick = () => finishSession();
+      byId('practice-tab').onclick = () => showView('practice');
+      byId('review-tab').onclick = () => showView('review');
+      byId('summary-review').onclick = () => showView('review');
+      byId('back-to-session').onclick = () => showView('practice');
+      byId('empty-start').onclick = () => showView('practice');
+      byId('again-button').onclick = () => startSession(summary && summary.targeted ? summary.pool : undefined);
+      ['review-operation', 'review-table', 'show-mastered'].forEach(id => byId(id).addEventListener('change', renderReview));
+      byId('practice-weak').onclick = () => startSession(filteredReview().filter(row => Core.isWeak(row.record)).map(row => row.problem.id));
+      byId('practice-selected').onclick = () => startSession([...selected]);
+      byId('select-visible').onchange = event => { selected = event.target.checked ? new Set(visibleReviewIds) : new Set(); renderReview(); };
+      byId('export-button').onclick = () => {
+        if (settingsLocked()) { requireParent(() => byId('export-button').click()); return; }
+        const blob = new Blob([JSON.stringify({ version: data.version, settings: data.settings, records: data.records, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a'); anchor.href = url; anchor.download = `mala-tablica-${new Date().toLocaleDateString('sv-SE')}.json`; anchor.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        byId('data-message').textContent = 'Kopija je pripremljena za preuzimanje.';
+      };
+      byId('import-button').onclick = () => {
+        if (settingsLocked()) { requireParent(() => byId('import-button').click()); return; }
+        if (session) { byId('data-message').textContent = 'Najpre završite tekuću vežbu, pa učitajte kopiju.'; return; }
+        byId('import-file').click();
+      };
+      byId('import-file').onchange = async event => {
+        const file = event.target.files[0]; event.target.value = '';
+        if (!file || session || settingsLocked()) return;
+        try {
+          if (file.size > 1048576) throw new Error('Kopija je prevelika. Izaberite datoteku iz ove aplikacije.');
+          const imported = Core.normalizeData(JSON.parse(await file.text()));
+          if (session || settingsLocked()) return;
+          confirmAction('Učitaj kopiju rezultata?', 'Trenutni rezultati i podešavanja biće zamenjeni podacima iz kopije. Pre toga možete sačuvati kopiju sadašnjih rezultata.', 'Učitaj kopiju', () => {
+            data = imported; selected.clear(); summary = null; save(); syncSettings(); updateWeakCount(); renderReview(); byId('summary-panel').hidden = true; byId('ready-panel').hidden = false; byId('data-message').textContent = 'Kopija je učitana.';
+          });
+        } catch (error) { byId('data-message').textContent = error instanceof SyntaxError ? 'Datoteka nije ispravna JSON kopija. Rezultati nisu promenjeni.' : `${error.message} Rezultati nisu promenjeni.`; }
+      };
+      byId('reset-button').onclick = () => {
+        if (settingsLocked()) { requireParent(() => byId('reset-button').click()); return; }
+        if (session) { byId('data-message').textContent = 'Najpre završite tekuću vežbu, pa obrišite rezultate.'; return; }
+        confirmAction('Obriši sve rezultate?', 'Biće obrisane sve zabeležene ocene i greške iz ove aplikacije. Ovu radnju nije moguće poništiti. Izbor tablica ostaje sačuvan.', 'Obriši rezultate', () => {
+          data.records = {}; selected.clear(); summary = null; save(); updateWeakCount(); renderReview(); byId('summary-panel').hidden = true; byId('ready-panel').hidden = false; byId('data-message').textContent = 'Rezultati su obrisani.';
+        });
+      };
+      byId('dialog-confirm').onclick = () => { const action = pendingAction; pendingAction = null; byId('confirm-dialog').close(); if (action && !session && !settingsLocked()) action(); };
+      byId('dialog-cancel').onclick = () => { pendingAction = null; byId('confirm-dialog').close(); };
+      byId('confirm-dialog').addEventListener('close', () => { pendingAction = null; });
+      document.addEventListener('keydown', event => {
+        if (!session || event.altKey || event.ctrlKey || event.metaKey || byId('practice-view').hidden || byId('confirm-dialog').open || byId('pin-dialog').open) return;
+        if (event.repeat) { if (event.key === 'Enter') event.preventDefault(); return; }
+        if (session.mode === 'child') {
+          if (/^\d$/.test(event.key)) { event.preventDefault(); editChildAnswer(event.key); }
+          else if (event.key === 'Backspace' || event.key === 'Delete') { event.preventDefault(); editChildAnswer(event.key === 'Delete' ? 'clear' : 'backspace'); }
+          else if (event.key === 'Enter' && event.target.tagName !== 'BUTTON') { event.preventDefault(); submitChild(); }
+          else if (event.key.toLowerCase() === 'p') { event.preventDefault(); togglePause(); }
+          return;
+        }
+        if (['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName)) return;
+        const key = event.key.toLowerCase();
+        if (key === 'p') { event.preventDefault(); togglePause(); }
+        else if (session.mode === 'child') return;
+        else if (['1', '2', '3'].includes(key)) { event.preventDefault(); grade({ 1: 'correct', 2: 'wrong', 3: 'skip' }[key]); }
+        else if (event.code === 'Space' && event.target.tagName !== 'BUTTON' && event.target.tagName !== 'SUMMARY') { event.preventDefault(); toggleAnswer(); }
+      });
+      window.addEventListener('storage', event => {
+        if (event.key !== STORAGE_KEY && event.key !== SECURITY_KEY && event.key !== null) return;
+        storageAvailable = false;
+        parentUnlocked = false;
+        if (event.key === SECURITY_KEY || event.key === null) securityCorrupt = true;
+        if (session && !session.paused) togglePause(true);
+        renderSettingsState();
+        showStorageNotice('Podaci su promenjeni u drugom prozoru. Vežba je pauzirana i podešavanja su zaključana. Osvežite stranicu da učitate važeće podatke.');
+      });
+      syncSettings(); updateWeakCount();
+      if (savedChildSession && security.credential && !securityCorrupt) {
+        session = savedChildSession;
+        data.settings.mode = 'child';
+        syncSettings();
+        mountSession();
+      } else save();
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>
