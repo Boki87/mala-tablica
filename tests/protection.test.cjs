@@ -12,6 +12,31 @@ const Core = context.TablicaCore;
 const now = 1800000000000;
 const plain = value => JSON.parse(JSON.stringify(value));
 
+test('roditeljske kontrole su slobodne bez PIN-a, a postavljen ili nečitljiv PIN zadržava zaštitu', () => {
+  const guards = html.match(/function settingsLocked\(\) \{[^\n]+\}/)[0]
+    + '\n' + html.match(/function requireParent\(action, description\) \{[\s\S]*?\n      \}/)[0];
+  for (const mode of [null, 'parent', 'child']) {
+    for (const hasPin of [false, true]) {
+      for (const parentUnlocked of [false, true]) {
+        for (const securityCorrupt of [false, true]) {
+          let executed = 0;
+          let prompted = 0;
+          const sandbox = {
+            security: { credential: hasPin ? {} : null }, securityCorrupt, parentUnlocked,
+            session: mode ? { mode } : null,
+            openPin(type, action) { assert.equal(type, 'verify'); assert.equal(typeof action, 'function'); prompted += 1; }
+          };
+          vm.runInNewContext(guards, sandbox);
+          sandbox.requireParent(() => { executed += 1; });
+          const needsPin = securityCorrupt || (hasPin && (!parentUnlocked || mode === 'child'));
+          assert.equal(executed, needsPin ? 0 : 1);
+          assert.equal(prompted, needsPin ? 1 : 0);
+        }
+      }
+    }
+  }
+});
+
 function childSession() {
   return {
     version: 1, mode: 'child', pool: ['m:7:8', 'm:8:7'], currentId: 'm:7:8', history: [],

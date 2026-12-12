@@ -10,8 +10,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-  <meta name="description" content="Pet minuta usmenog vežbanja tablice množenja i deljenja. Za roditelje, uz pamćenje grešaka samo u ovom pregledaču.">
-  <title>Mala tablica — pet minuta vežbe</title>
+  <meta name="description" content="Vežbanje tablice množenja i deljenja za decu i roditelje, uz izbor trajanja i pamćenje grešaka samo u ovom pregledaču.">
+  <title>Mala tablica — množenje i deljenje</title>
   <style>
     :root { color-scheme: light; --ink: #173834; --muted: #5d726e; --teal: #155e58; --teal-dark: #104b46; --mint: #e5f3ed; --line: #dce6e2; --paper: #fff; --red: #a33d38; --red-bg: #fff0ed; --bg: #f3f7f5; --radius: 22px; }
     * { box-sizing: border-box; }
@@ -232,7 +232,7 @@
   </dialog>
   <main class="shell">
     <section id="practice-view" aria-label="Vežbanje tablice">
-      <div class="intro"><div><div class="eyebrow">Množenje i deljenje · tablice 1–10</div><h1>Malo vežbe.<br>Više sigurnosti.</h1><p id="intro-description">Vi čitate zadatak, dete odgovara naglas. Zabeležite kako je prošlo — za pet minuta ste gotovi.</p></div><div class="intro-note"><strong>Bez žurbe i pritiska.</strong>Sat je tu da vežba ostane kratka. Slobodno napravite pauzu.</div></div>
+      <div class="intro"><div><div class="eyebrow">Množenje i deljenje · tablice 1–10</div><h1>Malo vežbe.<br>Više sigurnosti.</h1><p id="intro-description">Vi čitate zadatak, dete odgovara naglas. Zabeležite kako je prošlo i vežbajte svojim tempom.</p></div><div class="intro-note"><strong>Bez žurbe i pritiska.</strong>Sat je tu da vežba ostane kratka. Slobodno napravite pauzu.</div></div>
       <div class="workspace">
         <aside class="card setup" aria-labelledby="setup-title">
           <h2 id="setup-title">Šta danas vežbamo?</h2>
@@ -249,13 +249,14 @@
           <fieldset id="tables-fieldset"><legend class="section-label">Izaberite tablice</legend><div class="tables" id="tables"></div><div class="select-all"><button class="link-button" id="all-tables">Izaberi sve</button><button class="link-button" id="no-tables">Poništi izbor</button></div></fieldset>
           <p class="small muted" style="margin-top:12px">Izbor važi za oba činioca. Kod deljenja birate delilac i rezultat: za 7 i 8 dobijate i 56 ÷ 7 = 8.</p>
           <fieldset id="reminder-fieldset"><legend class="section-label">Podsetnik u dečjem režimu</legend><label class="filter">Bez pokušaja ili pomoći<select id="nudge-seconds"><option value="30">30 sekundi</option><option value="45" selected>45 sekundi</option><option value="60">60 sekundi</option><option value="90">90 sekundi</option><option value="0">Isključen</option></select></label><label class="check-label"><input type="checkbox" id="nudge-sound">Blagi zvučni signal</label></fieldset>
+          <fieldset id="duration-fieldset"><legend class="section-label">Trajanje vežbe</legend><label class="filter">Vreme za vežbanje<select id="duration-minutes"></select></label></fieldset>
           <button class="btn primary full start" id="start-button">Započni 5 minuta</button>
           <p class="selection-info" id="selection-info"></p><p class="selection-error" id="selection-error" role="alert" hidden>Izaberite bar jednu tablicu.</p>
           <p class="setup-note">Greške pamtimo po konkretnom zadatku i vraćamo ih posle nekoliko drugih pitanja.</p>
         </aside>
         <div>
           <section class="card practice-card" aria-label="Zadatak i rezultati">
-            <div class="ready" id="ready-panel"><div class="math-tiles" aria-hidden="true"><span class="math-tile">7</span><span class="math-tile">×</span><span class="math-tile">8</span></div><h2>Pet minuta, samo za vežbu.</h2><p id="ready-description">Izaberite tablice i započnite. Svaki put stiže jedno pitanje, a odgovor otkrivate kada želite.</p><div class="steps" id="ready-steps"><span><strong>Pročitajte</strong>jedan zadatak</span><span><strong>Saslušajte</strong>detetov odgovor</span><span><strong>Zabeležite</strong>kako je prošlo</span></div><div class="ready-foot" id="ready-foot">Nema upisivanja odgovora. Samo razgovor i malo vežbe.</div></div>
+            <div class="ready" id="ready-panel"><div class="math-tiles" aria-hidden="true"><span class="math-tile">7</span><span class="math-tile">×</span><span class="math-tile">8</span></div><h2>Malo vremena, samo za vežbu.</h2><p id="ready-description">Izaberite tablice i započnite. Svaki put stiže jedno pitanje, a odgovor otkrivate kada želite.</p><div class="steps" id="ready-steps"><span><strong>Pročitajte</strong>jedan zadatak</span><span><strong>Saslušajte</strong>detetov odgovor</span><span><strong>Zabeležite</strong>kako je prošlo</span></div><div class="ready-foot" id="ready-foot">Nema upisivanja odgovora. Samo razgovor i malo vežbe.</div></div>
             <div id="session-panel" hidden>
               <div id="pause-banner" class="pause-banner" role="status" hidden>Vežba je pauzirana. Nastavite kada budete spremni.</div>
               <div class="session-head"><div><h2 id="session-heading">Vaših 5 minuta</h2><div class="session-type" id="session-type"></div></div><div class="timer-block"><div><div class="timer-label">Preostalo</div><div class="timer" id="timer" role="timer" aria-label="Preostalo vreme">5:00</div></div><button class="btn" id="pause-button">Pauza</button></div></div>
@@ -309,7 +310,7 @@
       const DAY = 86400000;
       const SESSION_MS = 300000;
       const OPERATIONS = ['multiply', 'divide', 'mixed'];
-      const DEFAULT_SETTINGS = { mode: 'parent', operation: 'mixed', tables: Array.from({ length: 10 }, (_, index) => index + 1), nudgeSeconds: 45, nudgeSound: false };
+      const DEFAULT_SETTINGS = { mode: 'parent', operation: 'mixed', tables: Array.from({ length: 10 }, (_, index) => index + 1), durationMinutes: 5, nudgeSeconds: 45, nudgeSound: false };
       function problemFromId(id) {
         const match = typeof id === 'string' && /^([md]):(10|[1-9]):(10|[1-9])$/.exec(id);
         if (!match) return null;
@@ -408,8 +409,10 @@
         if (!['parent', 'child'].includes(mode)) throw new Error('Režim vežbanja u kopiji nije ispravan.');
         const nudgeSeconds = settings.nudgeSeconds === undefined ? 45 : settings.nudgeSeconds;
         const nudgeSound = settings.nudgeSound === undefined ? false : settings.nudgeSound;
+        const durationMinutes = settings.durationMinutes === undefined ? 5 : settings.durationMinutes;
+        if (!Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 30) throw new Error('Trajanje vežbe mora biti od 1 do 30 minuta.');
         if (![0, 30, 45, 60, 90].includes(nudgeSeconds) || typeof nudgeSound !== 'boolean') throw new Error('Podešavanja podsetnika nisu ispravna.');
-        return { version: 1, settings: { mode, operation: settings.operation, tables: [...new Set(settings.tables)].sort((first, second) => first - second), nudgeSeconds, nudgeSound }, records };
+        return { version: 1, settings: { mode, operation: settings.operation, tables: [...new Set(settings.tables)].sort((first, second) => first - second), durationMinutes, nudgeSeconds, nudgeSound }, records };
       }
       function sessionCounts(history) {
         return history.reduce((counts, entry) => { counts[entry.outcome] += 1; return counts; }, { correct: 0, wrong: 0, skip: 0, help: 0 });
@@ -448,7 +451,7 @@
         return level === 1 ? `Razloži ${problem.right} na ${firstPart} i ${secondPart}. Izračunaj ${problem.left} × ${firstPart} i ${problem.left} × ${secondPart}, pa saberi proizvode.` : `${problem.expression} = ${problem.left} × ${firstPart} + ${problem.left} × ${secondPart} = ${problem.left * firstPart} + ${problem.left * secondPart} = ${problem.answer}.`;
       }
       function remainingTime(session, now) {
-        return Math.max(0, Math.min(SESSION_MS, session.paused ? session.remainingMs : session.deadline - now));
+        return Math.max(0, Math.min(session.durationMs ?? SESSION_MS, session.paused ? session.remainingMs : session.deadline - now));
       }
       function editDigits(value, key, maxLength = 3) {
         if (key === 'clear') return '';
@@ -491,17 +494,19 @@
       }
       function normalizeChildSession(value) {
         if (!value || value.version !== 1 || value.mode !== 'child' || !Array.isArray(value.pool) || !value.pool.length || value.pool.length > 200 || value.pool.some(id => !problemFromId(id)) || new Set(value.pool).size !== value.pool.length || !value.pool.includes(value.currentId)) throw new Error('Sačuvana dečja vežba nije čitljiva.');
+        const durationMs = value.durationMs === undefined ? SESSION_MS : value.durationMs;
+        if (!Number.isSafeInteger(durationMs) || durationMs < 60000 || durationMs > 1800000 || durationMs % 60000 !== 0) throw new Error('Sačuvano trajanje vežbe nije ispravno.');
         if (!Array.isArray(value.history) || value.history.length > 5000 || value.history.some(entry => !entry || !value.pool.includes(entry.id) || !['correct', 'wrong', 'help'].includes(entry.outcome))) throw new Error('Sačuvani pokušaji nisu ispravni.');
         const question = value.childQuestion;
         if (!question || !Number.isSafeInteger(question.attempts) || question.attempts < 0 || question.attempts > 10000 || ![null, 'correct', 'wrong', 'help'].includes(question.firstOutcome) || ![0, 1, 2].includes(question.helpLevel) || typeof question.solved !== 'boolean') throw new Error('Sačuvani zadatak nije ispravan.');
         if ((question.firstOutcome === null && (question.attempts !== 0 || question.helpLevel !== 0 || question.solved)) || (question.firstOutcome === 'correct' && (!question.solved || question.attempts !== 1 || question.helpLevel !== 0)) || (question.firstOutcome === 'wrong' && (question.attempts < 1 || question.helpLevel < 1 || (question.solved && question.attempts < 2))) || (question.firstOutcome === 'help' && question.helpLevel < 1) || (question.solved && question.attempts < 1)) throw new Error('Sačuvani prvi pokušaj nije ispravan.');
         const last = value.history[value.history.length - 1];
         if (question.firstOutcome && (!last || last.id !== value.currentId || last.outcome !== question.firstOutcome)) throw new Error('Sačuvani rezultat ne odgovara zadatku.');
-        if (typeof value.paused !== 'boolean' || !Number.isSafeInteger(value.deadline) || value.deadline < 0 || !Number.isFinite(value.remainingMs) || value.remainingMs < 0 || value.remainingMs > SESSION_MS || typeof value.answerText !== 'string' || !/^\d{0,3}$/.test(value.answerText)) throw new Error('Sačuvano vreme ili unos nisu ispravni.');
+        if (typeof value.paused !== 'boolean' || !Number.isSafeInteger(value.deadline) || value.deadline < 0 || !Number.isFinite(value.remainingMs) || value.remainingMs < 0 || value.remainingMs > durationMs || typeof value.answerText !== 'string' || !/^\d{0,3}$/.test(value.answerText)) throw new Error('Sačuvano vreme ili unos nisu ispravni.');
         if (question.solved && Number(value.answerText) !== problemFromId(value.currentId).answer) throw new Error('Sačuvana ispravka nije ispravna.');
         const reminder = value.reminder;
-        if (!reminder || !Number.isInteger(reminder.count) || reminder.count < 0 || reminder.count > 2 || !Number.isFinite(reminder.progressRemaining) || reminder.progressRemaining < 0 || reminder.progressRemaining > SESSION_MS) throw new Error('Sačuvani podsetnik nije ispravan.');
-        return { version: 1, mode: 'child', targeted: Boolean(value.targeted), pool: [...value.pool], currentId: value.currentId, history: value.history.map(entry => ({ id: entry.id, outcome: entry.outcome })), questionNumber: value.history.length + (question.firstOutcome ? 0 : 1), childQuestion: { attempts: question.attempts, firstOutcome: question.firstOutcome, helpLevel: question.helpLevel, solved: question.solved }, deadline: value.deadline, remainingMs: value.remainingMs, paused: value.paused, answerText: value.answerText, replaceAnswer: Boolean(value.replaceAnswer), reminder: { count: reminder.count, progressRemaining: reminder.progressRemaining, visible: Boolean(reminder.visible) } };
+        if (!reminder || !Number.isInteger(reminder.count) || reminder.count < 0 || reminder.count > 2 || !Number.isFinite(reminder.progressRemaining) || reminder.progressRemaining < 0 || reminder.progressRemaining > durationMs) throw new Error('Sačuvani podsetnik nije ispravan.');
+        return { version: 1, mode: 'child', targeted: Boolean(value.targeted), pool: [...value.pool], currentId: value.currentId, history: value.history.map(entry => ({ id: entry.id, outcome: entry.outcome })), questionNumber: value.history.length + (question.firstOutcome ? 0 : 1), childQuestion: { attempts: question.attempts, firstOutcome: question.firstOutcome, helpLevel: question.helpLevel, solved: question.solved }, durationMs, deadline: value.deadline, remainingMs: value.remainingMs, paused: value.paused, answerText: value.answerText, replaceAnswer: Boolean(value.replaceAnswer), reminder: { count: reminder.count, progressRemaining: reminder.progressRemaining, visible: Boolean(reminder.visible) } };
       }
       globalThis.TablicaCore = Object.freeze({ DAY, SESSION_MS, DEFAULT_SETTINGS, problemFromId, makePool, isWeak, gradeRecord, nextProblem, validRecord, normalizeData, sessionCounts, remainingTime, createChildQuestion, submitChildAnswer, requestChildHelp, canAdvanceChild, childHint, editDigits, shouldNudge, validPin, normalizePinCredential, createPinCredential, verifyPin, failedPinAttempt, normalizeChildSession });
     })();
@@ -599,7 +604,7 @@
         byId(mode === 'setup' ? 'new-pin' : 'current-pin').focus();
       }
       function requireParent(action, description) {
-        if (!settingsLocked() && (!session || session.mode !== 'child')) { action(); return; }
+        if (!settingsLocked() && (!security.credential || !session || session.mode !== 'child')) { action(); return; }
         openPin('verify', action, description || 'Unesite roditeljski PIN za promenu podešavanja.');
       }
       function enterParent() {
@@ -610,7 +615,8 @@
       }
       function parentAccess() {
         if (session && session.mode === 'child') { finishSession(); return; }
-        if (!security.credential) { openPin('setup', () => { parentUnlocked = true; syncSettings(); }); return; }
+        if (securityCorrupt) { requireParent(enterParent); return; }
+        if (!security.credential) { enterParent(); return; }
         if (parentUnlocked) {
           parentUnlocked = false;
           data.settings.mode = 'child';
@@ -692,6 +698,9 @@
         clearChildError(); save();
         byId('child-answer').focus({ preventScroll: true });
       }
+      function durationLabel(minutes) {
+        return `${minutes} ${minutes % 10 === 1 && minutes !== 11 ? 'minut' : 'minuta'}`;
+      }
       function formatTime(milliseconds) {
         const seconds = Math.ceil(milliseconds / 1000);
         return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -713,11 +722,12 @@
       }
       function readSettings() {
         if (settingsLocked() || session) { syncSettings(); return; }
-        data.settings = { mode: document.querySelector('input[name="mode"]:checked').value, operation: document.querySelector('input[name="operation"]:checked').value, tables: [...document.querySelectorAll('input[name="table"]:checked')].map(input => Number(input.value)), nudgeSeconds: Number(byId('nudge-seconds').value), nudgeSound: byId('nudge-sound').checked };
+        data.settings = { mode: document.querySelector('input[name="mode"]:checked').value, operation: document.querySelector('input[name="operation"]:checked').value, tables: [...document.querySelectorAll('input[name="table"]:checked')].map(input => Number(input.value)), durationMinutes: Number(byId('duration-minutes').value), nudgeSeconds: Number(byId('nudge-seconds').value), nudgeSound: byId('nudge-sound').checked };
         save();
         renderSettingsState();
       }
       function syncSettings() {
+        byId('duration-minutes').value = data.settings.durationMinutes;
         byId('nudge-seconds').value = data.settings.nudgeSeconds;
         byId('nudge-sound').checked = data.settings.nudgeSound;
         document.querySelectorAll('input[name="mode"]').forEach(input => { input.checked = input.value === data.settings.mode; });
@@ -729,18 +739,18 @@
         const childMode = data.settings.mode === 'child';
         const locked = settingsLocked();
         const count = Core.makePool(data.settings).length;
-        byId('selection-info').textContent = count ? `${taskCountLabel(count)} · 5 minuta` : 'Izaberite bar jednu tablicu';
+        byId('selection-info').textContent = count ? `${taskCountLabel(count)} · ${durationLabel(data.settings.durationMinutes)}` : 'Izaberite bar jednu tablicu';
         byId('selection-error').hidden = count > 0;
         byId('start-button').disabled = Boolean(session) || count === 0 || securityCorrupt;
-        ['operation-fieldset', 'mode-fieldset', 'tables-fieldset', 'reminder-fieldset'].forEach(id => { byId(id).disabled = Boolean(session) || locked; });
+        ['operation-fieldset', 'mode-fieldset', 'tables-fieldset', 'reminder-fieldset', 'duration-fieldset'].forEach(id => { byId(id).disabled = Boolean(session) || locked; });
         byId('manage-pin').textContent = security.credential ? 'Promeni roditeljski PIN' : 'Podesi roditeljski PIN';
         byId('manage-pin').disabled = Boolean(session) || locked;
         byId('parent-access').disabled = Boolean(session && session.mode === 'parent');
         byId('parent-access').textContent = security.credential && parentUnlocked && !session ? 'Zaključaj' : 'Roditelj';
-        byId('parent-lock-note').textContent = locked ? 'Podešavanja su zaključana. Roditelj ih otključava PIN-om.' : security.credential ? 'Podešavanja su otključana do početka dečje vežbe ili klika na „Zaključaj”.' : 'Pre prve dečje vežbe roditelj postavlja PIN.';
-        byId('start-button').textContent = session ? 'Vežba je u toku' : 'Započni 5 minuta';
+        byId('parent-lock-note').textContent = locked ? 'Podešavanja su zaključana. Roditelj ih otključava PIN-om.' : security.credential ? 'Podešavanja su otključana do početka dečje vežbe ili klika na „Zaključaj”.' : 'PIN je opcionalan. Bez PIN-a slobodno menjate režim i podešavanja.';
+        byId('start-button').textContent = session ? 'Vežba je u toku' : `Započni · ${durationLabel(data.settings.durationMinutes)}`;
         byId('review-tab').disabled = Boolean(session && session.mode === 'child') || locked;
-        byId('intro-description').textContent = childMode ? 'Izaberite tablice, pa dete samo upisuje odgovore. Aplikacija proverava prvi pokušaj i pomaže kad zapne.' : 'Vi čitate zadatak, dete odgovara naglas. Zabeležite kako je prošlo — za pet minuta ste gotovi.';
+        byId('intro-description').textContent = childMode ? 'Izaberite tablice, pa dete samo upisuje odgovore. Aplikacija proverava prvi pokušaj i pomaže kad zapne.' : 'Vi čitate zadatak, dete odgovara naglas. Zabeležite kako je prošlo i vežbajte svojim tempom.';
         byId('ready-description').textContent = childMode ? 'Pročitaj zadatak i upiši svoj odgovor. Ako zapneš, dugme „Treba mi pomoć” daje trag i objašnjenje.' : 'Izaberite tablice i započnite. Svaki put stiže jedno pitanje, a odgovor otkrivate kada želite.';
         const steps = childMode ? [['Pročitaj', 'jedan zadatak'], ['Upiši', 'svoj odgovor'], ['Proveri', 'i vežbaj dalje']] : [['Pročitajte', 'jedan zadatak'], ['Saslušajte', 'detetov odgovor'], ['Zabeležite', 'kako je prošlo']];
         byId('ready-steps').replaceChildren(...steps.map(([title, description]) => { const step = makeElement('span'); step.append(makeElement('strong', '', title), document.createTextNode(description)); return step; }));
@@ -765,13 +775,13 @@
       function startSession(ids) {
         if (session) return;
         if (securityCorrupt) return;
-        if (data.settings.mode === 'child' && !storageAvailable) { showStorageNotice('Za dečju vežbu sa PIN-om potrebno je lokalno čuvanje. Omogućite ga u pregledaču pre početka.'); return; }
+        if (data.settings.mode === 'child' && !storageAvailable) { showStorageNotice('Za čuvanje dečje vežbe potrebno je lokalno čuvanje. Omogućite ga u pregledaču pre početka.'); return; }
         if (data.settings.mode === 'parent' && settingsLocked()) { requireParent(() => { enterParent(); startSession(ids); }); return; }
-        if (data.settings.mode === 'child' && !security.credential) { openPin('setup', () => startSession(ids)); return; }
         const pool = ids ? [...new Set(ids)].filter(id => Core.problemFromId(id)) : Core.makePool(data.settings);
         if (!pool.length) { byId('selection-error').hidden = false; return; }
         const now = Date.now();
-        session = { version: 1, pool, targeted: Boolean(ids), mode: data.settings.mode, history: [], questionNumber: 1, childQuestion: Core.createChildQuestion(), currentId: Core.nextProblem(pool, data.records, [], now), deadline: now + Core.SESSION_MS, remainingMs: Core.SESSION_MS, paused: false, answerText: '', replaceAnswer: false, reminder: { count: 0, progressRemaining: Core.SESSION_MS, visible: false } };
+        const durationMs = data.settings.durationMinutes * 60000;
+        session = { version: 1, pool, targeted: Boolean(ids), mode: data.settings.mode, history: [], questionNumber: 1, childQuestion: Core.createChildQuestion(), currentId: Core.nextProblem(pool, data.records, [], now), durationMs, deadline: now + durationMs, remainingMs: durationMs, paused: false, answerText: '', replaceAnswer: false, reminder: { count: 0, progressRemaining: durationMs, visible: false } };
         mountSession();
       }
       function mountSession() {
@@ -789,9 +799,10 @@
         byId('child-answer').value = session.answerText;
         byId('child-nudge').hidden = !session.reminder.visible;
         clearChildError();
-        byId('session-heading').textContent = session.mode === 'child' ? 'Tvojih 5 minuta' : 'Vaših 5 minuta';
+        byId('session-heading').textContent = session.mode === 'child' ? 'Tvoja vežba' : 'Vaša vežba';
         const sessionType = session.targeted ? `Ciljana vežba · ${taskCountLabel(pool.length)}` : { multiply: 'Množenje', divide: 'Deljenje', mixed: 'Množenje i deljenje' }[data.settings.operation];
-        byId('session-type').textContent = `${session.mode === 'child' ? 'Dečji' : 'Roditeljski'} režim · ${sessionType}`;
+        byId('session-type').textContent = `${session.mode === 'child' ? 'Dečji' : 'Roditeljski'} režim · ${sessionType} · ${durationLabel(session.durationMs / 60000)}`;
+        byId('time-progress').setAttribute('aria-valuemax', String(session.durationMs / 1000));
         byId('target-note').hidden = !session.targeted && pool.length >= 5;
         byId('target-note').textContent = pool.length === 1 ? 'Vežbate samo ovaj zadatak. Za veći razmak izaberite još zadataka.' : pool.length < 5 ? 'Vežbate mali skup zadataka, pa su razmaci između ponavljanja kraći.' : 'Ponavljaju se samo izabrani zadaci, uz razmak između pokušaja.';
         showView('practice');
@@ -810,7 +821,7 @@
         const remaining = Core.remainingTime(session, Date.now());
         byId('timer').textContent = formatTime(remaining);
         byId('timer').classList.toggle('ending', remaining <= 30000);
-        byId('progress-fill').style.width = `${remaining / Core.SESSION_MS * 100}%`;
+        byId('progress-fill').style.width = `${remaining / session.durationMs * 100}%`;
         byId('time-progress').setAttribute('aria-valuenow', String(Math.ceil(remaining / 1000)));
         if (remaining <= 0) finishSession(true);
         else maybeNudge(remaining);
@@ -977,7 +988,7 @@
         if (!session) return;
         if (session.mode === 'child' && !expired && !parentAuthorized) { requireParent(() => { finishSession(false, true); enterParent(); }, 'Unesite roditeljski PIN za raniji završetak dečje vežbe.'); return; }
         clearInterval(interval);
-        summary = { ...session, elapsed: Core.SESSION_MS - Core.remainingTime(session, Date.now()) };
+        summary = { ...session, elapsed: session.durationMs - Core.remainingTime(session, Date.now()) };
         session = null;
         save();
         document.body.classList.remove('session-running', 'child-session');
@@ -989,7 +1000,7 @@
         const childMode = summary.mode === 'child';
         const scored = counts.correct + counts.wrong + counts.help;
         const errors = [...new Set(summary.history.filter(entry => entry.outcome !== 'correct').map(entry => entry.id))];
-        byId('summary-title').textContent = expired ? 'Pet minuta je prošlo. Bravo za trud!' : 'Mala vežba je završena.';
+        byId('summary-title').textContent = expired ? 'Vreme za vežbu je prošlo. Bravo za trud!' : 'Mala vežba je završena.';
         byId('summary-description').textContent = summary.history.length ? 'Svaki pokušaj je korak napred. Rezultati su zabeleženi.' : 'Ovog puta nije bilo ocenjenih odgovora. Možete pokušati ponovo kada vam odgovara.';
         byId('summary-correct').textContent = counts.correct;
         byId('summary-correct-label').textContent = childMode ? 'tačno iz prve' : 'tačnih odgovora';
@@ -1062,6 +1073,11 @@
       function setDataActionsDisabled(disabled) {
         ['import-button', 'reset-button', 'export-button'].forEach(id => { byId(id).disabled = disabled; });
       }
+      for (let minutes = 1; minutes <= 30; minutes += 1) {
+        const option = makeElement('option', '', durationLabel(minutes));
+        option.value = minutes;
+        byId('duration-minutes').append(option);
+      }
       for (let table = 1; table <= 10; table += 1) {
         const label = makeElement('label', 'table-option');
         const input = document.createElement('input'); input.type = 'checkbox'; input.name = 'table'; input.value = table; input.setAttribute('aria-label', `Tablica ${table}`);
@@ -1082,7 +1098,7 @@
       byId('pin-dialog').addEventListener('cancel', event => { if (pinBusy) event.preventDefault(); });
       byId('pin-dialog').addEventListener('close', () => { pinAction = null; ['current-pin', 'new-pin', 'confirm-pin'].forEach(id => { byId(id).value = ''; }); });
       byId('dismiss-nudge').onclick = () => { resetReminder(); save(); };
-      ['nudge-seconds', 'nudge-sound'].forEach(id => byId(id).addEventListener('change', readSettings));
+      ['nudge-seconds', 'nudge-sound', 'duration-minutes'].forEach(id => byId(id).addEventListener('change', readSettings));
       document.querySelectorAll('input[name="mode"], input[name="operation"], input[name="table"]').forEach(input => input.addEventListener('change', readSettings));
       byId('all-tables').onclick = () => { document.querySelectorAll('input[name="table"]').forEach(input => { input.checked = true; }); readSettings(); };
       byId('no-tables').onclick = () => { document.querySelectorAll('input[name="table"]').forEach(input => { input.checked = false; }); readSettings(); };
@@ -1169,7 +1185,7 @@
         showStorageNotice('Podaci su promenjeni u drugom prozoru. Vežba je pauzirana i podešavanja su zaključana. Osvežite stranicu da učitate važeće podatke.');
       });
       syncSettings(); updateWeakCount();
-      if (savedChildSession && security.credential && !securityCorrupt) {
+      if (savedChildSession && !securityCorrupt) {
         session = savedChildSession;
         data.settings.mode = 'child';
         syncSettings();

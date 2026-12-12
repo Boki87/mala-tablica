@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Mala tablica",
   "short_name": "Mala tablica",
-  "description": "Pet minuta vežbe množenja i deljenja za decu i roditelje. Radi i bez interneta.",
+  "description": "Vežbanje množenja i deljenja za decu i roditelje, uz izbor trajanja. Radi i bez interneta.",
   "lang": "sr-Latn",
   "dir": "ltr",
   "start_url": "./",
