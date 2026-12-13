@@ -1,15 +1,29 @@
 const { createHash } = require('node:crypto');
-const { mkdirSync, readFileSync, rmSync, writeFileSync } = require('node:fs');
+const { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } = require('node:fs');
+const { parseEnv } = require('node:util');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const output = path.join(root, 'dist');
 const files = [
-  'index.html', 'pwa.js', 'manifest.webmanifest', 'sw.js',
+  'index.html', 'pwa.js', 'analytics.js', 'analytics-config.js', 'manifest.webmanifest', 'sw.js',
   'icons/icon-192.png', 'icons/icon-512.png',
   'icons/maskable-512.png', 'icons/apple-touch-icon.png'
 ];
 const contents = new Map(files.map(file => [file, readFileSync(path.join(root, file))]));
+const envFile = path.join(root, '.env.local');
+const env = { ...(existsSync(envFile) ? parseEnv(readFileSync(envFile, 'utf8')) : {}), ...process.env };
+const token = env.POSTHOG_PROJECT_TOKEN?.trim();
+const host = env.POSTHOG_HOST?.trim();
+let analyticsConfig = null;
+if (token && host) {
+  const endpoint = new URL(host);
+  if (!token.startsWith('phc_') || endpoint.protocol !== 'https:' || endpoint.username || endpoint.password || endpoint.search || endpoint.hash || endpoint.pathname !== '/') throw new Error('Use a public PostHog project token (phc_...) and an HTTPS ingestion origin.');
+  analyticsConfig = { token, host: endpoint.origin, debug: env.POSTHOG_DEBUG === 'true' };
+} else if (env.NODE_ENV !== 'production') {
+  console.warn('PostHog is disabled: configure POSTHOG_PROJECT_TOKEN and POSTHOG_HOST to enable tracking.');
+}
+contents.set('analytics-config.js', Buffer.from(`window.TablicaAnalyticsConfig = ${JSON.stringify(analyticsConfig)};\n`));
 const hash = createHash('sha256');
 for (const [file, content] of contents) {
   hash.update(file).update('\0').update(String(content.length)).update('\0').update(content);

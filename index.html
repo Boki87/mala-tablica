@@ -12,6 +12,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <meta name="description" content="Vežbanje tablice množenja i deljenja za decu i roditelje, uz izbor trajanja i pamćenje grešaka samo u ovom pregledaču.">
   <title>Mala tablica — množenje i deljenje</title>
+  <script src="./analytics-config.js" defer></script>
+  <script src="./analytics.js" defer></script>
   <style>
     :root { color-scheme: light; --ink: #173834; --muted: #5d726e; --teal: #155e58; --teal-dark: #104b46; --mint: #e5f3ed; --line: #dce6e2; --paper: #fff; --red: #a33d38; --red-bg: #fff0ed; --bg: #f3f7f5; --radius: 22px; }
     * { box-sizing: border-box; }
@@ -297,10 +299,10 @@
   <footer class="shell"><div><details><summary>Kako radi ponavljanje?</summary>
     <p>U redovnoj vežbi slabi zadaci dobijaju prednost. Posle greške sledi bar 3 druga pitanja, a posle tačnog odgovora razmak raste. Ako izaberete mali broj zadataka, razmak se prilagođava tom broju.</p>
     <p>Za naredne dane pamti se termin ponavljanja: posle tačnog odgovora za 1, 3, 7, 14, pa 30 dana. Ako vežbate ranije, mogu se pojaviti i ti zadaci. Ciljana vežba koristi samo izabrane zadatke.</p>
-    <p>Za množenje se 7 × 8 i 8 × 7 pamte odvojeno. U dečjem režimu pauza, raniji izlazak i roditeljska podešavanja traže PIN. Osvežavanje nastavlja istu dečju sesiju sa istim prvim pokušajem i preostalim vremenom. Svaka ocena i stanje dečje sesije čuvaju se zajedno.</p>
+    <p>Za množenje se 7 × 8 i 8 × 7 pamte odvojeno. U dečjem režimu pauza, raniji izlazak i roditeljska podešavanja traže PIN samo ako je postavljen. Osvežavanje nastavlja istu dečju sesiju sa istim prvim pokušajem i preostalim vremenom. Svaka ocena i stanje dečje sesije čuvaju se zajedno.</p>
     <p>Prečice u roditeljskom režimu: <kbd>Space</kbd> odgovor, <kbd>1</kbd> tačno, <kbd>2</kbd> pogrešno, <kbd>3</kbd> preskoči, <kbd>P</kbd> pauza. Tačnost ne uključuje preskočene zadatke.</p>
     <p>U dečjem režimu odgovor se unosi numeričkom tastaturom u aplikaciji ili fizičkom tastaturom. <kbd>Enter</kbd> u polju za odgovor proverava unos. Računa se samo prvi pokušaj. Pomoć pre odgovora beleži se posebno; ispravke ne menjaju prvi rezultat. Blagi podsetnik ne daje ocenu niti otkriva rešenje.</p>
-  </details><div class="footer-tools"><button class="link-button" id="export-button">Sačuvaj kopiju rezultata</button><button class="link-button" id="import-button">Učitaj kopiju</button><button class="link-button" id="reset-button">Obriši rezultate</button></div><input type="file" id="import-file" accept="application/json,.json" hidden><p id="data-message" role="status" class="small" style="margin-top:8px"></p></div><div class="privacy"><strong>Vaši rezultati ostaju kod vas.</strong><br>Bez naloga · bez reklama · radi bez interneta<br>Podaci se čuvaju samo u ovom pregledaču.</div></footer>
+  </details><div class="footer-tools"><button class="link-button" id="export-button">Sačuvaj kopiju rezultata</button><button class="link-button" id="import-button">Učitaj kopiju</button><button class="link-button" id="reset-button">Obriši rezultate</button></div><input type="file" id="import-file" accept="application/json,.json" hidden><p id="data-message" role="status" class="small" style="margin-top:8px"></p></div><div class="privacy"><strong>Vaši rezultati ostaju kod vas.</strong><br>Bez naloga · bez reklama · radi bez interneta<br>Rezultati i PIN čuvaju se samo u ovom pregledaču.<details id="analytics-notice" hidden><summary>Statistika korišćenja</summary><p>PostHog nam pomaže da vidimo koliko se aplikacija koristi. Pamti nasumičan identifikator pregledača i beleži posete, navigaciju i početak ili kraj vežbe. Odgovori, rezultati i PIN se ne šalju. Nema snimanja ekrana.</p></details></div></footer>
   <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="actions"><button class="btn" id="dialog-cancel">Otkaži</button><button class="btn danger" id="dialog-confirm">Potvrdi</button></div></dialog>
   <dialog id="pin-dialog" aria-labelledby="pin-title" aria-describedby="pin-description"><form id="pin-form" novalidate><h2 id="pin-title">Roditeljski PIN</h2><p id="pin-description"></p><label class="pin-field" id="current-pin-field">PIN<input id="current-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label><div id="new-pin-fields"><label class="pin-field">Novi PIN (4–6 cifara)<input id="new-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label><label class="pin-field">Ponovite novi PIN<input id="confirm-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label></div><p id="pin-error" class="selection-error" role="alert"></p><div class="actions"><button class="btn" type="button" id="pin-cancel">Otkaži</button><button class="btn primary" type="submit" id="pin-submit">Otključaj</button></div></form></dialog>
   <noscript><p class="shell storage-notice">Za ovu aplikaciju je potrebno da omogućite JavaScript u pregledaču.</p></noscript>
@@ -783,6 +785,13 @@
         const durationMs = data.settings.durationMinutes * 60000;
         session = { version: 1, pool, targeted: Boolean(ids), mode: data.settings.mode, history: [], questionNumber: 1, childQuestion: Core.createChildQuestion(), currentId: Core.nextProblem(pool, data.records, [], now), durationMs, deadline: now + durationMs, remainingMs: durationMs, paused: false, answerText: '', replaceAnswer: false, reminder: { count: 0, progressRemaining: durationMs, visible: false } };
         mountSession();
+        trackPractice('practice_started', session);
+      }
+      function trackPractice(event, practice, completion) {
+        if (!practice) return;
+        try {
+          globalThis.TablicaAnalytics?.capture(event, { learner_mode: practice.mode, operation: data.settings.operation, duration_minutes: practice.durationMs / 60000, targeted: practice.targeted, completion });
+        } catch { /* Analytics must never interrupt a practice session. */ }
       }
       function mountSession() {
         const pool = session.pool;
@@ -989,6 +998,7 @@
         if (session.mode === 'child' && !expired && !parentAuthorized) { requireParent(() => { finishSession(false, true); enterParent(); }, 'Unesite roditeljski PIN za raniji završetak dečje vežbe.'); return; }
         clearInterval(interval);
         summary = { ...session, elapsed: session.durationMs - Core.remainingTime(session, Date.now()) };
+        trackPractice('practice_finished', summary, expired ? 'timer' : 'manual');
         session = null;
         save();
         document.body.classList.remove('session-running', 'child-session');

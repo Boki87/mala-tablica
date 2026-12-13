@@ -106,7 +106,7 @@ Možete uključiti tih, kratak zvučni signal. Ako pregledač ne dozvoli zvuk, p
 
 ## Čuvanje rezultata
 
-Rezultati, izbor tablica, podsetnici i aktivna dečja sesija pamte se zajedno u `localStorage`, pod ključem `mala-tablica.v1`, tako da se ocena i stanje prvog pokušaja čuvaju istim upisom. PIN je u zasebnom ključu. Mreža služi samo za preuzimanje aplikacije i njenih ažuriranja; nema slanja rezultata, spoljnih fontova, analitike ni backenda. Podaci se ne dele između uređaja, profila ili različitih pregledača. U privatnom prozoru mogu nestati po zatvaranju; brisanje podataka pregledača takođe briše rezultate.
+Rezultati, izbor tablica, podsetnici i aktivna dečja sesija pamte se zajedno u `localStorage`, pod ključem `mala-tablica.v1`, tako da se ocena i stanje prvog pokušaja čuvaju istim upisom. PIN je u zasebnom ključu. Rezultati i PIN se ne šalju. Podešena onlajn verzija koristi PostHog za statistiku poseta i korišćenja, kako je opisano ispod. Nema spoljnih fontova ni backenda aplikacije. Podaci se ne dele između uređaja, profila ili različitih pregledača. U privatnom prozoru mogu nestati po zatvaranju; brisanje podataka pregledača takođe briše rezultate.
 
 Kod direktno otvorenih HTML datoteka ponašanje skladištenja zavisi od pregledača. Koristite isti pregledač i istu putanju. Pre prenosa ili preimenovanja aplikacije kliknite „Sačuvaj kopiju rezultata”, pa na novom mestu „Učitaj kopiju”. Učitavanje proverava format i traži potvrdu pre zamene podataka. Ako čuvanje nije dostupno, aplikacija prikazuje obaveštenje i nastavlja da radi u memoriji.
 
@@ -115,3 +115,27 @@ Ako je potrebno posluživanje na lokalnoj adresi, iz ovog foldera pokrenite `pyt
 ## Provera
 
 Provere logike, PIN-a, tastature, podsetnika i obnove sesije, bez dodatnih paketa: `node --test tests/*.test.cjs`.
+
+
+## PostHog statistika
+
+Posebna organizacija i projekat: **Mala tablica**, EU Cloud, [Web analytics](https://eu.posthog.com/project/398150/web).
+
+U Vercel-u otvorite **Settings → Environment Variables** i dodajte za **Production**:
+
+- `POSTHOG_PROJECT_TOKEN`: javni Project token iz PostHog podešavanja projekta (počinje sa `phc_`, nikada lični API ključ).
+- `POSTHOG_HOST`: ingestion host iz podešavanja projekta. Za ovaj projekat: `https://eu.i.posthog.com`.
+
+Posle promene promenljivih uradite novi deployment. Lokalni `.env.local` već sadrži konfiguraciju i ne ulazi u Git. `npm run build` ubacuje samo ove javne vrednosti u `dist/analytics-config.js`; ostale promenljive i env datoteke ne ulaze u objavu. Bez konfiguracije build radi normalno, a analitika je isključena. Samostalni HTML i server koji poslužuje izvorne datoteke takođe nemaju uključenu analitiku.
+
+Analitika radi samo na `https://tablica.rs` i `https://www.tablica.rs`. Vercel preview adrese i lokalni serveri ne ulaze u statistiku. Za izričito lokalno testiranje postavite `POSTHOG_DEBUG=true` u `.env.local`, napravite build i poslužite `dist/` preko localhost-a. Takvi događaji imaju `is_test=true`; isključite ih filterom u izveštajima. Ne postavljajte debug promenljivu u Vercel-u.
+
+Beleže se:
+
+- `$pageview` / `$pageleave`: posete i trajanje posete; nasumičan ID pregledača služi za procenu broja jedinstvenih posetilaca i ponovnih dolazaka.
+- Ograničeni `$autocapture`: klikovi na navigaciju i početak vežbe, bez sadržaja elemenata i bez unosa iz forme.
+- `practice_started` / `practice_finished`: režim, operacija, izabrano trajanje, da li je vežba ciljana i da li je završena istekom vremena ili ručno. Osvežavanje obnavlja vežbu bez ponovnog događaja početka.
+
+Ne šalju se zadaci, odgovori, tačnost, istorija grešaka, rezervne kopije ni PIN. Nema identifikacije naloga, snimanja sesija, sadržaja formi, konzolnih logova ili praćenja grešaka. Nasumičan ID čuva se u lokalnom skladištu pregledača, bez PostHog kolačića. Broj jedinstvenih posetilaca predstavlja pregledače, ne nužno pojedinačne osobe: deljeni uređaj može koristiti više ljudi. Poštuju se Do Not Track i Global Privacy Control. Blokirana analitika i rad bez interneta ne prekidaju vežbu; offline korišćenje se ne meri pouzdano.
+
+PostHog ne uvodi baner za saglasnost ovim povezivanjem. Način pribavljanja saglasnosti možete podesiti naknadno; implementacija trenutno prati podešavanja privatnosti pregledača. Obrnuti proksi može se dodati ako želite da ublažite blokiranje analitike. [Dokumentacija instalacije](https://posthog.com/docs/web-analytics/installation/html-snippet).

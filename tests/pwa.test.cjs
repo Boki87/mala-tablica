@@ -71,7 +71,7 @@ test('installed shell reopens offline, including query URLs and every required a
   for (const url of ['https://example.test/math/', 'https://example.test/math/index.html?from=home']) {
     assert.match(await (await app.request(url)).text(), /<title>Mala tablica/);
   }
-  for (const asset of ['pwa.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png']) {
+  for (const asset of ['pwa.js', 'analytics.js', 'analytics-config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png']) {
     assert.ok((await (await app.request(`https://example.test/math/${asset}`, 'cors')).arrayBuffer()).byteLength > 0);
   }
 });
