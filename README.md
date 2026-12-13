@@ -1,6 +1,6 @@
 # Mala tablica
 
-Samostalna aplikacija na srpskom (latinica) za vežbanje tablice množenja i deljenja: usmeno sa roditeljem ili samostalno u dečjem režimu.
+Samostalna aplikacija na srpskom (latinica ili ćirilica) za vežbanje tablice množenja i deljenja: usmeno sa roditeljem ili samostalno u dečjem režimu.
 
 ## Pokretanje
 
@@ -56,14 +56,18 @@ Postavite sadržaj ovog foldera na statički hosting sa važećim HTTPS sertifik
 
 **Lokalno testiranje:** `http://localhost:8768/` na samom računaru podržava PWA funkcije. Obična mrežna adresa poput `http://192.168.50.187:8768/` na telefonu ne podržava service worker, instalaciju PWA ni Web Crypto za PIN. Za telefon koristite HTTPS hosting ili lokalni HTTPS sa sertifikatom kome telefon veruje. Otvoren port u firewall-u sam po sebi ne rešava HTTPS uslov. Direktno otvaranje `file://` zadržava osnovno vežbanje, bez PWA funkcija.
 
-1. Izaberite „Roditeljski” ili „Dečji” režim, zatim množenje, deljenje ili mešano i brojeve 1–10. Kod množenja izbor važi za oba činioca, a kod deljenja za delilac i količnik (rezultat).
+1. Izaberite pismo (Latinica / Ћирилица), pa „Roditeljski” ili „Dečji” režim, zatim množenje, deljenje ili mešano i brojeve 1–10. Kod množenja izbor važi za oba činioca, a kod deljenja za delilac i količnik (rezultat).
 2. Izaberite trajanje od 1 do 30 minuta (podrazumevano 5), pa kliknite „Započni”. Izbor se pamti za sledeću vežbu i čuva u rezervnim kopijama. U roditeljskom režimu čitajte pitanja naglas, a u dečjem dete upisuje odgovore.
 3. Roditeljski režim nudi otkrivanje odgovora i dugmad „Tačno”, „Pogrešno” i „Preskoči”. Dečji režim nudi automatsku proveru i dugme „Treba mi pomoć”.
 4. Posle vežbe otvorite „Pregled grešaka”. Možete vežbati sve prikazane slabe zadatke, označeni izbor ili jedan zadatak.
 
 „Pauza” zaustavlja sat; u dečjem režimu traži se roditeljski PIN samo ako je postavljen. Nastavak već pauzirane vežbe je slobodan. „Vrati prethodno” u roditeljskom režimu poništava poslednju ocenu i vraća taj zadatak, bez vraćanja vremena. Po isteku izabranog vremena neocenjeni zadatak se ne ubraja u rezultate. Osvežavanje ili ponovno otvaranje stranice obnavlja aktivnu dečju sesiju sa istim zadatkom, unosom, prvim rezultatom i prvobitnim rokom. Vreme teče i dok je stranica zatvorena, osim ako ju je roditelj pauzirao. Roditeljske sesije se ne obnavljaju.
 
-Prečice u roditeljskom režimu: **Space** za otkrivanje/sakrivanje odgovora, **1** tačno, **2** pogrešno, **3** preskoči, **P** pauza/nastavak. Kada je dugme u fokusu, Space aktivira to dugme kao i inače. U dečjem režimu **Enter** proverava unos; brojevi su namenjeni unosu odgovora i ne ocenjuju zadatak ručno.
+Prečice u roditeljskom režimu: **Space** za otkrivanje/sakrivanje odgovora, **1** tačno, **2** pogrešno, **3** preskoči, **P** pauza/nastavak. Kada je dugme u fokusu, Space aktivira to dugme kao i inače. U dečjem režimu **Enter** proverava unos ili prelazi na sledeći zadatak kada je nastavak omogućen; brojevi su namenjeni unosu odgovora i ne ocenjuju zadatak ručno.
+
+## Izbor pisma
+
+U podešavanjima izaberite „Latinica” ili „Ћирилица”. Izbor se pamti na ovom uređaju i čuva u rezervnim kopijama; stare kopije podrazumevaju latinicu. Pismo se primenjuje na uputstva, pomoć, poruke, pregled rezultata, dijaloge i uputstva za instalaciju. Nazivi pregledača, tehničke skraćenice, prečice na tastaturi i adrese ostaju prepoznatljivi. Brojevi, zadaci, ocene i PIN se ne menjaju. Promena pisma koristi istu roditeljsku zaštitu kao ostala podešavanja i nije dostupna tokom vežbe.
 
 ## Dečji režim
 
@@ -71,7 +75,7 @@ Prečice u roditeljskom režimu: **Space** za otkrivanje/sakrivanje odgovora, **
 - Za svako pojavljivanje zadatka beleži se samo prvi ispravno unet odgovor: tačan ili pogrešan. Dalje ispravke ne dodaju ocene, ne povećavaju tačnost i ne popravljaju niz samostalno tačnih odgovora.
 - Posle prvog pogrešnog odgovora prikazuje se mali trag. Posle drugog pogrešnog odgovora prikazuje se objašnjenje i omogućava nastavak bez beskrajnog pogađanja.
 - „Treba mi pomoć” prvo daje trag, a sledeći korak potpuno objašnjenje. Ako je pomoć zatražena pre prvog odgovora, zadatak se jednom beleži kao „Pomoć pre odgovora”, ostaje za ponavljanje i ne može se računati kao samostalno tačan. Pomoć nakon pogrešnog prvog odgovora ne dodaje novu ocenu.
-- „Sledeći zadatak” se pojavljuje posle tačnog odgovora ili čitanja potpunog objašnjenja. Nema dugmeta „Preskoči”, ručnog ocenjivanja, otkrivanja rešenja prečicom ni poništavanja prvog rezultata.
+- Dugme „Proveri” ostaje na istom mestu i prelazi u „Sledeći zadatak” posle tačnog odgovora ili prikaza potpunog objašnjenja. Nastavak zahteva novi klik; brzi uzastopni klikovi i držanje Enter-a ne preskaču povratnu poruku. Posle objašnjenja „Pokušaj ponovo” vraća proveru, a unos nove cifre takođe omogućava ispravku. Nema dugmeta „Preskoči”, ručnog ocenjivanja, otkrivanja rešenja prečicom ni poništavanja prvog rezultata.
 - Na kraju je prikazana samostalna tačnost iz prvog pokušaja: broj samostalno tačnih odgovora podeljen ukupnim brojem zadataka sa tačnim, pogrešnim ili potpomognutim prvim pokušajem. Pomoć pre odgovora ulazi u ukupan broj, ali ne u broj samostalno tačnih odgovora.
 - Za pauzu, raniji završetak, prelazak u roditeljski režim, pregled rezultata i promenu podešavanja potreban je roditeljski PIN samo ako je postavljen. Bez PIN-a kontrole su dostupne bez provere. Po isteku izabranog vremena sesija se automatski završava; sa postavljenim PIN-om podešavanja ostaju zaključana. Nova dečja vežba može da se pokrene sa istim izborom. Rezultati oba režima dele postojeći pregled po zadatku.
 - Stari rezultati i rezervne kopije ostaju podržani. Bez sačuvanog režima podrazumeva se roditeljski režim; ako je PIN već postavljen, pri ponovnom otvaranju aplikacija je u zaključanom dečjem režimu.

@@ -112,8 +112,9 @@
     .learner-picker .mode-option { flex: 1; }
     .learner-picker .mode-option span { justify-content: center; padding: 12px 8px; }
     .child-answer-form { max-width: 370px; margin: 0 auto; text-align: left; }
-    .child-answer-row { display: flex; gap: 10px; }
-    .child-answer-row input { width: 100%; min-width: 0; min-height: 54px; padding: 8px 14px; border: 2px solid #a8cbbb; border-radius: 11px; color: var(--ink); background: #fff; font-size: 1.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+    .child-answer-row { display: grid; grid-template-columns: minmax(0, 1fr) 152px; gap: 10px; }
+    .child-answer-row .btn { width: 100%; height: 54px; min-height: 54px; padding: 8px; line-height: 1.2; }
+    .child-answer-row input { width: 100%; min-width: 0; height: 54px; padding: 8px 14px; border: 2px solid #a8cbbb; border-radius: 11px; color: var(--ink); background: #fff; font-size: 1.5rem; line-height: 1.2; text-align: center; font-variant-numeric: tabular-nums; }
     .child-feedback { min-height: 28px; margin: 16px 0 8px; font-weight: 650; }
     .child-feedback.success { color: var(--teal); }
     .child-help { max-width: 470px; margin: 14px auto; padding: 16px 18px; background: #edf5f1; border: 1px solid #cee0d5; border-radius: 13px; text-align: left; }
@@ -239,6 +240,7 @@
         <aside class="card setup" aria-labelledby="setup-title">
           <h2 id="setup-title">Šta danas vežbamo?</h2>
           <p class="lock-note" id="parent-lock-note"></p><button class="link-button" id="manage-pin">Podesi roditeljski PIN</button>
+          <fieldset id="script-fieldset"><label class="filter" for="writing-script">Pismo<select id="writing-script" data-script-fixed><option value="latn" lang="sr-Latn">Latinica</option><option value="cyrl" lang="sr-Cyrl">Ћирилица</option></select></label></fieldset>
           <fieldset id="mode-fieldset"><legend class="section-label">Režim vežbanja</legend><div class="learner-picker">
             <label class="mode-option"><input type="radio" name="mode" value="parent" checked><span>Roditeljski</span></label>
             <label class="mode-option"><input type="radio" name="mode" value="child"><span>Dečji</span></label>
@@ -270,7 +272,7 @@
                   <div class="child-nudge" id="child-nudge" role="status" aria-live="polite" hidden>Polako, imaš vremena. Ako zapneš, klikni „Treba mi pomoć”.<button class="link-button" type="button" id="dismiss-nudge">U redu</button></div>
                   <p class="child-feedback" id="child-feedback" role="status" aria-live="polite"></p>
                   <div class="child-help" id="child-help-panel" hidden><h3 id="child-help-title">Mali trag</h3><p id="child-help-text"></p></div>
-                  <div class="child-actions"><button class="btn" id="child-help-button" type="button">Treba mi pomoć</button><button class="btn primary" id="child-next" type="button" hidden>Sledeći zadatak</button></div>
+                  <div class="child-actions"><button class="btn" id="child-help-button" type="button">Treba mi pomoć</button><button class="link-button" id="child-retry" type="button" hidden>Pokušaj ponovo</button></div>
                   <p class="child-rule" id="child-rule">Računa se samostalan prvi pokušaj. Za teže zadatke tu je pomoć.</p>
                 </div>
               </div>
@@ -301,7 +303,7 @@
     <p>Za naredne dane pamti se termin ponavljanja: posle tačnog odgovora za 1, 3, 7, 14, pa 30 dana. Ako vežbate ranije, mogu se pojaviti i ti zadaci. Ciljana vežba koristi samo izabrane zadatke.</p>
     <p>Za množenje se 7 × 8 i 8 × 7 pamte odvojeno. U dečjem režimu pauza, raniji izlazak i roditeljska podešavanja traže PIN samo ako je postavljen. Osvežavanje nastavlja istu dečju sesiju sa istim prvim pokušajem i preostalim vremenom. Svaka ocena i stanje dečje sesije čuvaju se zajedno.</p>
     <p>Prečice u roditeljskom režimu: <kbd>Space</kbd> odgovor, <kbd>1</kbd> tačno, <kbd>2</kbd> pogrešno, <kbd>3</kbd> preskoči, <kbd>P</kbd> pauza. Tačnost ne uključuje preskočene zadatke.</p>
-    <p>U dečjem režimu odgovor se unosi numeričkom tastaturom u aplikaciji ili fizičkom tastaturom. <kbd>Enter</kbd> u polju za odgovor proverava unos. Računa se samo prvi pokušaj. Pomoć pre odgovora beleži se posebno; ispravke ne menjaju prvi rezultat. Blagi podsetnik ne daje ocenu niti otkriva rešenje.</p>
+    <p>U dečjem režimu odgovor se unosi numeričkom tastaturom u aplikaciji ili fizičkom tastaturom. <kbd>Enter</kbd> proverava unos ili prelazi na sledeći zadatak kada je nastavak omogućen. Računa se samo prvi pokušaj. Pomoć pre odgovora beleži se posebno; ispravke ne menjaju prvi rezultat. Blagi podsetnik ne daje ocenu niti otkriva rešenje.</p>
   </details><div class="footer-tools"><button class="link-button" id="export-button">Sačuvaj kopiju rezultata</button><button class="link-button" id="import-button">Učitaj kopiju</button><button class="link-button" id="reset-button">Obriši rezultate</button></div><input type="file" id="import-file" accept="application/json,.json" hidden><p id="data-message" role="status" class="small" style="margin-top:8px"></p></div><div class="privacy"><strong>Vaši rezultati ostaju kod vas.</strong><br>Bez naloga · bez reklama · radi bez interneta<br>Rezultati i PIN čuvaju se samo u ovom pregledaču.<details id="analytics-notice" hidden><summary>Statistika korišćenja</summary><p>PostHog nam pomaže da vidimo koliko se aplikacija koristi. Pamti nasumičan identifikator pregledača i beleži posete, navigaciju i početak ili kraj vežbe. Odgovori, rezultati i PIN se ne šalju. Nema snimanja ekrana.</p></details></div></footer>
   <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="actions"><button class="btn" id="dialog-cancel">Otkaži</button><button class="btn danger" id="dialog-confirm">Potvrdi</button></div></dialog>
   <dialog id="pin-dialog" aria-labelledby="pin-title" aria-describedby="pin-description"><form id="pin-form" novalidate><h2 id="pin-title">Roditeljski PIN</h2><p id="pin-description"></p><label class="pin-field" id="current-pin-field">PIN<input id="current-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label><div id="new-pin-fields"><label class="pin-field">Novi PIN (4–6 cifara)<input id="new-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label><label class="pin-field">Ponovite novi PIN<input id="confirm-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label></div><p id="pin-error" class="selection-error" role="alert"></p><div class="actions"><button class="btn" type="button" id="pin-cancel">Otkaži</button><button class="btn primary" type="submit" id="pin-submit">Otključaj</button></div></form></dialog>
@@ -312,7 +314,7 @@
       const DAY = 86400000;
       const SESSION_MS = 300000;
       const OPERATIONS = ['multiply', 'divide', 'mixed'];
-      const DEFAULT_SETTINGS = { mode: 'parent', operation: 'mixed', tables: Array.from({ length: 10 }, (_, index) => index + 1), durationMinutes: 5, nudgeSeconds: 45, nudgeSound: false };
+      const DEFAULT_SETTINGS = { mode: 'parent', script: 'latn', operation: 'mixed', tables: Array.from({ length: 10 }, (_, index) => index + 1), durationMinutes: 5, nudgeSeconds: 45, nudgeSound: false };
       function problemFromId(id) {
         const match = typeof id === 'string' && /^([md]):(10|[1-9]):(10|[1-9])$/.exec(id);
         if (!match) return null;
@@ -409,12 +411,14 @@
         if (!settings || !OPERATIONS.includes(settings.operation) || !Array.isArray(settings.tables) || settings.tables.length > 10 || settings.tables.some(table => !Number.isInteger(table) || table < 1 || table > 10)) throw new Error('Podešavanja u kopiji nisu ispravna.');
         const mode = settings.mode === undefined ? 'parent' : settings.mode;
         if (!['parent', 'child'].includes(mode)) throw new Error('Režim vežbanja u kopiji nije ispravan.');
+        const script = settings.script === undefined ? 'latn' : settings.script;
+        if (!['latn', 'cyrl'].includes(script)) throw new Error('Pismo u kopiji nije ispravno.');
         const nudgeSeconds = settings.nudgeSeconds === undefined ? 45 : settings.nudgeSeconds;
         const nudgeSound = settings.nudgeSound === undefined ? false : settings.nudgeSound;
         const durationMinutes = settings.durationMinutes === undefined ? 5 : settings.durationMinutes;
         if (!Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 30) throw new Error('Trajanje vežbe mora biti od 1 do 30 minuta.');
         if (![0, 30, 45, 60, 90].includes(nudgeSeconds) || typeof nudgeSound !== 'boolean') throw new Error('Podešavanja podsetnika nisu ispravna.');
-        return { version: 1, settings: { mode, operation: settings.operation, tables: [...new Set(settings.tables)].sort((first, second) => first - second), durationMinutes, nudgeSeconds, nudgeSound }, records };
+        return { version: 1, settings: { mode, script, operation: settings.operation, tables: [...new Set(settings.tables)].sort((first, second) => first - second), durationMinutes, nudgeSeconds, nudgeSound }, records };
       }
       function sessionCounts(history) {
         return history.reduce((counts, entry) => { counts[entry.outcome] += 1; return counts; }, { correct: 0, wrong: 0, skip: 0, help: 0 });
@@ -508,9 +512,85 @@
         if (question.solved && Number(value.answerText) !== problemFromId(value.currentId).answer) throw new Error('Sačuvana ispravka nije ispravna.');
         const reminder = value.reminder;
         if (!reminder || !Number.isInteger(reminder.count) || reminder.count < 0 || reminder.count > 2 || !Number.isFinite(reminder.progressRemaining) || reminder.progressRemaining < 0 || reminder.progressRemaining > durationMs) throw new Error('Sačuvani podsetnik nije ispravan.');
-        return { version: 1, mode: 'child', targeted: Boolean(value.targeted), pool: [...value.pool], currentId: value.currentId, history: value.history.map(entry => ({ id: entry.id, outcome: entry.outcome })), questionNumber: value.history.length + (question.firstOutcome ? 0 : 1), childQuestion: { attempts: question.attempts, firstOutcome: question.firstOutcome, helpLevel: question.helpLevel, solved: question.solved }, durationMs, deadline: value.deadline, remainingMs: value.remainingMs, paused: value.paused, answerText: value.answerText, replaceAnswer: Boolean(value.replaceAnswer), reminder: { count: reminder.count, progressRemaining: reminder.progressRemaining, visible: Boolean(reminder.visible) } };
+        return { version: 1, mode: 'child', targeted: Boolean(value.targeted), pool: [...value.pool], currentId: value.currentId, history: value.history.map(entry => ({ id: entry.id, outcome: entry.outcome })), questionNumber: value.history.length + (question.firstOutcome ? 0 : 1), childQuestion: { attempts: question.attempts, firstOutcome: question.firstOutcome, helpLevel: question.helpLevel, solved: question.solved }, durationMs, deadline: value.deadline, remainingMs: value.remainingMs, paused: value.paused, answerText: value.answerText, replaceAnswer: Boolean(value.replaceAnswer), retryAfterHelp: Boolean(value.retryAfterHelp && !question.solved && question.helpLevel >= 2), reminder: { count: reminder.count, progressRemaining: reminder.progressRemaining, visible: Boolean(reminder.visible) } };
       }
       globalThis.TablicaCore = Object.freeze({ DAY, SESSION_MS, DEFAULT_SETTINGS, problemFromId, makePool, isWeak, gradeRecord, nextProblem, validRecord, normalizeData, sessionCounts, remainingTime, createChildQuestion, submitChildAnswer, requestChildHelp, canAdvanceChild, childHint, editDigits, shouldNudge, validPin, normalizePinCredential, createPinCredential, verifyPin, failedPinAttempt, normalizeChildSession });
+    })();
+  </script>
+  <script id="tablica-text">
+    (() => {
+      'use strict';
+      // Keep Serbian copy in Latin script in the source. Render both scripts from
+      // that original, including text added later by practice, dialogs and PWA UI.
+      const latin = 'abcčćdđefghijklmnoprsštuvzž';
+      const cyrillic = 'абцчћдђефгхијклмнопрсштувзж';
+      const letters = Object.fromEntries([...latin].flatMap((letter, index) => [[letter, cyrillic[index]], [letter.toUpperCase(), cyrillic[index].toUpperCase()]]));
+      const digraphs = { nj: 'њ', Nj: 'Њ', NJ: 'Њ', lj: 'љ', Lj: 'Љ', LJ: 'Љ', dž: 'џ', Dž: 'Џ', DŽ: 'Џ' };
+      const protectedText = /(https?:\/\/[^\s<>]+|\b(?:PostHog|JavaScript|Android|Chrome|Safari|iPhone|iPad|PIN|PWA|JSON|HTTPS|HTTP|HTML|CSS|JS|URL)\b)/g;
+      function toCyrillic(text) {
+        return String(text).split(protectedText).map((part, index) => index % 2 ? part : part.replace(/dž|Dž|DŽ|nj|Nj|NJ|lj|Lj|LJ|[a-zčćđšž]/gi, letter => digraphs[letter] || letters[letter] || letter)).join('');
+      }
+      const api = { toCyrillic };
+      globalThis.TablicaText = api;
+      if (typeof document === 'undefined') return;
+      let script = 'latn';
+      const originals = new WeakMap();
+      const attributes = new WeakMap();
+      const textAttributes = ['aria-label', 'aria-valuetext', 'title', 'placeholder', 'alt'];
+      const ignored = 'script, style, noscript, textarea, kbd, [data-script-fixed]';
+      function render(source) { return script === 'cyrl' ? toCyrillic(source) : source; }
+      function updateText(node) {
+        if (!node.parentElement || node.parentElement.closest(ignored)) return;
+        const previous = originals.get(node);
+        const source = previous && node.data === previous.rendered ? previous.source : node.data;
+        const rendered = render(source);
+        originals.set(node, { source, rendered });
+        if (node.data !== rendered) node.data = rendered;
+      }
+      function updateAttributes(element) {
+        if (element.closest(ignored)) return;
+        const saved = attributes.get(element) || {};
+        for (const name of textAttributes) {
+          const value = element.getAttribute(name);
+          if (value === null) { delete saved[name]; continue; }
+          const source = saved[name] && value === saved[name].rendered ? saved[name].source : value;
+          const rendered = render(source);
+          saved[name] = { source, rendered };
+          if (value !== rendered) element.setAttribute(name, rendered);
+        }
+        attributes.set(element, saved);
+      }
+      function updateTree(root) {
+        if (root.nodeType === Node.TEXT_NODE) { updateText(root); return; }
+        if (root.nodeType !== Node.ELEMENT_NODE || root.closest(ignored)) return;
+        updateAttributes(root);
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          if (walker.currentNode.nodeType === Node.TEXT_NODE) updateText(walker.currentNode);
+          else updateAttributes(walker.currentNode);
+        }
+      }
+      const observer = new MutationObserver(changes => {
+        observer.disconnect();
+        for (const change of changes) {
+          if (change.type === 'childList') change.addedNodes.forEach(updateTree);
+          else if (change.type === 'characterData') updateText(change.target);
+          else updateAttributes(change.target);
+        }
+        observe();
+      });
+      function observe() {
+        observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: textAttributes });
+      }
+      api.apply = next => {
+        script = next === 'cyrl' ? 'cyrl' : 'latn';
+        observer.disconnect();
+        document.documentElement.lang = script === 'cyrl' ? 'sr-Cyrl' : 'sr-Latn';
+        updateTree(document.documentElement);
+        observe();
+      };
+      Object.freeze(api);
+      observe();
     })();
   </script>
   <script id="tablica-app">
@@ -529,6 +609,7 @@
       let selected = new Set();
       let visibleReviewIds = [];
       let lastGradeAt = -Infinity;
+      const CHILD_ACTION_GAP_MS = 400;
       let pendingAction = null;
       let security = { credential: null, failures: 0, lockedUntil: 0 };
       let securityCorrupt = false;
@@ -697,7 +778,9 @@
         byId('child-answer').value = Core.editDigits(current, key);
         session.answerText = byId('child-answer').value;
         session.replaceAnswer = false;
+        if (session.childQuestion.helpLevel >= 2) session.retryAfterHelp = true;
         clearChildError(); save();
+        renderChildQuestion(Core.problemFromId(session.currentId));
         byId('child-answer').focus({ preventScroll: true });
       }
       function durationLabel(minutes) {
@@ -724,11 +807,12 @@
       }
       function readSettings() {
         if (settingsLocked() || session) { syncSettings(); return; }
-        data.settings = { mode: document.querySelector('input[name="mode"]:checked').value, operation: document.querySelector('input[name="operation"]:checked').value, tables: [...document.querySelectorAll('input[name="table"]:checked')].map(input => Number(input.value)), durationMinutes: Number(byId('duration-minutes').value), nudgeSeconds: Number(byId('nudge-seconds').value), nudgeSound: byId('nudge-sound').checked };
+        data.settings = { mode: document.querySelector('input[name="mode"]:checked').value, script: byId('writing-script').value, operation: document.querySelector('input[name="operation"]:checked').value, tables: [...document.querySelectorAll('input[name="table"]:checked')].map(input => Number(input.value)), durationMinutes: Number(byId('duration-minutes').value), nudgeSeconds: Number(byId('nudge-seconds').value), nudgeSound: byId('nudge-sound').checked };
         save();
         renderSettingsState();
       }
       function syncSettings() {
+        byId('writing-script').value = data.settings.script;
         byId('duration-minutes').value = data.settings.durationMinutes;
         byId('nudge-seconds').value = data.settings.nudgeSeconds;
         byId('nudge-sound').checked = data.settings.nudgeSound;
@@ -744,7 +828,7 @@
         byId('selection-info').textContent = count ? `${taskCountLabel(count)} · ${durationLabel(data.settings.durationMinutes)}` : 'Izaberite bar jednu tablicu';
         byId('selection-error').hidden = count > 0;
         byId('start-button').disabled = Boolean(session) || count === 0 || securityCorrupt;
-        ['operation-fieldset', 'mode-fieldset', 'tables-fieldset', 'reminder-fieldset', 'duration-fieldset'].forEach(id => { byId(id).disabled = Boolean(session) || locked; });
+        ['operation-fieldset', 'mode-fieldset', 'tables-fieldset', 'reminder-fieldset', 'duration-fieldset', 'script-fieldset'].forEach(id => { byId(id).disabled = Boolean(session) || locked; });
         byId('manage-pin').textContent = security.credential ? 'Promeni roditeljski PIN' : 'Podesi roditeljski PIN';
         byId('manage-pin').disabled = Boolean(session) || locked;
         byId('parent-access').disabled = Boolean(session && session.mode === 'parent');
@@ -759,6 +843,7 @@
         byId('ready-foot').textContent = childMode ? 'Računa se prvi pokušaj. Pomoć je uvek dostupna.' : 'Nema upisivanja odgovora. Samo razgovor i malo vežbe.';
         byId('practice-tip-text').textContent = childMode ? 'Pokušaj samostalno. Ako je zadatak težak, zatraži pomoć. Ispravka služi za vežbu; u rezultatu ostaje prvi pokušaj.' : 'Recite tačan odgovor i nastavite. Zadatak će se vratiti posle nekoliko drugih — da dete pokuša ponovo, iz sećanja.';
         setDataActionsDisabled(Boolean(session) || locked);
+        globalThis.TablicaText.apply(data.settings.script);
       }
       function showView(view) {
         if (view === 'review' && (settingsLocked() || (session && session.mode === 'child'))) {
@@ -871,14 +956,15 @@
         const question = session.childQuestion;
         const canAdvance = Core.canAdvanceChild(question);
         byId('child-answer').disabled = session.paused || question.solved;
-        byId('child-check').disabled = session.paused || question.solved;
+        byId('child-check').disabled = session.paused;
+        byId('child-check').textContent = canAdvance && !session.retryAfterHelp ? 'Sledeći zadatak' : 'Proveri';
         byId('child-keypad').querySelectorAll('button').forEach(button => { button.disabled = session.paused || question.solved; });
         byId('child-help-button').hidden = question.solved || question.helpLevel >= 2;
         byId('child-help-button').disabled = session.paused;
         byId('child-help-button').textContent = question.helpLevel === 0 ? 'Treba mi pomoć' : 'Prikaži objašnjenje';
-        byId('child-next').hidden = !canAdvance;
-        byId('child-next').disabled = session.paused;
-        byId('child-next').textContent = question.solved ? 'Sledeći zadatak' : 'Nastavi posle objašnjenja';
+        byId('child-retry').hidden = question.solved || question.helpLevel < 2;
+        byId('child-retry').disabled = session.paused;
+        byId('child-retry').textContent = session.retryAfterHelp ? 'Nastavi posle objašnjenja' : 'Pokušaj ponovo';
         byId('child-help-panel').hidden = question.helpLevel === 0;
         byId('child-help-title').textContent = question.helpLevel >= 2 ? 'Hajde da razložimo' : 'Mali trag';
         byId('child-help-text').textContent = Core.childHint(problem, question.helpLevel);
@@ -906,6 +992,7 @@
         byId('child-answer').value = '';
         session.answerText = '';
         session.replaceAnswer = false;
+        session.retryAfterHelp = false;
         resetReminder(true);
         clearChildError();
         save();
@@ -917,7 +1004,7 @@
         return true;
       }
       function submitChild() {
-        if (!childSessionReady() || performance.now() - lastGradeAt < 300) return;
+        if (!childSessionReady() || performance.now() - lastGradeAt < CHILD_ACTION_GAP_MS) return;
         const result = Core.submitChildAnswer(Core.problemFromId(session.currentId), session.childQuestion, byId('child-answer').value);
         byId('child-input-error').hidden = !result.error;
         byId('child-input-error').textContent = result.error || '';
@@ -926,16 +1013,18 @@
         lastGradeAt = performance.now();
         session.childQuestion = result.question;
         session.replaceAnswer = !result.question.solved;
+        session.retryAfterHelp = false;
         resetReminder();
         if (result.outcome) recordOutcome(result.outcome);
         save();
         renderSession();
         if (!session) return;
-        if (session.childQuestion.solved) byId('child-next').focus({ preventScroll: true });
+        if (Core.canAdvanceChild(session.childQuestion)) byId('child-check').focus({ preventScroll: true });
         else { byId('child-answer').focus({ preventScroll: true }); byId('child-answer').select(); }
       }
       function giveChildHelp() {
-        if (!childSessionReady()) return;
+        if (!childSessionReady() || performance.now() - lastGradeAt < CHILD_ACTION_GAP_MS) return;
+        lastGradeAt = performance.now();
         const result = Core.requestChildHelp(session.childQuestion);
         session.childQuestion = result.question;
         resetReminder();
@@ -943,12 +1032,26 @@
         save();
         clearChildError();
         renderSession();
-        if (session && session.childQuestion.helpLevel >= 2) byId('child-next').focus({ preventScroll: true });
+        if (session && session.childQuestion.helpLevel >= 2) byId('child-check').focus({ preventScroll: true });
+      }
+      function childPrimaryAction() {
+        if (!childSessionReady()) return;
+        if (Core.canAdvanceChild(session.childQuestion) && !session.retryAfterHelp) nextChildQuestion();
+        else submitChild();
+      }
+      function retryChildAfterHelp() {
+        if (!childSessionReady() || session.childQuestion.solved || session.childQuestion.helpLevel < 2) return;
+        if (session.retryAfterHelp) { nextChildQuestion(); return; }
+        session.retryAfterHelp = true;
+        session.replaceAnswer = true;
+        save();
+        renderChildQuestion(Core.problemFromId(session.currentId));
+        byId('child-answer').focus({ preventScroll: true });
       }
       function nextChildQuestion() {
-        if (!childSessionReady() || !Core.canAdvanceChild(session.childQuestion)) return;
+        if (!childSessionReady() || !Core.canAdvanceChild(session.childQuestion) || performance.now() - lastGradeAt < CHILD_ACTION_GAP_MS) return;
+        lastGradeAt = performance.now();
         advanceQuestion();
-        lastGradeAt = -Infinity;
         if (session) byId('child-answer').focus({ preventScroll: true });
       }
       function toggleAnswer() {
@@ -1108,14 +1211,14 @@
       byId('pin-dialog').addEventListener('cancel', event => { if (pinBusy) event.preventDefault(); });
       byId('pin-dialog').addEventListener('close', () => { pinAction = null; ['current-pin', 'new-pin', 'confirm-pin'].forEach(id => { byId(id).value = ''; }); });
       byId('dismiss-nudge').onclick = () => { resetReminder(); save(); };
-      ['nudge-seconds', 'nudge-sound', 'duration-minutes'].forEach(id => byId(id).addEventListener('change', readSettings));
+      ['nudge-seconds', 'nudge-sound', 'duration-minutes', 'writing-script'].forEach(id => byId(id).addEventListener('change', readSettings));
       document.querySelectorAll('input[name="mode"], input[name="operation"], input[name="table"]').forEach(input => input.addEventListener('change', readSettings));
       byId('all-tables').onclick = () => { document.querySelectorAll('input[name="table"]').forEach(input => { input.checked = true; }); readSettings(); };
       byId('no-tables').onclick = () => { document.querySelectorAll('input[name="table"]').forEach(input => { input.checked = false; }); readSettings(); };
       byId('start-button').onclick = () => startSession();
-      byId('child-answer-form').onsubmit = event => { event.preventDefault(); submitChild(); };
+      byId('child-answer-form').onsubmit = event => { event.preventDefault(); childPrimaryAction(); };
       byId('child-help-button').onclick = giveChildHelp;
-      byId('child-next').onclick = nextChildQuestion;
+      byId('child-retry').onclick = retryChildAfterHelp;
       byId('correct-button').onclick = () => grade('correct');
       byId('wrong-button').onclick = () => grade('wrong');
       byId('skip-button').onclick = () => grade('skip');
@@ -1174,7 +1277,7 @@
         if (session.mode === 'child') {
           if (/^\d$/.test(event.key)) { event.preventDefault(); editChildAnswer(event.key); }
           else if (event.key === 'Backspace' || event.key === 'Delete') { event.preventDefault(); editChildAnswer(event.key === 'Delete' ? 'clear' : 'backspace'); }
-          else if (event.key === 'Enter' && event.target.tagName !== 'BUTTON') { event.preventDefault(); submitChild(); }
+          else if (event.key === 'Enter' && event.target.tagName !== 'BUTTON') { event.preventDefault(); childPrimaryAction(); }
           else if (event.key.toLowerCase() === 'p') { event.preventDefault(); togglePause(); }
           return;
         }

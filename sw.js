@@ -1,5 +1,5 @@
 const CACHE_PREFIX = `mala-tablica-shell-${self.registration.scope}-`;
-const CACHE_NAME = `${CACHE_PREFIX}v3`;
+const CACHE_NAME = `${CACHE_PREFIX}v4`;
 const APP_SHELL = [
   './', './index.html', './pwa.js', './analytics.js', './analytics-config.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
