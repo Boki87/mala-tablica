@@ -115,3 +115,16 @@ test('download intent allows only fixed metadata, never arbitrary fields or name
   window.TablicaAnalytics.capture('printable_previewed', { resource_id: 'private', category: 'private', script: 'private' });
   assert.deepEqual(Object.keys(window.posthog[1][2]), []);
 });
+
+test('school analytics separates generated PDFs from clicks and removes link codes', () => {
+  const {window,options}=browser();
+  const safe = {source_page:'generator', grade:3, area_id:'oblast-3-nejednacine', lesson_id:'3-35',
+    file_type:'solution', group_count:2, script:'cyrl'};
+  window.TablicaAnalytics.capture('exercise_pdf_exported', {...safe,query:'private',code:'MT3-4-hidden',score:5});
+  assert.deepEqual(JSON.parse(JSON.stringify(window.posthog[0][2])),safe);
+  const event = options.before_send({event:'generator_opened',properties:{
+    $current_url:'https://tablica.rs/generator-vezbi?lekcija=3-35#MT3-4-private',
+    $initial_referrer:'https://tablica.rs/?q=private', $hash:'MT3-4-private', search:'private'
+  }});
+  assert.doesNotMatch(JSON.stringify(event),/MT3|private/);
+});

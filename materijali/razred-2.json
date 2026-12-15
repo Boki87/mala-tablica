@@ -1,0 +1,265 @@
+{
+  "grade": 2,
+  "sheets": [
+    {
+      "id": "2-1",
+      "title": "Prelazak preko desetice",
+      "goal": "Sabiram i oduzimam do 100 uz prelazak.",
+      "tip": "Tražite da dete prvo odredi do koje će desetice stići u prvom koraku.",
+      "tasks": [
+        {
+          "id": "2-1-1",
+          "question": "Izračunaj 38 + 7 tako što ćeš prvo stići do 40.",
+          "answer": "45",
+          "why": "Rastavi 7 na 2 i 5. Prvo je 38 + 2 = 40, pa 40 + 5 = 45."
+        },
+        {
+          "id": "2-1-2",
+          "question": "Izračunaj 62 − 8 tako što ćeš prvo stići do 60.",
+          "answer": "54",
+          "why": "Od 62 oduzmi 2, pa još 6. Dobijaš 60 − 6 = 54."
+        },
+        {
+          "id": "2-1-3",
+          "question": "U biblioteci je na polici 27 knjiga. Dodali su još 36. Koliko je knjiga sada na polici?",
+          "answer": "63 knjige",
+          "why": "Prvo dodaj 30, pa još 6. Od 57 do 60 nedostaju 3, a onda dodaj preostala 3."
+        },
+        {
+          "id": "2-1-4",
+          "question": "Maja je dobila 43 kao rezultat računa 71 − 38. Proveri i ispravi ako treba.",
+          "answer": "71 − 38 = 33",
+          "why": "Oduzmi 30, pa 8. Dobijaš 41 − 8 = 33. Provera je 33 + 38 = 71."
+        }
+      ]
+    },
+    {
+      "id": "2-2",
+      "title": "Množenje i deljenje",
+      "goal": "Povezujem jednake grupe, proizvod i količnik.",
+      "tip": "Promenite pitanje tako da dete jednom traži veličinu grupe, a drugi put broj grupa.",
+      "tasks": [
+        {
+          "id": "2-2-1",
+          "question": "Napiši kao množenje i izračunaj.  6 + 6 + 6 + 6",
+          "answer": "4 · 6 = 24",
+          "why": "Broj 6 pojavljuje se četiri puta. Dve šestice daju 12, pa još dve daju ukupno 24."
+        },
+        {
+          "id": "2-2-2",
+          "question": "Rasporedi 35 žetona jednako u 5 kutija. Koliko ih ide u jednu kutiju?",
+          "answer": "7 žetona",
+          "why": "Traži se veličina jedne grupe. Račun je 35 : 5 = 7. Provera je 5 · 7 = 35."
+        },
+        {
+          "id": "2-2-3",
+          "question": "Od 35 žetona napravi grupe od po 7. Koliko grupa dobijaš?",
+          "answer": "5 grupa",
+          "why": "Sada znaš veličinu grupe. Tražiš broj grupa, pa računaš 35 : 7 = 5."
+        },
+        {
+          "id": "2-2-4",
+          "question": "Od jednakosti 8 · 9 = 72 napiši dve jednakosti sa deljenjem.",
+          "answer": "72 : 8 = 9 i 72 : 9 = 8",
+          "why": "Kada proizvod podeliš jednim činiocem, dobijaš drugi činilac. Obe jednakosti proveri množenjem."
+        }
+      ]
+    },
+    {
+      "id": "2-3",
+      "title": "Izrazi i nepoznati broj",
+      "goal": "Poštujem redosled računanja i proveravam rezultat.",
+      "tip": "Pre računanja neka dete podvuče deo izraza koji računa prvi.",
+      "tasks": [
+        {
+          "id": "2-3-1",
+          "question": "Izračunaj 16 + 4 · 5.",
+          "answer": "36",
+          "why": "Prvo množiš, 4 · 5 = 20. Zatim dodaješ 16 i dobijaš 36."
+        },
+        {
+          "id": "2-3-2",
+          "question": "Izračunaj (16 + 4) · 5. Šta se promenilo?",
+          "answer": "100",
+          "why": "Prvo izračunaj zbir u zagradi. Dobijaš 20 · 5 = 100. Sada se ceo zbir množi sa 5."
+        },
+        {
+          "id": "2-3-3",
+          "question": "Koji broj treba upisati u prazno polje?  □ − 17 = 46",
+          "answer": "63",
+          "why": "Tražiš broj od kojeg si oduzeo 17. Vrati 17 na 46. Proveri da je 63 − 17 = 46."
+        },
+        {
+          "id": "2-3-4",
+          "question": "Reši jednačinu 7 · x = 56 i proveri rešenje.",
+          "answer": "x = 8",
+          "why": "Nepoznati činilac dobijaš deljenjem proizvoda poznatim činiocem. Računaj 56 : 7 = 8, pa proveri 7 · 8 = 56."
+        }
+      ]
+    },
+    {
+      "id": "2-4",
+      "title": "Jednaki delovi celine",
+      "goal": "Određujem jedan od više jednakih delova.",
+      "tip": "Neka dete prvo pokaže celu traku, zatim jedan deo. Pitajte da li su delovi jednaki.",
+      "tasks": [
+        {
+          "id": "2-4-1",
+          "question": "Koji deo trake je osenčen? Napiši razlomak.",
+          "answer": "1/4",
+          "why": "Traka ima četiri jednaka dela. Osenčen je jedan deo, pa je to jedna četvrtina.",
+          "figure": "quarters"
+        },
+        {
+          "id": "2-4-2",
+          "question": "Oboj jednu trećinu ove trake. Koliko polja treba da obojiš?",
+          "answer": "2 polja",
+          "why": "Šest polja podeli u tri jednake grupe. Jedna grupa ima 6 : 3 = 2 polja.",
+          "figure": "six"
+        },
+        {
+          "id": "2-4-3",
+          "question": "Od 18 jagoda Ana je pojela jednu polovinu. Koliko je jagoda pojela?",
+          "answer": "9 jagoda",
+          "why": "Polovina je jedna od dve jednake grupe. Zato podeli 18 sa 2."
+        },
+        {
+          "id": "2-4-4",
+          "question": "U kutiji je 40 kreda. Jedna petina je plava. Koliko je kreda druge boje?",
+          "answer": "32 krede",
+          "why": "Najpre pronađi petinu, 40 : 5 = 8. Od svih 40 oduzmi 8 plavih kreda."
+        }
+      ]
+    },
+    {
+      "id": "2-5",
+      "title": "Dužina i obim",
+      "goal": "Pratim ivicu figure i sabiram dužine stranica.",
+      "tip": "Neka dete prstom obiđe ivicu figure i označi mesto sa kog je krenulo.",
+      "tasks": [
+        {
+          "id": "2-5-1",
+          "question": "Koliko centimetara ima traka duga 3 dm i 4 cm?",
+          "answer": "34 cm",
+          "why": "Jedan decimetar ima 10 cm. Tri decimetra su 30 cm. Dodaj još 4 cm."
+        },
+        {
+          "id": "2-5-2",
+          "question": "Izlomljena linija ima tri dela dužine 7 cm, 8 cm i 5 cm. Kolika je njena dužina?",
+          "answer": "20 cm",
+          "why": "Svaki deo saberi jednom. Možeš prvo sabrati 7 + 8 = 15, pa dodati 5."
+        },
+        {
+          "id": "2-5-3",
+          "question": "Stranice trougla su duge 6 cm, 6 cm i 9 cm. Koliki je obim?",
+          "answer": "21 cm",
+          "why": "Kreni od jednog temena i obiđi sve tri stranice. Račun je 6 + 6 + 9 = 21."
+        },
+        {
+          "id": "2-5-4",
+          "question": "Nacrtaj pravougaonik širine 4 polja i visine 2 polja. Koliko stranica malih polja čini njegov obim?",
+          "answer": "12 stranica malih polja",
+          "why": "Gornja i donja ivica imaju po 4, a leva i desna po 2 jedinice. Saberi 4 + 2 + 4 + 2 = 12.",
+          "figure": "grid"
+        }
+      ]
+    },
+    {
+      "id": "2-6",
+      "title": "Vreme, novac i rimske cifre",
+      "goal": "Čitam vreme i koristim različite zapise brojeva.",
+      "tip": "Zamolite dete da objasni isti iznos pomoću drugih apoena.",
+      "tasks": [
+        {
+          "id": "2-6-1",
+          "question": "Na satu su brojevi IV, VI i IX. Zapiši ih arapskim ciframa.",
+          "answer": "4, 6 i 9",
+          "why": "I ispred V znači jedan manje od 5. I iza V dodaje 1. I ispred X znači jedan manje od 10."
+        },
+        {
+          "id": "2-6-2",
+          "question": "Zapiši broj 47 rimskim ciframa.",
+          "answer": "XLVII",
+          "why": "Četrdeset je XL, deset manje od pedeset. Sedam je VII. Spoji ih u XLVII."
+        },
+        {
+          "id": "2-6-3",
+          "question": "Film počinje u 16 h 45 min i traje 30 minuta. Kada se završava?",
+          "answer": "U 17 h 15 min.",
+          "why": "Do 17 h prođe 15 minuta. Od pola sata ostaje još 15 minuta."
+        },
+        {
+          "id": "2-6-4",
+          "question": "Prikaži 80 dinara na dva različita načina novčanicama od 10, 20 i 50 dinara. Ne moraš koristiti sve apoene.",
+          "answer": "50 + 20 + 10 ili 20 + 20 + 20 + 20",
+          "why": "U oba primera zbir je 80. Prihvati i svaki drugi tačan zbir od dozvoljenih novčanica."
+        }
+      ]
+    },
+    {
+      "id": "2-7",
+      "title": "Dva koraka do odgovora",
+      "goal": "Određujem šta prvo moram da saznam.",
+      "tip": "Pre drugog koraka pitajte dete šta predstavlja rezultat prvog računa.",
+      "tasks": [
+        {
+          "id": "2-7-1",
+          "question": "U 6 kutija ima po 4 bojice. Učiteljica je dodala još 7 bojica. Koliko ih sada ima?",
+          "answer": "31 bojica",
+          "why": "U kutijama su 6 · 4 = 24 bojice. Dodaj 7 samo jednom. Dobijaš 31."
+        },
+        {
+          "id": "2-7-2",
+          "question": "Iz kese sa 48 klikera izvađeno je 8. Ostali su podeljeni jednako među petoro dece. Koliko dobija svako dete?",
+          "answer": "8 klikera",
+          "why": "Prvo oduzmi izdvojene klikere. Ostaje 48 − 8 = 40. Svako dete dobija 40 : 5 = 8."
+        },
+        {
+          "id": "2-7-3",
+          "question": "Mina ima 7 znački. Relja ima tri puta toliko. Koliko znački imaju zajedno?",
+          "answer": "28 znački",
+          "why": "Relja ima 3 · 7 = 21 značku. Pitanje traži zbir, pa dodaj i Mininih 7."
+        },
+        {
+          "id": "2-7-4",
+          "question": "U autobusu ima 30 mesta za putnike. Sela su četiri tima sa po 6 igrača. Koliko je mesta slobodno?",
+          "answer": "6 mesta",
+          "why": "Četiri tima zauzimaju 4 · 6 = 24 mesta. Od svih mesta oduzmi zauzeta, 30 − 24 = 6."
+        }
+      ]
+    },
+    {
+      "id": "2-8",
+      "title": "Kako čitam dijagram",
+      "goal": "Čitam podatke i prikazujem ih crtežom.",
+      "tip": "Jedan znak ovde vredi dve knjige. Pitajte zašto broj znakova i broj knjiga nisu isti.",
+      "tasks": [
+        {
+          "id": "2-8-1",
+          "question": "Svaki kvadratić predstavlja dve pročitane knjige. Koliko je knjiga pročitano u sredu?",
+          "answer": "8 knjiga",
+          "why": "U redu za sredu su 4 kvadratića. Svaki vredi 2 knjige. Račun je 4 · 2 = 8.",
+          "figure": "books"
+        },
+        {
+          "id": "2-8-2",
+          "question": "Koristi isti dijagram. Koliko je knjiga pročitano u ponedeljak i utorak zajedno?",
+          "answer": "10 knjiga",
+          "why": "U dva reda zajedno je 3 + 2 = 5 kvadratića. Pet kvadratića predstavlja 5 · 2 = 10 knjiga."
+        },
+        {
+          "id": "2-8-3",
+          "question": "Koliko je više knjiga pročitano u sredu nego u utorak?",
+          "answer": "4 knjige",
+          "why": "Sreda ima dva kvadratića više od utorka. Dva dodatna kvadratića znače 2 · 2 = 4 knjige."
+        },
+        {
+          "id": "2-8-4",
+          "question": "U četvrtak je pročitano 12 knjiga. Nacrtaj red kvadratića za četvrtak.",
+          "answer": "6 kvadratića",
+          "why": "Jedan znak vredi 2 knjige. Za 12 knjiga nacrtaj 12 : 2 = 6 znakova."
+        }
+      ]
+    }
+  ]
+}

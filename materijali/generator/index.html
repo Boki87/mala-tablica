@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2309695b'/%3E%3Cpath d='M10 10l16 16M10 26L26 10' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<title>Generator vežbi · Mala tablica</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="text.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="book.js"></script>
+<script defer src="originals.js"></script>
+<script defer src="language.js"></script>
+<script defer src="lessons.js"></script>
+<script defer src="variations.js"></script>
+<script defer src="curriculum.js"></script>
+<script defer src="vendor/jspdf.umd.min.js"></script>
+<script defer src="vendor/fonts.js"></script>
+<script defer src="pdf.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html#oblasti"><svg viewBox="0 0 38 38" width="36" aria-hidden="true"><rect width="38" height="38" fill="#09695b" rx="11"/><path d="M9 9l8 8m-8 0 8-8m4 16h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><g fill="#f3c45e"><circle cx="26" cy="19" r="1.7"/><circle cx="26" cy="31" r="1.7"/></g></svg>Mala tablica</a>
+  <a class="back" href="../index.html#oblast-3-nejednacine">← Biblioteka</a>
+  <div id="scripts" class="segment" data-script-fixed><button data-cyr="0">Latinica</button><button data-cyr="1">Ћирилица</button></div>
+</header>
+<main>
+  <div class="intro">
+    <div><p class="overline">3. razred &nbsp; / &nbsp; Nejednačine</p><h1>Generator vežbi</h1></div>
+    <div class="actions"><button id="share">Sačuvaj ili otvori</button><button id="export" class="primary">Štampa i PDF</button></div>
+  </div>
+  <div class="layout">
+    <details id="settings" open>
+      <summary>Podešavanja</summary>
+      <div class="fields">
+        <label>Razred<select id="grade"></select></label>
+        <label>Oblast<select id="topic"></select></label>
+        <fieldset><legend>Nastavne jedinice</legend>
+          <input id="filter" type="search" placeholder="Pronađi lekciju" aria-label="Pretraga lekcija">
+          <div id="units"></div>
+          <div class="selection"><span id="selected"></span><button type="button" id="all">Izaberi sve</button></div>
+        </fieldset>
+        <label>Vrsta vežbe<select id="kind"></select></label>
+        <label>Težina<select id="level"></select></label>
+        <div class="pair"><label>Zadaci<select id="count"></select></label><label>Grupe<select id="groups"></select></label></div>
+        <label>Prostor za rad<select id="space"><option>Standardni</option><option>Prošireni</option></select></label>
+        <label class="tick"><input type="checkbox" id="score">Prikaži bodove</label>
+        <button id="new" class="primary">Nova varijanta</button>
+        <p class="note">Zaključani zadaci ostaju isti u svim novim varijantama.</p>
+      </div>
+    </details>
+    <section>
+      <div id="earlier" hidden><p>Ova vežba sadrži zadatke iz starijeg izdanja. U novom izdanju neka pitanja i brojevi su promenjeni.</p><button id="updateSheet">Otvori novu verziju</button></div>
+      <div class="preview">
+        <div class="row"><div id="groupTabs" class="segment"></div><span id="total"></span></div>
+        <div id="views"><button data-view="0">Zadaci</button><button data-view="1">Postupci</button><button data-view="2">Ključ</button></div>
+      </div>
+      <div id="tasks"></div>
+      <button id="add">＋ Dodaj zadatak</button>
+    </section>
+  </div>
+</main>
+<dialog id="fileDialog">
+  <form method="dialog"><button class="close" aria-label="Zatvori">×</button></form>
+  <h2>Štampa i PDF</h2>
+  <label>Sadržaj<select id="content"><option>Zadaci za učenike</option><option>Rešenja sa postupcima</option><option>Ključ za pregledanje</option></select></label>
+  <label>Grupe<select id="scope" data-script-fixed></select></label>
+  <p id="pages" class="note"></p>
+  <div class="actions"><button id="print">Štampaj</button><button id="download" class="primary">Preuzmi PDF</button></div>
+</dialog>
+<dialog id="codeDialog">
+  <form method="dialog"><button class="close" aria-label="Zatvori">×</button></form>
+  <h2>Sačuvaj ili otvori vežbu</h2>
+  <p>Sačuvaj oznaku za sve grupe, podešavanja i rešenja. Unesi je u generator da ponovo otvoriš ovu vežbu.</p>
+  <label>Oznaka vežbe<input id="code" readonly data-script-fixed></label>
+  <div class="actions"><button id="copy">Kopiraj oznaku</button><button id="link">Kopiraj link</button></div>
+  <p class="note" id="local">Ko ima vezu može da vidi i rešenja. Učenicima pošalji PDF sa zadacima.</p>
+  <label>Druga vežba<input id="restore" placeholder="Nalepi oznaku ili link" spellcheck="false"></label>
+  <button class="primary" id="open">Otvori vežbu</button>
+  <p role="status" id="result"></p>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<div id="paper" data-script-fixed></div>
+</body>
+</html>

@@ -1,0 +1,266 @@
+{
+  "grade": 1,
+  "sheets": [
+    {
+      "id": "1-1",
+      "title": "Brojevi do 100",
+      "goal": "Čitam brojeve i znam kojim redom idu.",
+      "tip": "Ako dete zastane, neka nacrta desetice kao štapiće, a jedinice kao tačkice.",
+      "tasks": [
+        {
+          "id": "1-1-1",
+          "question": "Koji broj ima 4 desetice i 2 jedinice?",
+          "answer": "42",
+          "why": "Četiri desetice su 40. Dodaj još 2 i dobijaš 42."
+        },
+        {
+          "id": "1-1-2",
+          "question": "Napiši broj neposredno pre i broj neposredno posle 60.",
+          "answer": "59 i 61",
+          "why": "Za jedan korak unazad dobijaš 59, a za jedan unapred 61."
+        },
+        {
+          "id": "1-1-3",
+          "question": "Poređaj brojeve od najmanjeg do najvećeg.  51, 15, 50, 55",
+          "answer": "15, 50, 51, 55",
+          "why": "Broj 15 ima samo jednu deseticu. Ostali imaju po pet desetica, pa gledaj jedinice."
+        },
+        {
+          "id": "1-1-4",
+          "question": "Zaokruži parne brojeve.  22, 35, 48, 57, 60",
+          "answer": "22, 48 i 60",
+          "why": "Paran broj možeš da podeliš u parove tako da niko ne ostane sam. Na kraju ovih brojeva su 2, 8 i 0."
+        }
+      ]
+    },
+    {
+      "id": "1-2",
+      "title": "Sabiranje do 20",
+      "goal": "Sastavljam deseticu da lakše saberem.",
+      "tip": "Pitajte koliko još nedostaje do deset. Dete može da koristi deset dugmića.",
+      "tasks": [
+        {
+          "id": "1-2-1",
+          "question": "Prebroj kružiće. Koliko ih još treba da ih bude 10?",
+          "answer": "Još 3 kružića.",
+          "why": "U prvom redu je 5 kružića, a u drugom 2. Ima ih 7. Do 10 nedostaju 3.",
+          "figure": "dots7"
+        },
+        {
+          "id": "1-2-2",
+          "question": "Izračunaj 8 + 5. Prvo dopuni do 10.",
+          "answer": "13",
+          "why": "Od 5 uzmi 2 za dopunu. Ostaju 3. Sada je 8 + 2 + 3 = 13."
+        },
+        {
+          "id": "1-2-3",
+          "question": "Lena ima 6 belih i 6 žutih perli. Koliko perli ima ukupno?",
+          "answer": "12 perli",
+          "why": "Od 6 žutih pridruži 4 belim perlama. Imaš 10 i još 2. To je 12."
+        },
+        {
+          "id": "1-2-4",
+          "question": "Milan kaže da je 9 + 4 = 14. Proveri njegov račun.",
+          "answer": "9 + 4 = 13",
+          "why": "Broju 9 nedostaje 1 do 10. Od 4 su ostala još 3, pa dobijaš 13."
+        }
+      ]
+    },
+    {
+      "id": "1-3",
+      "title": "Sabiranje i oduzimanje do 100",
+      "goal": "Računam bez prelaska preko desetice.",
+      "tip": "Neka dete objasni da li menja desetice, jedinice ili i jedne i druge.",
+      "tasks": [
+        {
+          "id": "1-3-1",
+          "question": "Izračunaj 34 + 5.",
+          "answer": "39",
+          "why": "Desetice ostaju iste. Saberi jedinice, 4 + 5 = 9. Dobijaš 39."
+        },
+        {
+          "id": "1-3-2",
+          "question": "Izračunaj 76 − 30.",
+          "answer": "46",
+          "why": "Od 7 desetica oduzmi 3 desetice. Ostaju 4 desetice i 6 jedinica."
+        },
+        {
+          "id": "1-3-3",
+          "question": "Izračunaj 43 + 25.",
+          "answer": "68",
+          "why": "Saberi desetice, 40 + 20 = 60. Saberi jedinice, 3 + 5 = 8. Zajedno je 68."
+        },
+        {
+          "id": "1-3-4",
+          "question": "Na grani su bile 54 trešnje. Ubrali smo 23. Koliko je ostalo?",
+          "answer": "31 trešnja",
+          "why": "Prvo skloni 20, pa još 3. Od 54 ostaje 34, a od 34 ostaje 31."
+        }
+      ]
+    },
+    {
+      "id": "1-4",
+      "title": "Koji broj nedostaje?",
+      "goal": "Nalazim nepoznati broj i proveravam ga.",
+      "tip": "Neka dete pročita dopunjenu jednakost naglas i proveri obe strane.",
+      "tasks": [
+        {
+          "id": "1-4-1",
+          "question": "Upiši broj koji nedostaje.  6 + □ = 10",
+          "answer": "4",
+          "why": "Od 6 do 10 brojiš četiri koraka. Proveri da li je 6 + 4 = 10."
+        },
+        {
+          "id": "1-4-2",
+          "question": "Dopuni jednakost.  □ + 20 = 58",
+          "answer": "38",
+          "why": "Ukloni 2 desetice iz 58. Ostaje 38. Provera je 38 + 20 = 58."
+        },
+        {
+          "id": "1-4-3",
+          "question": "Dopuni jednakost.  47 − □ = 42",
+          "answer": "5",
+          "why": "Od 47 treba stići do 42. Razlika je 5, pa je 47 − 5 = 42."
+        },
+        {
+          "id": "1-4-4",
+          "question": "U kutiji je bilo nekoliko bojica. Ana je uzela 3. Ostalo je 15. Koliko ih je bilo na početku?",
+          "answer": "18 bojica",
+          "why": "Vrati 3 uzete bojice među preostalih 15. Dobijaš 18. Proveri oduzimanjem, 18 − 3 = 15."
+        }
+      ]
+    },
+    {
+      "id": "1-5",
+      "title": "Oblici i položaj",
+      "goal": "Prepoznajem oblike i opisujem gde se nalaze.",
+      "tip": "Za proveru koristite stvarne predmete. Neka dete pokaže stranicu i teme.",
+      "tasks": [
+        {
+          "id": "1-5-1",
+          "question": "Koji je oblik između kruga i kvadrata?",
+          "answer": "Trougao",
+          "why": "Gledaj oblike sleva nadesno. Prvi je krug, drugi trougao, a treći kvadrat.",
+          "figure": "shapes"
+        },
+        {
+          "id": "1-5-2",
+          "question": "Nacrtaj krug. Iznad njega nacrtaj mali kvadrat.",
+          "answer": "Kvadrat je iznad kruga.",
+          "why": "Proveri da li kvadrat ima četiri jednake stranice i četiri prava ugla. Krug treba da bude ispod njega."
+        },
+        {
+          "id": "1-5-3",
+          "question": "Lenjirom spoji tačke A i B. Kako se zove nacrtana linija od A do B?",
+          "answer": "Duž AB",
+          "why": "Duž je deo prave između dve tačke, zajedno sa tim tačkama. Ovde su to A i B.",
+          "figure": "points"
+        },
+        {
+          "id": "1-5-4",
+          "question": "Na koja geometrijska tela te podsećaju kliker i kockica za igru?",
+          "answer": "Lopta i kocka",
+          "why": "Lopta ima oblu površinu. Kockica za igru ima šest ravnih strana u obliku kvadrata."
+        }
+      ]
+    },
+    {
+      "id": "1-6",
+      "title": "Novac i merenje",
+      "goal": "Računam u dinarima i merim jednakim jedinicama.",
+      "tip": "Pokažite zašto pri merenju između dve jedinice ne sme biti praznog mesta.",
+      "tasks": [
+        {
+          "id": "1-6-1",
+          "question": "Imaš dve novčanice od 20 dinara i kovani novac od 5 dinara. Koliko imaš ukupno?",
+          "answer": "45 dinara",
+          "why": "Dve novčanice zajedno vrede 40 dinara. Sa još 5 to je 45 dinara."
+        },
+        {
+          "id": "1-6-2",
+          "question": "Sveska košta 32 dinara. Daješ 52 dinara. Koliki kusur dobijaš?",
+          "answer": "20 dinara",
+          "why": "Kusur je razlika. Od 52 oduzmi 32. Proveri, 32 + 20 = 52."
+        },
+        {
+          "id": "1-6-3",
+          "question": "Traka je duga koliko i niz jednakih polja ispod nje. Koliko je to polja?",
+          "answer": "6 polja",
+          "why": "Broj razmake između crtica. Ima sedam graničnih crtica, ali samo šest polja.",
+          "figure": "strip6"
+        },
+        {
+          "id": "1-6-4",
+          "question": "Crvena traka duga je 8 spajalica, a plava 5 istih takvih spajalica. Za koliko je crvena duža?",
+          "answer": "Za 3 spajalice.",
+          "why": "Poravnaj početke traka. Na crvenoj posle prvih 5 ostaju još 3 spajalice."
+        }
+      ]
+    },
+    {
+      "id": "1-7",
+      "title": "Čitam i biram račun",
+      "goal": "Iz pitanja zaključujem šta treba izračunati.",
+      "tip": "Pročitajte priču naglas. Neka dete prvo svojim rečima kaže šta traži.",
+      "tasks": [
+        {
+          "id": "1-7-1",
+          "question": "Na stolu ima 12 zelenih i 4 crvene jabuke. Koliko je jabuka na stolu?",
+          "answer": "16 jabuka",
+          "why": "Traže se sve jabuke. Spoji dve grupe, 12 + 4 = 16."
+        },
+        {
+          "id": "1-7-2",
+          "question": "Teodora ima 18 sličica. Petar ima 6 sličica manje od nje. Koliko ima Petar?",
+          "answer": "12 sličica",
+          "why": "Petrova grupa je manja. Od 18 oduzmi 6 i dobijaš 12."
+        },
+        {
+          "id": "1-7-3",
+          "question": "U prvoj korpi je 14 lopti, a u drugoj 19. Za koliko je lopti više u drugoj korpi?",
+          "answer": "Za 5 lopti.",
+          "why": "Pitanje traži razliku. Kada upariš po 14 lopti, u drugoj korpi ostaje 5 bez para."
+        },
+        {
+          "id": "1-7-4",
+          "question": "Una ima 13 klikera. Ima 3 klikera manje od Luke. Koliko klikera ima Luka?",
+          "answer": "16 klikera",
+          "why": "Una ima manje, pa Luka ima više. Dodaj 3 na 13. Provera je 16 − 3 = 13."
+        }
+      ]
+    },
+    {
+      "id": "1-8",
+      "title": "Nizovi i podaci",
+      "goal": "Pronalazim pravilo i čitam mali dijagram.",
+      "tip": "Pitajte šta znači jedan kružić. Zatim prekrijte jedan red i promenite pitanje.",
+      "tasks": [
+        {
+          "id": "1-8-1",
+          "question": "Nastavi niz za još dva broja.  12, 14, 16, 18, …",
+          "answer": "20 i 22",
+          "why": "Svaki sledeći broj je za 2 veći. Posle 18 dolazi 20, pa 22."
+        },
+        {
+          "id": "1-8-2",
+          "question": "Nastavi niz za još dva broja.  85, 75, 65, …",
+          "answer": "55 i 45",
+          "why": "Svaki put oduzmi jednu deseticu. Cifra 5 na kraju ostaje ista."
+        },
+        {
+          "id": "1-8-3",
+          "question": "Jedan kružić znači jedan glas. Ko je dobio najviše glasova i koliko?",
+          "answer": "Iva, 5 glasova.",
+          "why": "Ivin red ima 5 kružića, Lanin 3, a Pavlov 4. Najduži red je Ivin.",
+          "figure": "vote"
+        },
+        {
+          "id": "1-8-4",
+          "question": "Pogledaj dijagram iz prethodnog zadatka. Za koliko je glasova Pavle ispred Lane?",
+          "answer": "Za 1 glas.",
+          "why": "Pavle ima 4 glasa, a Lana 3. Razlika je 4 − 3 = 1."
+        }
+      ]
+    }
+  ]
+}

@@ -50,6 +50,8 @@ function reference(op) {
     <p>Ako znaš broj kesica, tražiš koliko je klikera u svakoj. Ako znaš koliko ide u kesicu, tražiš broj kesica. Pomnoži količnik deliocem i treba da dobiješ deljenik. Proveri u ${link('multiply', 'tablici množenja')}.</p></section>`}`;
 }
 
+const school = require('./school.cjs');
+const math = require('./math-pages.cjs');
 function render(key) {
   const title = pages[key][2];
   const ref = ['multiply','divide'].includes(key);
@@ -57,6 +59,12 @@ function render(key) {
   const menu = source.match(/<details class="learn-menu">.*?<\/details>/)[0];
   const footer = source.match(/<div class="resource-links">.*?<\/div>/)[0];
   const notice = source.match(/<details id="analytics-notice".*?<\/details>/)[0];
+  if (key === 'generator') return math.generator(metadata(key), notice);
+  const special = key === 'library' || school.parents(key).length;
+  const body = special ? math.content(key) : '';
+  const existing = key === 'library' ? '<section id="tablice"><h2>Tablice i listovi za množenje i deljenje</h2>'+catalogue(key, { practice, link })+'</section>'
+    : special ? '' : (ref ? reference(key) : catalogue(key, { practice, link })) +
+      '<div class="jump"><a href="/matematika/2-razred/tablica">Tablica za 2. razred · Lekcije i kontrolna</a></div>';
   return `<!doctype html>
 <html lang="sr-Latn"><head>
   <meta charset="utf-8">
@@ -69,6 +77,7 @@ function render(key) {
   <script defer src="/analytics-config.js"></script>
   <script defer src="/analytics.js"></script>
   <script defer src="/learn.js"></script>
+  ${key === 'library' || key.startsWith('grade-') ? '<script defer src="/assets/library.js"></script>' : ''}
 </head><body data-page="${key}">
   <header class="topbar"><div class="shell topbar-inner">
     <a href="/" class="home">${brand}</a>
@@ -76,9 +85,9 @@ function render(key) {
     <nav aria-label="Glavna navigacija"><a class="tab" href="/">Vežbanje</a>${menu}</nav>
   </div></header>
   <main class="shell">
-    <div class="crumb"><a href="/">Početna</a> / ${title}</div>
+    <div class="crumb"><a href="/">Početna</a> / ${school.parents(key).map(k=>link(k,k==='library'?'Matematika':pages[k][2])+' / ').join('')}${title}</div>
     <h1>${title}</h1>
-    ${ref ? reference(key) : catalogue(key, { practice, link })}
+    ${body}${existing}
   </main>
   <footer class="shell">${footer}
     <p>Materijali su besplatni za ličnu upotrebu i korišćenje u nastavi.</p>

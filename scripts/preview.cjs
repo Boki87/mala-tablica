@@ -2,7 +2,7 @@
 const { createServer } = require('node:http');
 const { readFile } = require('node:fs/promises');
 const { extname, join } = require('node:path');
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.pdf': 'application/pdf', '.xml': 'application/xml', '.txt': 'text/plain' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.zip': 'application/zip', '.pdf': 'application/pdf', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 function preview(directory) {
   return createServer(async (req, res) => {

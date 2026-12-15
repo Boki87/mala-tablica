@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="sr-Latn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matematika po lekcijama · Mala tablica</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.48 system-ui,sans-serif;color:#153e39;background:#f7f8f4;--ink:#153e39;--green:#09695b;--muted:#4b6864;--edge:#d8e2da}
+body,h1,h2,p{margin:0}button,select,input,a{color:inherit;font:inherit}button,a,select{cursor:pointer}button{border:0;background:transparent;padding:0}a{text-underline-offset:4px}
+:focus-visible{outline:3px solid #bf690a;outline-offset:3px}main,header{max-width:1080px;margin:auto;padding:0 28px}
+header,nav,.row,.flex,.tools,.controls,.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.tools,.top{justify-content:space-between}header{padding-block:23px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:-.7px}
+nav a{margin-right:10px;font-size:14px;font-weight:650}
+#script,#grade{display:flex;padding:4px;background:#e5ede6;border-radius:13px}
+#script button,#grade button{min-height:37px;padding:6px 14px;border-radius:10px;font-size:14px;font-weight:650}
+#script [aria-pressed=true]{background:white;box-shadow:0 1px 3px #18342222}
+#grade [aria-pressed=true]{background:var(--green);color:white}
+.intro{position:relative;padding:31px 36px 26px;background:#e2eee4;border:1px solid #cfe3d4;border-radius:26px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#236753}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.55px;line-height:1.2;margin:7px 0 10px}
+.intro p{max-width:73%;color:var(--muted)}
+.art{position:absolute;right:36px;top:12px;width:192px}
+.search{display:flex;align-items:center;position:relative;margin-top:24px;gap:12px;background:white;box-shadow:0 3px 7px #062c2410;border:1px solid #b7cfc4;border-radius:15px;padding:0 17px}
+.search svg{flex-shrink:0}.search:focus-within{outline:2px solid var(--green)}
+input{width:100%;height:58px;border:0;min-width:0;outline:none!important;background:none}
+#clear,.x{font-size:24px;width:36px;height:36px;border-radius:50%;background:#f2f6f3;flex-shrink:0}
+#ideas{display:flex;gap:6px 16px;margin-top:14px;flex-wrap:wrap;font-size:14px}
+#ideas button{text-decoration:underline;text-decoration-color:#90b5a5;text-underline-offset:4px;font-weight:600}
+.tools{margin:25px 0 20px}select{padding:10px 12px;min-height:45px;border:1px solid #bfcfc6;background:white;border-radius:12px;max-width:100%}#area{width:224px}
+.row{color:var(--muted);font-size:14px;margin:0 0 14px}
+.row button{font-weight:650;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+article,.panel{border-radius:19px;background:white;border:1px solid var(--edge);padding:20px 22px}
+article{display:flex;flex-direction:column;align-items:flex-start}
+.tag{padding:4px 10px;border-radius:9px;font-weight:750;background:var(--tint,#e2f2ea);color:#223e39;white-space:nowrap}
+[data-g="2"]{--tint:#faebc6}[data-g="3"]{--tint:#dfedfe}[data-g="4"]{--tint:#eee3fb}
+.top{justify-content:flex-start;font-size:13px;color:var(--muted);font-weight:600;gap:7px}
+h2{font-size:21px;letter-spacing:-.55px;line-height:1.25;margin:14px 0 6px}
+h2 button{text-align:left;font-weight:inherit;letter-spacing:inherit}
+article p,dialog p,.panel p{font-size:15px;color:var(--muted)}
+article p{margin-bottom:20px}
+.controls{gap:8px;width:100%;margin-top:auto}.controls a,.controls button,.btn{font-size:14px;padding:10px 13px;border-radius:11px;background:#e7f1ec;color:#14584d;text-decoration:none;font-weight:700;min-height:42px}
+.controls a:first-child,.btn{background:var(--green);color:white}
+.controls button{background:none;margin-left:auto;color:#225e54;padding-inline:4px}
+.controls a:hover,.btn:hover,#grade button:hover,#ideas button:hover{filter:brightness(.92)}
+.controls button:hover,h2 button:hover{text-decoration:underline;text-underline-offset:3px}
+dialog{color:inherit;width:min(590px,95%);max-height:90dvh;overflow:auto;padding:25px;border:0;border-radius:22px}
+dialog::backdrop{background:#07271faa}dialog h2{font-size:26px}dialog .row{margin-bottom:0}
+.example{background:#f2f7f3;border-radius:15px;padding:17px;margin:18px 0}
+.example p{margin-top:10px}.example strong{font-size:17px}summary{color:var(--green);font-weight:700;cursor:pointer}
+details{margin:12px 0}dialog a,.panel a{display:block;padding:8px 0;font-size:15px;font-weight:600}
+dialog hr{border:0;border-top:1px solid var(--edge);margin:14px 0}
+.panel{margin:22px 0 60px}.panel summary{font-size:17px}.panel[open] summary{margin-bottom:15px}
+#empty{text-align:center;margin:40px auto}.btn{display:block;margin:18px auto}
+@media(max-width:820px){#results{grid-template-columns:1fr}.art{width:150px;right:20px}.intro p{max-width:80%}#grade button{padding-inline:10px}}
+@media(max-width:650px){main,header{padding-inline:14px}header{padding-block:15px}.intro{padding:22px 17px;border-radius:19px}.intro p{max-width:100%;font-size:15px}.art{display:none}nav a{display:none}#script button{padding:5px 9px;font-size:13px}.brand{font-size:17px;gap:6px}.brand svg{width:28px}.search{padding:0 11px;margin-top:18px;gap:8px}input{height:52px}.tools{margin:17px 0}.tools select,#area,#grade{width:100%}#grade button{flex:1;white-space:nowrap;padding:6px 2px;font-size:13px}article{padding:17px 15px}dialog{padding:19px 15px}.controls{gap:6px}.controls a,.controls button{font-size:13px;padding:10px 9px}.controls button{margin-left:0;padding-inline:1px}.top{font-size:12px}h2{font-size:20px}#ideas{font-size:13px;gap:8px 12px}}
+
+#mode{display:flex;gap:24px;border-bottom:1px solid #cfdbd3;margin-top:14px}
+#mode button{color:var(--muted);font-weight:680;padding:13px 2px;border-bottom:3px solid transparent}
+#mode button[aria-pressed=true]{color:var(--green);border-color:var(--green)}
+#mode small{font:inherit;font-size:13px;background:#e5ede6;padding:2px 7px;margin-left:7px;border-radius:10px}
+#mode button[aria-pressed=true] small{background:var(--green);color:white}
+#mode + .tools{margin-top:16px}
+#related{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px;margin-bottom:12px}
+#related[hidden]{display:none}
+#related button,.related,.unitList button{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px;text-align:left}
+#related button{font-size:14px}
+.unitList{display:grid;gap:8px;margin-top:12px}
+.unitList button,.related{font-size:15px;padding:4px 0;display:block}
+#lesson .row{flex-wrap:nowrap;align-items:flex-start}#lesson .info{font-size:14px;color:var(--muted);margin:10px 0 16px}
+#lesson .dialogActions{margin:14px 0}
+#lesson .dialogActions a{font-size:15px}
+#lesson .dialogActions a:first-child{text-align:center;color:white;background:var(--green);border-radius:11px;text-decoration:none;padding:12px}
+#lesson .dialogActions a+a{padding-top:16px}
+@media(max-width:650px){#mode{gap:16px}#mode button{font-size:14px;padding:10px 0}#mode small{font-size:12px;padding:2px 5px;margin-left:4px}}
+@media(max-width:375px){#mode small{display:none}#mode{gap:13px}}
+#generator,.generate{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:650}
+.generate{margin:14px 0 0}
+@media(max-width:650px){nav{gap:8px}#generator{margin:0}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 38 38" width="36" aria-hidden="true"><rect width="38" height="38" fill="#09695b" rx="11"/><path d="M9 9l8 8m-8 0 8-8m4 16h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><g fill="#f3c45e"><circle cx="26" cy="19" r="1.7"/><circle cx="26" cy="31" r="1.7"/></g></svg>Mala tablica</div>
+<nav><a id="generator"></a><a id="guide" target="_blank" rel="noopener"></a><div id="script"><button data-s="lat">Latinica</button><button data-s="cyr">Ћирилица</button></div></nav></header>
+<main>
+<section class="intro">
+<svg class="art" viewBox="0 0 220 155" fill="none" aria-hidden="true">
+<g transform="rotate(10 120 80)" stroke="#20483f" stroke-width="2.4" stroke-linejoin="round">
+<rect x="79" y="14" width="93" height="117" fill="#64bda6" rx="8"/>
+<rect x="72" y="10" width="93" height="116" fill="#fffdf4" rx="7"/>
+<path d="M87 11v114" stroke="#ed9577"/><path d="M97 38h55M97 53h55M97 68h55M97 83h55M97 98h55" stroke="#bacfca" stroke-width="1.8"/>
+<path d="M66 28h11M66 48h11M66 68h11M66 88h11M66 108h11" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g transform="rotate(-14 69 115)" stroke="#20483f" stroke-width="2.4" stroke-linejoin="round"><path d="M21 130V57l81 73zM38 114V92l24 22z" fill="#ffd373" fill-rule="evenodd"/><path d="M32 130v-8m12 8v-5m12 5v-8m12 8v-5m12 5v-8"/></g>
+<g transform="rotate(31 159 88)" stroke="#20483f" stroke-width="2.4" stroke-linejoin="round">
+<path fill="#f39b77" d="M151 46q0-5 5-5h8q5 0 5 5v78l-9 16-9-16z"/><path d="M151 124h18l-9 16z" fill="#ffe4b0"/><path d="M160 124V58m-9 0h18m-18-7h18"/><path d="M157 135h6l-3 5z" fill="#20483f"/></g>
+<path d="M40 26v18m-9-9h18m142 56 11 11m0-11-11 11" stroke="#347c6c" stroke-width="4" stroke-linecap="round"/></svg>
+<div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1><p id="lead"></p>
+<label class="search"><svg viewBox="0 0 24 24" width="23" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" autocomplete="off" spellcheck="false"><button type="button" id="clear" hidden>×</button></label>
+<div id="ideas"></div></section>
+<div id="mode" role="group"><button id="unitsMode"></button><button id="topicsMode"></button></div>
+<div class="tools"><div id="grade" role="group"></div><select id="area"></select></div>
+<div class="row"><span role="status" id="count"></span><button id="reset"></button></div>
+<div id="related" hidden></div><section id="results"></section><section id="empty" hidden><h2></h2><p></p></section>
+<button id="more" class="btn"></button><details class="panel"><summary id="full"></summary><div id="books"></div></details>
+</main>
+<dialog id="lesson" aria-labelledby="caption"></dialog>
+<script>
+const {records,kinds,checks}=/*DATA*/null;
+const $=s=>document.querySelector(s);
+/*SEARCH*/
+let byTopic=false,lang='lat',grade=0,area='',limit=12;
+const text=str=>lang==='lat'?str:str.replace(/lj|nj|dž|[a-zčćšđž]/gi,s=>{const t=abc[latin.indexOf(s.toLowerCase())];return s===s.toLowerCase()?t:t.toUpperCase()});
+const say=(id,str)=>$(id).textContent=text(str);
+const script=()=>lang==='lat'?'latinica':'cirilica';
+const gradeName=g=>g+'. '+text('razred');
+const areas=[...new Set(records.map(r=>r.lat[5]))].sort((a,b)=>a.localeCompare(b,'sr-Latn'));
+const labels=['Rešeni primer','Radni list','Rešenja radnog lista','Pripremna kontrolna','Rešenja kontrolne i bodovanje'];
+const entry=(r,i)=>script()+'/'+r.grade+'-razred/listovi/'+r.id+'-'+kinds[i]+'.pdf';
+const link=(r,i,title)=>'<a href="'+entry(r,i)+'" target="_blank" rel="noopener" aria-label="'+text(title)+' · '+r[lang][0]+' · PDF">'+text(title)+'</a>';
+for(const r of records){
+ r.words=[r.lat[0],r.aliases,r.lat[1]].map(v=>tokens(v).map(stem));
+ r.title=fold(r.lat[0])
+}
+const lessonsOf=c=>c.pages.map(n=>records.find(r=>r.id===c.grade+'-'+n));
+const checksFor=r=>checks.filter(c=>c.grade===r.grade && c.pages.includes(r.page));
+const checkLink=(c,key,title)=>'<a target="_blank" rel="noopener" href="'+script()+'/'+c.grade+'-razred/oblasti/'+c.id.slice(7)+(key?'-resenja':'-kontrolna')+'.pdf" aria-label="'+text(title)+' · '+c[lang][0]+' · PDF">'+text(title)+'</a>';
+for(const c of checks){
+ c.members=lessonsOf(c);
+ c.title=fold(c.lat[0]);
+ c.words=[c.lat[0],c.lat[1]].map(v=>tokens(v).map(stem));
+}
+function render(){
+ const raw=$('#q').value.trim(),query=fold(raw);
+ const gr=query.match(/(?:^| )([1-4]|prvi|drugi|treci|cetvrti) razred(?: |$)/);
+ const g=gr?(Number(gr[1])||['','prvi','drugi','treci','cetvrti'].indexOf(gr[1])):0;
+ const phrase=query.replace(gr?.[0]||/a^/,' ').trim();
+ const words=tokens(phrase).map(stem).filter(Boolean);
+ const requested=phrase==='zavisnost sabiraka i razlike'||phrase==='zavisnost zbira i razlike';
+ const id=raw.match(/^([1-4])\s*[-·.]\s*(\d{1,2})$/);
+ const unitResults=records.filter(r=>(!grade||r.grade===grade)&&(!g||r.grade===g)&&(!area||area===r.lat[5]))
+ .map(r=>[r,id?(r.id===id[1]+'-'+id[2]?1:-1):requested?(['3-29','3-30','3-31','3-32'].includes(r.id)?1:-1):score(r,words,phrase)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]);
+ // Za oblast upoređujemo i naslove svih lekcija koje pripadaju kontroli.
+ const match=new Map(unitResults);
+ function linkedScore(c,r){
+   if(!match.has(r))return -1;
+   // Kombinovani listovi pokrivaju više od jedne teme. Ne pripisuj sve teme svakoj proveri.
+   if(!id && r.id==='4-3' && ((words.includes('nejednac')&&c.id==='oblast-4-jednacine')||(words.includes('jednac')&&c.id==='oblast-4-nejednacine')))return -1;
+   if(!id && r.id==='3-7' && words.includes('razlomak') && c.id==='oblast-3-mere')return -1;
+   return match.get(r)*0.6;
+ }
+ const topicResults=checks.filter(c=>(!grade||grade===c.grade)&&(!g||g===c.grade)&&(!area||area===c.lat[2]||c.members.some(r=>r.lat[5]===area)))
+ .map(c=>[c,Math.max(requested||id?-1:score(c,words,phrase),...c.members.map(r=>linkedScore(c,r)))])
+ .filter(([,pts])=>pts>=0).sort((a,b)=>b[1]-a[1]);
+ const results=byTopic?topicResults:unitResults;
+ $('#related').hidden=byTopic||!raw||!topicResults.length;
+ $('#related').innerHTML=$('#related').hidden?'':'<button id="toTopics">'+text('Kontrolne po oblastima')+' ('+topicResults.length+') →</button>';
+ $('#clear').hidden=!raw;$('#reset').hidden=!(grade||area||raw);
+ say('#count',(byTopic?'Broj kontrolnih · ':'Broj lekcija · ')+results.length);
+ $('#results').innerHTML=results.slice(0,limit).map(([r])=>{
+ if(byTopic){
+    const [title,goal]=r[lang];
+    return '<article data-g="'+r.grade+'" data-id="'+r.id+'"><div class="top"><span class="tag">'+gradeName(r.grade)+'</span>'+text('8 zadataka · 16 bodova · 2 strane')+'</div><h2><button data-open="'+r.id+'">'+title+'</button></h2><p>'+goal+'</p><div class="controls">'+checkLink(r,false,'Kontrolna')+checkLink(r,true,'Rešenja')+'<button data-open="'+r.id+'">'+text('Lekcije')+' ('+r.pages.length+') ↗</button></div></article>'
+ }
+ const [title,goal,,,,topic]=r[lang];
+ return '<article data-g="'+r.grade+'" data-id="'+r.id+'"><div class="top"><span class="tag">'+gradeName(r.grade)+'</span>'+topic+' · '+r.id+'</div><h2><button data-open="'+r.id+'">'+title+'</button></h2><p>'+goal+'</p><div class="controls">'+link(r,1,'Radni list')+link(r,3,'Kontrolna')+'<button data-open="'+r.id+'">'+text('Primer i rešenja')+' ↗</button></div></article>'
+ }).join('');
+ $('#more').hidden=results.length<=limit;$('#more').style.display=$('#more').hidden?'none':'block';
+ $('#empty').hidden=!!results.length;
+}
+function refresh(){
+ document.documentElement.lang=lang==='lat'?'sr-Latn':'sr-Cyrl';
+ document.title=text('Matematika po lekcijama')+' · Mala tablica';
+ say('#eyebrow','Biblioteka za štampu · 1–4. razred');
+ say('#title',byTopic?'Kontrolne po oblastima':'Pronađi lekciju iz sveske');
+ $('#mode').setAttribute('aria-label',text('Vrsta materijala'));
+ $('#unitsMode').innerHTML=text('Lekcije')+'<small>'+records.length+'</small>';
+ $('#topicsMode').innerHTML=text('Kontrolne po oblastima')+'<small>'+checks.length+'</small>';
+ $('#unitsMode').setAttribute('aria-pressed',!byTopic);
+ $('#topicsMode').setAttribute('aria-pressed',byTopic);
+ say('#lead',byTopic?'Više lekcija na jednoj proveri. Zadatke i rešenja štampaj odvojeno.':'Pretraži naslove na oba pisma, sa kvačicama ili bez njih.');
+ $('#q').placeholder=text(byTopic?'Npr. nejednačine za 3. razred':'Npr. stalnost zbira');$('#q').setAttribute('aria-label',text(byTopic?'Pretraži kontrolne po oblastima':'Pretraži lekcije'));
+ $('#clear').setAttribute('aria-label',text('Obriši pretragu'));
+ say('#generator','Generator vežbi');$('#generator').href=generatorUrl();
+ say('#guide','Vodič za odrasle');$('#guide').href=script()+'/00-vodic.pdf';
+ say('#full','Cele knjižice i vodič za štampanje');
+ say('#more',byTopic?'Prikaži još kontrolnih':'Prikaži još lekcija');say('#reset','Poništi pretragu');
+ say('#empty h2','Nema rezultata za ovaj izbor');say('#empty p','Probaj kraći naziv ili izaberi sve razrede.');
+ $('#ideas').innerHTML=(byTopic?['Nejednačine','Tablica množenja','Zbir i razlika','Razlomci']:['Stalnost zbira','Tablica množenja','Nejednačine','Površina kvadra']).map(s=>'<button>'+text(s)+'</button>').join('');
+ $('#grade').innerHTML=[0,1,2,3,4].map(g=>'<button data-grade="'+g+'" aria-pressed="'+(grade===g)+'">'+(g?gradeName(g):text('Svi'))+'</button>').join('');
+ $('#grade').setAttribute('aria-label',text('Razred'));
+ $('#area').innerHTML=['',...areas].map(a=>'<option value="'+a+'">'+text(a||'Sve oblasti')+'</option>').join('');$('#area').value=area;
+ $('#area').setAttribute('aria-label',text('Oblast'));
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===lang));
+ $('#books').innerHTML=$('#guide').outerHTML.replace('id="guide"','')+[1,2,3,4].map(g=>'<details><summary>'+gradeName(g)+'</summary>'+kinds.map((k,i)=>'<a target="_blank" rel="noopener" href="'+script()+'/'+g+'-razred/'+k+'.pdf">'+text(['Rešeni primeri','Radni listovi','Rešenja radnih listova','Pripremne kontrolne','Rešenja kontrolnih'][i])+' · PDF</a>').join('')+'</details>').join('');
+ render();
+}
+function generatorUrl(id=''){
+ return 'generator/index.html?pismo='+lang+(id?'&lekcija='+id:'');
+}
+function offerGenerator(dialog,id){
+ const btn=document.createElement('button');
+ btn.className='generate';
+ btn.textContent=text('Generiši novu vežbu')+' →';
+ btn.onclick=()=>location.href=generatorUrl(id);
+ dialog.querySelector('hr').before(btn);
+}
+function showTopic(c){
+ const dialog=$('#lesson');
+ const [title,goal,topic]=c[lang];
+ dialog.innerHTML='<div class="row"><b>'+gradeName(c.grade)+' · '+topic+'</b><button class="x" aria-label="'+text('Zatvori')+'">×</button></div><h2 id="caption">'+title+'</h2><p>'+goal+'</p><div class="info">'+text('8 zadataka · 16 bodova · 2 strane')+'</div><div class="dialogActions">'+checkLink(c,false,'Kontrolna za učenike · PDF')+checkLink(c,true,'Rešenja i bodovanje · PDF')+'</div><hr><b>'+text('Lekcije za pripremu')+'</b><div class="unitList">'+c.members.map(r=>'<button data-open="'+r.id+'">'+r.id+' · '+r[lang][0]+'</button>').join('')+'</div>';
+ offerGenerator(dialog,c.id);
+ dialog.querySelector('.x').onclick=closeDialog;
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+ dialog.querySelector('.x').focus();
+}
+function openUnit(id){
+ const check=checks.find(c=>c.id===id);
+ if(check){showTopic(check);return}
+ const r=records.find(r=>r.id===id);if(!r)return;
+ const [title,goal,rule,ex,answer]=r[lang];
+ const dialog=$('#lesson');
+ dialog.innerHTML='<div class="row"><b>'+gradeName(r.grade)+' · '+id+'</b><button class="x" aria-label="'+text('Zatvori')+'">×</button></div><h2 id="caption">'+title+'</h2><p>'+rule+'</p><div class="example"><strong>'+ex+'</strong><details><summary>'+text('Prikaži postupak')+'</summary><p>'+answer+'</p></details></div><b>'+text('Za učenika')+' · PDF</b>'+[0,1,3].map(i=>link(r,i,labels[i])).join('')+'<hr><b>'+text('Za roditelje i učitelje')+' · PDF</b>'+[2,4].map(i=>link(r,i,labels[i])).join('');
+ dialog.innerHTML+='<hr><b>'+text('Kontrolne po oblastima')+'</b><div class="unitList">'+checksFor(r).map(c=>'<button data-open="'+c.id+'">'+c[lang][0]+' ↗</button>').join('')+'</div>';
+ offerGenerator(dialog,id);
+ dialog.querySelector('.x').onclick=closeDialog;
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+ dialog.querySelector('.x').focus();
+}
+$('#lesson').onclick=e=>{if(e.target===$('#lesson')&&(e.clientX<e.target.getBoundingClientRect().left||e.clientX>e.target.getBoundingClientRect().right||e.clientY<e.target.getBoundingClientRect().top||e.clientY>e.target.getBoundingClientRect().bottom))closeDialog()};
+document.addEventListener('click',e=>{const id=e.target.closest('[data-open]')?.dataset.open;if(id){openUnit(id);if(location.protocol.startsWith('http'))history.replaceState(null,'','#'+id)}});
+function mode(topics){
+ byTopic=topics;limit=12;refresh();
+ if(location.protocol.startsWith('http'))history.replaceState(null,'',byTopic?'#oblasti':location.href.split('#')[0]);
+}
+$('#topicsMode').onclick=()=>mode(true);
+$('#unitsMode').onclick=()=>mode(false);
+$('#related').onclick=()=>mode(true);
+$('#script').onclick=e=>{if(e.target.dataset.s){lang=e.target.dataset.s;refresh()}};
+$('#q').oninput=()=>{limit=12;render()};
+$('#clear').onclick=()=>{$('#q').value='';limit=12;render();$('#q').focus()};
+$('#area').onchange=e=>{area=e.target.value;limit=12;render()};
+$('#grade').onclick=e=>{if(e.target.dataset.grade){grade=Number(e.target.dataset.grade);limit=12;refresh();$('[data-grade="'+grade+'"]').focus()}};
+$('#reset').onclick=()=>{area='';grade=0;limit=12;$('#q').value='';refresh();$('#q').focus()};
+$('#ideas').onclick=e=>{if(e.target.tagName==='BUTTON'){area='';if(!byTopic)grade=0;limit=12;$('#q').value=e.target.textContent;refresh()}};
+$('#more').onclick=()=>{const start=limit;limit+=12;render();document.querySelectorAll('article h2 button')[start]?.focus()};
+function closeDialog(){
+ $('#lesson').close();
+ if(location.protocol.startsWith('http') && location.hash)history.replaceState(null,'',byTopic?'#oblasti':location.href.split('#')[0]);
+}
+$('#lesson').addEventListener('cancel',e=>{e.preventDefault();closeDialog()});
+function route(){
+ const id=location.hash.slice(1);
+ if($('#lesson').open)$('#lesson').close();
+ const c=checks.find(c=>c.id===id);
+ if(c||id==='oblasti'){
+   byTopic=true;grade=c?.grade||0;limit=12;area='';$('#q').value='';refresh();
+   if(c)showTopic(c);
+   return;
+ }
+ byTopic=false;
+ if(records.some(r=>r.id===id)){grade=0;area='';$('#q').value=id;refresh();openUnit(id)}else refresh();
+}
+route();
+window.addEventListener('hashchange',route);
+</script>
+</html>

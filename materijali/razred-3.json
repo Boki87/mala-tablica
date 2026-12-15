@@ -1,0 +1,262 @@
+{
+  "grade": 3,
+  "sheets": [
+    {
+      "id": "3-1",
+      "title": "Brojevi do 1 000",
+      "goal": "Upoređujem, zaokružujem i zapisujem brojeve.",
+      "tip": "Tražite da dete objasni ulogu nule u sredini broja.",
+      "tasks": [
+        {
+          "id": "3-1-1",
+          "question": "Zapiši broj koji ima 7 stotina, nijednu deseticu i 6 jedinica.",
+          "answer": "706",
+          "why": "Sedam stotina je 700. Na mestu desetica ostavi 0, a na mestu jedinica upiši 6."
+        },
+        {
+          "id": "3-1-2",
+          "question": "Poređaj brojeve od najmanjeg do najvećeg.  604, 640, 460, 406",
+          "answer": "406, 460, 604, 640",
+          "why": "Prvo uporedi stotine. Kada su one jednake, gledaj desetice. U obe grupe prvo dolazi broj bez desetica."
+        },
+        {
+          "id": "3-1-3",
+          "question": "Broju 648 odredi najbližu deseticu i najbližu stotinu.",
+          "answer": "650 i 600",
+          "why": "Do 650 su 2 koraka, a do 640 ih je 8. Do 600 ima 48 koraka, a do 700 ih je 52."
+        },
+        {
+          "id": "3-1-4",
+          "question": "Pročitaj broj DXLII i napiši ga arapskim ciframa.",
+          "answer": "542",
+          "why": "D vredi 500, XL znači 40, a II vredi 2. Zbir je 500 + 40 + 2 = 542."
+        }
+      ]
+    },
+    {
+      "id": "3-2",
+      "title": "Računam i proveravam",
+      "goal": "Procenjujem rezultat i otkrivam greške u računu.",
+      "tip": "Zamolite dete da proceni rezultat pre nego što počne da računa.",
+      "tasks": [
+        {
+          "id": "3-2-1",
+          "question": "Zaokruži oba sabirka na najbližu stotinu, proceni zbir, pa izračunaj tačno 398 + 205.",
+          "answer": "Procena 600, tačan zbir 603.",
+          "why": "Približno je 400 + 200 = 600. Tačno je 398 + 200 + 5 = 603. Razlika od procene je samo 3."
+        },
+        {
+          "id": "3-2-2",
+          "question": "Andrej je zapisao 702 − 286 = 526. Proveri sabiranjem i ispravi račun.",
+          "answer": "702 − 286 = 416",
+          "why": "Da je Andrej u pravu, zbir bi bio 702. Ali 526 + 286 = 812. Oduzmi 300, pa vrati 14. Provera je 416 + 286 = 702."
+        },
+        {
+          "id": "3-2-3",
+          "question": "Izračunaj 137 · 6. Proveri da li je rezultat između 600 i 900.",
+          "answer": "822",
+          "why": "Pomnoži posebno 100, 30 i 7 sa 6. Saberi 600 + 180 + 42 = 822. Broj je između 600 i 900."
+        },
+        {
+          "id": "3-2-4",
+          "question": "Izračunaj 700 − (125 + 35) · 4.",
+          "answer": "60",
+          "why": "Prvo izračunaj zagradu, 125 + 35 = 160. Zatim 160 · 4 = 640. Na kraju oduzmi 640 od 700."
+        }
+      ]
+    },
+    {
+      "id": "3-3",
+      "title": "Deljenje sa ostatkom",
+      "goal": "Proveravam količnik i tumačim ostatak u priči.",
+      "tip": "Pitajte da li ostatak traži još jednu kutiju ili ostaje van punih kutija.",
+      "tasks": [
+        {
+          "id": "3-3-1",
+          "question": "Izračunaj 246 : 6. Proveri množenjem.",
+          "answer": "41",
+          "why": "Odvoji 240 i 6. Podeli oba broja sa 6 i saberi 40 + 1. Provera je 41 · 6 = 246."
+        },
+        {
+          "id": "3-3-2",
+          "question": "Podeli 157 sa 6. Napiši količnik i ostatak.",
+          "answer": "Količnik 26, ostatak 1.",
+          "why": "Pošto je 26 · 6 = 156, ostaje 1. Sledeći proizvod je 162 i prevelik je. Proveri da je ostatak manji od 6."
+        },
+        {
+          "id": "3-3-3",
+          "question": "Od 157 ruža cvećarka pravi bukete od po 6 ruža. Koliko punih buketa može da napravi i koliko ruža ostaje?",
+          "answer": "26 buketa i 1 ruža",
+          "why": "Za pun buket treba 6 ruža. Preostala ruža nije dovoljna za još jedan pun buket."
+        },
+        {
+          "id": "3-3-4",
+          "question": "Na izlet ide 157 učenika. U jedno vozilo može da sedne najviše 6 učenika. Koliko je najmanje vozila potrebno?",
+          "answer": "27 vozila",
+          "why": "U 26 vozila staje 156 učenika. Još jedan učenik mora da putuje, pa je potrebno još jedno vozilo."
+        }
+      ]
+    },
+    {
+      "id": "3-4",
+      "title": "Jednačine u pričama",
+      "goal": "Određujem šta je nepoznato i proveravam jednačinu.",
+      "tip": "Pitajte šta znači x u priči. Posle računanja neka dete vrati broj u početnu rečenicu.",
+      "tasks": [
+        {
+          "id": "3-4-1",
+          "question": "Kojem broju treba dodati 275 da se dobije 600? Zapiši jednačinu.",
+          "answer": "x + 275 = 600, pa je x = 325.",
+          "why": "Od zbira oduzmi poznati sabirak. Provera je 325 + 275 = 600."
+        },
+        {
+          "id": "3-4-2",
+          "question": "Posle prodaje 148 karata ostale su 352 karte. Koliko ih je bilo pre prodaje?",
+          "answer": "x − 148 = 352, pa je x = 500.",
+          "why": "Vraćanjem prodatih karata dobijaš početnu količinu. Saberi 352 + 148 = 500. Proveri, 500 − 148 = 352."
+        },
+        {
+          "id": "3-4-3",
+          "question": "Od 500 karata ostalo je 148 neprodatih. Koliko je prodato?",
+          "answer": "500 − x = 148, pa je x = 352.",
+          "why": "Sada znaš početnu količinu. Prodato je 500 − 148 = 352. Provera je 500 − 352 = 148."
+        },
+        {
+          "id": "3-4-4",
+          "question": "U 7 jednakih paketa ima ukupno 294 lista papira. Koliko ih je u jednom paketu?",
+          "answer": "7 · x = 294, pa je x = 42.",
+          "why": "Podeli 294 sa 7. Broj 280 daje 40, a preostalih 14 daje 2. Proveri da je 7 · 42 = 294."
+        }
+      ]
+    },
+    {
+      "id": "3-5",
+      "title": "Nejednačine i granice",
+      "goal": "Nalazim sva rešenja i proveravam granične brojeve.",
+      "tip": "Neka dete proveri jedno rešenje i susedni broj koji nije rešenje. Pitajte kada je nula moguća.",
+      "tasks": [
+        {
+          "id": "3-5-1",
+          "question": "Koji brojevi iz skupa {0, 1, 2, 3, 4, 5} mogu da stoje umesto x u nejednačini 27 + x < 31?",
+          "answer": "{0, 1, 2, 3}",
+          "why": "Za x = 3 zbir je 30, što je manje od 31. Za x = 4 zbir je tačno 31. Znak < isključuje jednakost, pa 4 i 5 otpadaju."
+        },
+        {
+          "id": "3-5-2",
+          "question": "Koji brojevi iz skupa {0, 1, 2, 3, 4, 5, 6} zadovoljavaju 42 − x > 37?",
+          "answer": "{0, 1, 2, 3, 4}",
+          "why": "Što više oduzimaš, manje ostaje. Za 4 ostaje 38, a za 5 tačno 37. Zato su rešenja svi brojevi od 0 do 4."
+        },
+        {
+          "id": "3-5-3",
+          "question": "Nađi sve brojeve iz skupa {6, 7, 8, 9, 10, 11} za koje je x − 6 > 2.",
+          "answer": "{9, 10, 11}",
+          "why": "Za x = 8 razlika je 2 i to nije dovoljno. Za x = 9 razlika je 3. Od ponuđenih brojeva odgovaraju i 10 i 11."
+        },
+        {
+          "id": "3-5-4",
+          "question": "Na polici je 26 knjiga. Posle dodavanja mora ih biti manje od 31. Koliko knjiga najviše smeš da dodaš? Zapiši nejednačinu.",
+          "answer": "26 + x < 31. Najviše 4 knjige.",
+          "why": "Najveći dozvoljeni zbir je 30. Izračunaj 30 − 26 = 4. Ako dodaš 5 knjiga, na polici će biti 31, što krši uslov."
+        }
+      ]
+    },
+    {
+      "id": "3-6",
+      "title": "Čitam duži zadatak",
+      "goal": "Odvajam bitne podatke i planiram redosled računanja.",
+      "tip": "Neka dete prvo podvuče pitanje, precrta suvišan podatak ako ga ima i kaže šta će prvo izračunati.",
+      "tasks": [
+        {
+          "id": "3-6-1",
+          "question": "Biblioteka radi 5 dana nedeljno. U ponedeljak je primila 126 knjiga, a u utorak 38 manje. Koliko je knjiga primila u utorak? Koji podatak ti ne treba?",
+          "answer": "88 knjiga. Ne treba broj radnih dana.",
+          "why": "Porediš samo dva dana. U utorak je stiglo manje knjiga, zato računaj 126 − 38 = 88. Provera je 88 + 38 = 126."
+        },
+        {
+          "id": "3-6-2",
+          "question": "Na priredbi su u 6 redova po 24 stolice. Još 18 stolica je pored bine. Došlo je 150 gledalaca i svi su seli. Koliko je praznih stolica?",
+          "answer": "12 praznih stolica",
+          "why": "U redovima je 6 · 24 = 144 mesta. Sa dodatnim stolicama ima ih 162. Oduzmi broj gledalaca, 162 − 150 = 12."
+        },
+        {
+          "id": "3-6-3",
+          "question": "Za sajam su učenici napravili 8 paketa sa po 15 čestitki. Prodali su 72 čestitke, a preostale ravnomerno rasporedili na 6 stolova. Koliko je na svakom stolu?",
+          "answer": "8 čestitki",
+          "why": "Najpre je bilo 8 · 15 = 120 čestitki. Ostalo je 120 − 72 = 48. Tek sada deliš, 48 : 6 = 8. Proveri, 6 · 8 + 72 = 120."
+        },
+        {
+          "id": "3-6-4",
+          "question": "Vuk je sakupio 145 čepova. To je 37 manje nego što je sakupila Sara. Za akciju im treba ukupno 400 čepova. Koliko im još nedostaje?",
+          "answer": "73 čepa",
+          "why": "Sara ima više od Vuka, pa je sakupila 145 + 37 = 182. Zajedno imaju 327. Do cilja nedostaje 400 − 327 = 73."
+        }
+      ]
+    },
+    {
+      "id": "3-7",
+      "title": "Razlomci i merenje",
+      "goal": "Poredim jednake delove i pretvaram merne jedinice.",
+      "tip": "Pitajte da li su celine jednake i da li su sve mere izražene istom jedinicom.",
+      "tasks": [
+        {
+          "id": "3-7-1",
+          "question": "Dve iste pice isečene su svaka na 8 jednakih delova. Od prve su pojedene 3/8, a od druge 5/8. Od koje je pojedeno više?",
+          "answer": "Od druge pice, jer je 5/8 > 3/8.",
+          "why": "Osmine obe pice su jednake veličine. Uporedi koliko je osmina pojedeno. Pet je više od tri."
+        },
+        {
+          "id": "3-7-2",
+          "question": "Zapiši dužinu od 2 m i 7 dm u metrima, sa jednom decimalom.",
+          "answer": "2,7 m",
+          "why": "Jedan metar ima deset decimetara. Sedam decimetara je sedam desetih delova metra, odnosno 0,7 m."
+        },
+        {
+          "id": "3-7-3",
+          "question": "U boci je bio 1 l vode. Luka je sipao po 250 ml u 3 čaše. Koliko vode je ostalo u boci?",
+          "answer": "250 ml",
+          "why": "Jedan litar je 1 000 ml. U čaše je sipano 3 · 250 = 750 ml. U boci je ostalo 1 000 − 750 = 250 ml."
+        },
+        {
+          "id": "3-7-4",
+          "question": "Koja je kesa teža i za koliko? U jednoj je 1 kg pirinča, u drugoj su 3 pakovanja od po 320 g.",
+          "answer": "Prva kesa je teža za 40 g.",
+          "why": "U prvoj je 1 000 g, a u drugoj 3 · 320 = 960 g. Razlika je 1 000 − 960 = 40 g."
+        }
+      ]
+    },
+    {
+      "id": "3-8",
+      "title": "Trougao, pravougaonik i kvadrat",
+      "goal": "Razlikujem uglove i računam obim.",
+      "tip": "Neka dete oboji parove jednakih stranica pre nego što počne da računa.",
+      "tasks": [
+        {
+          "id": "3-8-1",
+          "question": "Koji ugao na slici je prav, koji oštar, a koji tup?",
+          "answer": "A je oštar, B je prav, C je tup.",
+          "why": "Uporedi otvor svakog ugla sa uglom lista papira. Prvi je manji, drugi jednak, a treći veći od pravog ugla.",
+          "figure": "angles"
+        },
+        {
+          "id": "3-8-2",
+          "question": "Dve stranice trougla su po 27 cm, a treća je 34 cm. Kako se zove takav trougao prema stranicama i koliki mu je obim?",
+          "answer": "Jednakokraki trougao, obim 88 cm.",
+          "why": "Dve jednake stranice su kraci. Saberi sve tri stranice, 27 + 27 + 34 = 88."
+        },
+        {
+          "id": "3-8-3",
+          "question": "Igralište je pravougaonik dug 36 m i širok 19 m. Koliko metara pređeš ako ga obiđeš jednom?",
+          "answer": "110 m",
+          "why": "Imaš dva para jednakih stranica. Saberi dužinu i širinu, pa udvostruči zbir. Račun je 2 · (36 + 19) = 110."
+        },
+        {
+          "id": "3-8-4",
+          "question": "Kvadratna bašta ima obim 96 m. Kolika je dužina jedne stranice?",
+          "answer": "24 m",
+          "why": "Kvadrat ima četiri jednake stranice. Zato podeli obim sa 4. Proveri, 4 · 24 = 96."
+        }
+      ]
+    }
+  ]
+}

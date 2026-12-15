@@ -9,3 +9,7 @@ dist/
 .DS_Store
 Thumbs.db
 mala-tablica-*.json
+
+/output/
+__pycache__/
+!printables/matematika/knjizice-i-kontrolne.zip

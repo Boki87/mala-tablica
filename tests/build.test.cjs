@@ -9,7 +9,7 @@ test('deployment contains only public app files and cache version follows app ch
   const root = path.join(__dirname, '..');
   const temporary = mkdtempSync(path.join(os.tmpdir(), 'mala-tablica-build-'));
   context.after(() => rmSync(temporary, { recursive: true, force: true }));
-  for (const file of ['index.html', 'pwa.js', 'analytics.js', 'analytics-config.js', 'sw.js', 'manifest.webmanifest', 'icons', 'scripts', 'learn.css', 'learn.js', 'printables']) {
+  for (const file of ['index.html', 'pwa.js', 'analytics.js', 'analytics-config.js', 'sw.js', 'manifest.webmanifest', 'icons', 'scripts','materijali', 'learn.css', 'learn.js', 'printables']) {
     cpSync(path.join(root, file), path.join(temporary, file), { recursive: true });
   }
   writeFileSync(path.join(temporary, '.env'), 'PRIVATE=not-public');
@@ -26,7 +26,7 @@ test('deployment contains only public app files and cache version follows app ch
   };
   const firstWorker = build();
   assert.deepEqual(readdirSync(path.join(temporary, 'dist')).sort(), ['analytics-config.js', 'analytics.js', 'icons', 'index.html', 'manifest.webmanifest', 'pwa.js', 'sw.js',
-    'learn.js', 'learn.css', 'text.js', 'printables', 'robots.txt', 'sitemap.xml',
+    'assets','matematika','generator-vezbi.html','learn.js', 'learn.css', 'text.js', 'printables', 'robots.txt', 'sitemap.xml',
     'tablica-mnozenja.html', 'tablica-deljenja.html', 'tablica-mnozenja-za-stampanje.html',
     'zadaci-za-mnozenje.html', 'zadaci-za-deljenje.html', 'materijali-za-stampanje.html'].sort());
   assert.match(readFileSync(path.join(temporary, 'dist', 'analytics-config.js'), 'utf8'), /phc_test_project/);

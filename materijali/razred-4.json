@@ -1,0 +1,264 @@
+{
+  "grade": 4,
+  "sheets": [
+    {
+      "id": "4-1",
+      "title": "Veliki brojevi",
+      "goal": "Čitam višecifrene brojeve i procenjujem veličinu.",
+      "tip": "Neka dete razdvoji cifre u grupe po tri, krenuvši zdesna.",
+      "tasks": [
+        {
+          "id": "4-1-1",
+          "question": "Zapiši ciframa broj dva miliona četrdeset hiljada i šest.",
+          "answer": "2 040 006",
+          "why": "Grupa miliona je 2, grupa hiljada 040, a poslednja grupa 006. Čuvaj mesta na kojima su nule."
+        },
+        {
+          "id": "4-1-2",
+          "question": "Kolika je vrednost cifre 7 u broju 5 704 216? Za koliko se broj smanji ako tu cifru zameniš nulom?",
+          "answer": "Vrednost je 700 000. Broj se smanji za 700 000.",
+          "why": "Sedmica je na mestu stotina hiljada. Posle zamene dobijaš 5 004 216. Razlika je sedam stotina hiljada."
+        },
+        {
+          "id": "4-1-3",
+          "question": "Poređaj od najmanjeg do najvećeg.  80 405, 84 005, 80 045, 84 050",
+          "answer": "80 045, 80 405, 84 005, 84 050",
+          "why": "Prvo izdvoji brojeve sa 80 hiljada. U toj grupi je 45 manje od 405. U grupi sa 84 hiljade je 5 manje od 50."
+        },
+        {
+          "id": "4-1-4",
+          "question": "Zaokruži 248 619 na najbližu hiljadu i na najbližu deseticu hiljada.",
+          "answer": "249 000 i 250 000",
+          "why": "Poslednje tri cifre daju 619, pa je bliža sledeća hiljada. Broj je iznad polovine puta od 240 000 do 250 000."
+        }
+      ]
+    },
+    {
+      "id": "4-2",
+      "title": "Računanje sa više cifara",
+      "goal": "Biram postupak i proveravam rezultat obrnutom operacijom.",
+      "tip": "Za svaki račun tražite jedan nezavisan način provere.",
+      "tasks": [
+        {
+          "id": "4-2-1",
+          "question": "Izračunaj 38 706 + 9 895. Pokušaj da iskoristiš broj 10 000.",
+          "answer": "48 601",
+          "why": "Umesto 9 895 dodaj 10 000. Dobijaš 48 706. Dodato je 105 previše, pa oduzmi 105."
+        },
+        {
+          "id": "4-2-2",
+          "question": "Proveri račun 60 000 − 24 785 = 36 215. Ako treba, ispravi ga.",
+          "answer": "Tačna razlika je 35 215.",
+          "why": "Predloženi rezultat i 24 785 daju 61 000, za hiljadu previše. Ispravi na 35 215. Sada je zbir 60 000."
+        },
+        {
+          "id": "4-2-3",
+          "question": "Izračunaj 326 · 24. Prikaži dva delimična proizvoda.",
+          "answer": "7 824",
+          "why": "Rastavi 24 na 20 i 4. Dobijaš 326 · 20 = 6 520 i 326 · 4 = 1 304. Zbir je 7 824."
+        },
+        {
+          "id": "4-2-4",
+          "question": "Podeli 8 736 sa 24. Proveri množenjem.",
+          "answer": "364",
+          "why": "Za 300 grupa treba 7 200, a za još 60 grupa 1 440. Preostalih 96 daje još 4 grupe. Provera je 364 · 24 = 8 736."
+        }
+      ]
+    },
+    {
+      "id": "4-3",
+      "title": "Jednačine i nejednačine",
+      "goal": "Rešavam jednačine i proveravam sve uslove.",
+      "tip": "Kod nejednačine tražite i primer broja koji ne odgovara uslovu.",
+      "tasks": [
+        {
+          "id": "4-3-1",
+          "question": "Reši 6 · (x + 35) = 540.",
+          "answer": "x = 55",
+          "why": "Prvo nađi vrednost zagrade, 540 : 6 = 90. Zatim 90 − 35 = 55. Provera je 6 · (55 + 35) = 540."
+        },
+        {
+          "id": "4-3-2",
+          "question": "Reši 960 : (x − 4) = 12. Zašto x ne može biti 4?",
+          "answer": "x = 84",
+          "why": "Delilac je 960 : 12 = 80. Zato je x = 80 + 4 = 84. Za x = 4 delilac bi bio nula, a nulom se ne deli."
+        },
+        {
+          "id": "4-3-3",
+          "question": "Koji brojevi iz skupa {0, 1, 2, 3, 4, 5, 6} zadovoljavaju 8 · x < 40?",
+          "answer": "{0, 1, 2, 3, 4}",
+          "why": "Za 4 je proizvod 32. Za 5 je 40, što nije manje od 40. Veći činioci daju još veći proizvod."
+        },
+        {
+          "id": "4-3-4",
+          "question": "U sali ima 96 mesta. Rezervisano je 18. Svaka grupa ima 7 posetilaca. Koliko celih grupa najviše može da sedne na slobodna mesta?",
+          "answer": "11 grupa",
+          "why": "Ima 96 − 18 = 78 slobodnih mesta. Broj mesta za sve grupe sme biti najviše 78. Za 11 grupa treba 77 mesta, a za 12 grupa čak 84."
+        }
+      ]
+    },
+    {
+      "id": "4-4",
+      "title": "Razlomci iste celine",
+      "goal": "Poredim delove i računam sa jednakim imeniocima.",
+      "tip": "Koristite dve jednake trake papira. Neka dete pokaže zašto je jedna četvrtina veća od jedne osmine.",
+      "tasks": [
+        {
+          "id": "4-4-1",
+          "question": "Dve jednake trake podeljene su na delove. Uporedi 3/4 prve i 3/8 druge trake. Objasni crtežom ili rečima.",
+          "answer": "3/4 > 3/8",
+          "why": "Uzimaš po tri dela. Četvrtine su veće od osmina iste celine. Tri četvrtine pokrivaju šest osmina.",
+          "figure": "compare"
+        },
+        {
+          "id": "4-4-2",
+          "question": "Dopuni jednakost 1/2 = □/8. Objasni zašto.",
+          "answer": "Upiši 4. Dobijaš 1/2 = 4/8.",
+          "why": "Podeli osam jednakih delova u dve jednake grupe. U svakoj grupi su četiri osmine."
+        },
+        {
+          "id": "4-4-3",
+          "question": "Prvog dana je obojeno 2/9 zida, a drugog još 4/9 istog zida. Koliki deo zida je obojen, a koliki je ostao?",
+          "answer": "Obojeno je 6/9, a preostalo 3/9 zida.",
+          "why": "Saberi brojeve obojenih devetina, 2 + 4 = 6. Ceo zid ima 9 devetina. Oduzmi 6 od 9 i ostaju 3 devetine."
+        },
+        {
+          "id": "4-4-4",
+          "question": "Od trake je prvo odsečeno 3/10, pa još 2/10 početne dužine. Da li je ostala tačno polovina trake?",
+          "answer": "Da, ostalo je 5/10 trake.",
+          "why": "Odsečeno je 5 od 10 jednakih delova. Ostalo je takođe 5 delova. Dve jednake grupe od po 5 desetina čine celu traku."
+        }
+      ]
+    },
+    {
+      "id": "4-5",
+      "title": "Decimalni zapis i dužina",
+      "goal": "Zapisujem mere i računam sa dve decimale.",
+      "tip": "Neka dete poravna decimalne zareze i proveri rezultat u centimetrima.",
+      "tasks": [
+        {
+          "id": "4-5-1",
+          "question": "Zapiši 4 m i 8 cm u metrima sa dve decimale.",
+          "answer": "4,08 m",
+          "why": "Osam centimetara je osam stotih delova metra. Nula na mestu desetih je važna, jer bi 4,8 m značilo 4 m i 80 cm."
+        },
+        {
+          "id": "4-5-2",
+          "question": "Koja je traka duža, ona od 2,7 m ili ona od 2,65 m? Za koliko centimetara?",
+          "answer": "Traka od 2,7 m duža je za 5 cm.",
+          "why": "Zapiši obe dužine u centimetrima. Dobijaš 270 cm i 265 cm. Razlika je 5 cm."
+        },
+        {
+          "id": "4-5-3",
+          "question": "Spojena su dva kanapa duga 1,85 m i 2,4 m bez preklapanja. Kolika je ukupna dužina?",
+          "answer": "4,25 m",
+          "why": "Dopiši nulu i poravnaj zareze. Saberi 1,85 + 2,40 = 4,25. U centimetrima je to 185 + 240 = 425."
+        },
+        {
+          "id": "4-5-4",
+          "question": "Od letve duge 6 m odsečena su dva dela, 1,75 m i 2,35 m. Koliko je ostalo ako zanemarimo gubitak pri sečenju?",
+          "answer": "1,90 m",
+          "why": "Odsečeno je ukupno 1,75 + 2,35 = 4,10 m. Od 6,00 m oduzmi 4,10 m. Provera je 4,10 + 1,90 = 6,00."
+        }
+      ]
+    },
+    {
+      "id": "4-6",
+      "title": "Obim i površina",
+      "goal": "Razlikujem dužinu ivice od veličine površine.",
+      "tip": "Neka dete pokaže šta bi ogradilo kanapom, a šta bi pokrilo pločicama.",
+      "tasks": [
+        {
+          "id": "4-6-1",
+          "question": "Pravougaona bašta je duga 12 m i široka 8 m. Koliko metara ograde treba za sve četiri strane, a kolika je površina bašte?",
+          "answer": "Ograda 40 m, površina 96 m².",
+          "why": "Ograda prati ivicu, pa je obim 2 · (12 + 8) = 40 m. Za površinu pomnoži 12 · 8 = 96 m²."
+        },
+        {
+          "id": "4-6-2",
+          "question": "Kvadrat ima obim 36 cm. Kolika je njegova površina?",
+          "answer": "81 cm²",
+          "why": "Stranica je 36 : 4 = 9 cm. Kvadrat ima 9 redova od po 9 jediničnih kvadrata. Površina je 9 · 9 = 81 cm²."
+        },
+        {
+          "id": "4-6-3",
+          "question": "Pretvori 3 m² i 25 dm² u kvadratne decimetre.",
+          "answer": "325 dm²",
+          "why": "U jednom kvadratnom metru ima 10 redova po 10 kvadratnih decimetara. Zato je 3 m² = 300 dm². Dodaj 25 dm²."
+        },
+        {
+          "id": "4-6-4",
+          "question": "Dva pravougaonika imaju stranice 3 cm i 9 cm, odnosno 5 cm i 7 cm. Da li imaju jednak obim? Koji ima veću površinu?",
+          "answer": "Oba imaju obim 24 cm. Drugi ima veću površinu.",
+          "why": "Zbir dve susedne stranice kod oba je 12 cm. Površine su 3 · 9 = 27 cm² i 5 · 7 = 35 cm². Razlika je 8 cm²."
+        }
+      ]
+    },
+    {
+      "id": "4-7",
+      "title": "Kocka i kvadar",
+      "goal": "Razlikujem površinu tela od njegove zapremine.",
+      "tip": "Pronađite kutiju i pokažite koje strane čine parove. Za zapreminu zamislite slojeve kockica.",
+      "tasks": [
+        {
+          "id": "4-7-1",
+          "question": "Na crtežu je mreža kocke. Koja strana će biti naspram osenčene kada se mreža sklopi?",
+          "answer": "Strana sa brojem 4.",
+          "why": "Zamisli da je osenčena strana dno. Strane 1, 3, 5 i 6 uspravi kao zidove. Preostala strana 4 postaje poklopac.",
+          "figure": "net"
+        },
+        {
+          "id": "4-7-2",
+          "question": "Kocka ima ivicu 4 cm. Izračunaj površinu svih njenih strana i zapreminu.",
+          "answer": "Površina je 96 cm², zapremina 64 cm³.",
+          "why": "Svaka od šest strana ima 4 · 4 = 16 cm². Zato je površina 6 · 16 = 96 cm². Četiri sloja po 16 kockica daju 64 cm³."
+        },
+        {
+          "id": "4-7-3",
+          "question": "Kutija ima unutrašnje dimenzije 8 cm, 5 cm i 3 cm. Koliko kockica ivice 1 cm staje u nju bez praznina?",
+          "answer": "120 kockica",
+          "why": "Na dnu staje 8 · 5 = 40 kockica. Po visini ima 3 sloja. Ukupno je 40 · 3 = 120 kockica."
+        },
+        {
+          "id": "4-7-4",
+          "question": "Koliko kartona treba za zatvorenu kutiju oblika kvadra ivica 8 cm, 5 cm i 3 cm? Zanemari preklope i debljinu kartona.",
+          "answer": "158 cm²",
+          "why": "Po jedna strana iz svakog para ima 8 · 5 = 40, 8 · 3 = 24 i 5 · 3 = 15 kvadratnih centimetara. Za svih šest strana izračunaj 2 · (40 + 24 + 15) = 158."
+        }
+      ]
+    },
+    {
+      "id": "4-8",
+      "title": "Podaci i odluke",
+      "goal": "Biram podatke iz tabele i proveravam da li plan može da se ostvari.",
+      "tip": "Pre računanja neka dete pročita nazive kolona i kaže šta znači jedan red tabele.",
+      "tasks": [
+        {
+          "id": "4-8-1",
+          "question": "Za izlet su se prijavili učenici iz tri odeljenja. Prema tabeli izračunaj koliko učenika ukupno ide na izlet.",
+          "answer": "79 učenika",
+          "why": "Saberi podatke iz sva tri odeljenja, 26 + 28 + 25 = 79. U tabeli su samo učenici.",
+          "figure": "table"
+        },
+        {
+          "id": "4-8-2",
+          "question": "Uz učenike iz tabele idu tri učitelja. Dva autobusa imaju po 40 mesta za putnike. Da li ima dovoljno mesta za sve? Objasni.",
+          "answer": "Ne. Nedostaju 2 mesta.",
+          "why": "Putuje 79 + 3 = 82 putnika. Dva autobusa primaju 2 · 40 = 80 putnika. I učiteljima su potrebna mesta."
+        },
+        {
+          "id": "4-8-3",
+          "question": "Ulaznica za svakog učenika košta 350 dinara. Učitelji ulaze besplatno. Koliko ukupno koštaju ulaznice za sve iz tabele?",
+          "answer": "27 650 dinara",
+          "why": "Plaća se samo za 79 učenika. Za 80 ulaznica trebalo bi 28 000 dinara. Oduzmi cenu jedne, 28 000 − 350 = 27 650."
+        },
+        {
+          "id": "4-8-4",
+          "question": "Za ulaznice i radionicu škola ima 40 000 dinara. Radionica košta 150 dinara po učeniku. Da li je novac dovoljan i koliko ostaje ili nedostaje?",
+          "answer": "Dovoljan je. Ostaje 500 dinara.",
+          "why": "Za svakog učenika treba 350 + 150 = 500 dinara. Ukupno je 79 · 500 = 39 500 dinara. Preostaje 40 000 − 39 500 = 500 dinara."
+        }
+      ]
+    }
+  ]
+}

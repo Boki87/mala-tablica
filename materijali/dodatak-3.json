@@ -1,0 +1,777 @@
+[
+  {
+    "id": "3-1",
+    "rule": "Kod trocifrenog broja prvo uporedi stotine, pa desetice, pa jedinice. Nula čuva mesto koje je prazno.",
+    "example": "Koji je broj veći, 508 ili 580?",
+    "worked": "Stotine su iste. Drugi broj ima osam desetica, a prvi nijednu. Zato je 580 > 508.",
+    "test": [
+      {
+        "id": "3-1-k1",
+        "question": "Napiši broj koji ima 8 stotina, 2 desetice i 0 jedinica.",
+        "answer": "820",
+        "why": "800 + 20 + 0 = 820."
+      },
+      {
+        "id": "3-1-k2",
+        "question": "Poređaj od najvećeg do najmanjeg.  390, 903, 309, 930",
+        "answer": "930, 903, 390, 309",
+        "why": "Uporedi stotine. Unutar svakog para pogledaj desetice."
+      },
+      {
+        "id": "3-1-k3",
+        "question": "Zaokruži 752 na najbližu deseticu i najbližu stotinu.",
+        "answer": "750 i 800",
+        "why": "Do 750 su dva koraka. Do 800 ima 48, a do 700 ima 52."
+      },
+      {
+        "id": "3-1-k4",
+        "question": "Zapiši 469 rimskim ciframa.",
+        "answer": "CDLXIX",
+        "why": "400 je CD, 60 je LX, a 9 je IX."
+      }
+    ],
+    "grading": "Za rastavljanje na stotine, desetice i jedinice dajte 1 bod. Za ispravan rimski zapis dodajte još 1."
+  },
+  {
+    "id": "3-2",
+    "rule": "Procena ti govori približno koliki rezultat očekuješ. Obrnutom operacijom proveri tačan rezultat.",
+    "example": "Da li može biti 503 − 197 = 406?",
+    "worked": "Očekujemo oko 500 − 200 = 300. Tačno je 306 jer je 306 + 197 = 503.",
+    "test": [
+      {
+        "id": "3-2-k1",
+        "question": "Proceni zbir zaokruživanjem na stotine, pa tačno izračunaj 287 + 408.",
+        "answer": "Oko 700. Tačno 695.",
+        "why": "300 + 400 = 700. Saberi 287 + 400 = 687, pa dodaj 8."
+      },
+      {
+        "id": "3-2-k2",
+        "question": "Jana piše 804 − 369 = 445. Proveri sabiranjem i ispravi ako treba.",
+        "answer": "804 − 369 = 435",
+        "why": "445 + 369 = 814. To je za 10 previše. Provera je 435 + 369 = 804."
+      },
+      {
+        "id": "3-2-k3",
+        "question": "Izračunaj 124 · 7. Da li je proizvod veći od 850?",
+        "answer": "868, veći je.",
+        "why": "700 + 140 + 28 = 868. Razlika od 850 je 18."
+      },
+      {
+        "id": "3-2-k4",
+        "question": "Izračunaj 900 − (76 + 24) · 7.",
+        "answer": "200",
+        "why": "Zbir u zagradi je 100. Proizvod je 700. Ostaje 900 − 700 = 200."
+      }
+    ],
+    "grading": "Za zagradu i množenje pre oduzimanja dajte 1 bod. Za tačan rezultat dodajte još 1."
+  },
+  {
+    "id": "3-3",
+    "rule": "Ostatak mora biti manji od delioca. Proveri da li proizvod količnika i delioca uvećan za ostatak daje deljenik.",
+    "example": "Koliko je 38 : 5 sa ostatkom?",
+    "worked": "7 · 5 = 35, pa ostaje 3. Od 3 ne možemo napraviti još jednu peticu. Provera je 35 + 3 = 38.",
+    "test": [
+      {
+        "id": "3-3-k1",
+        "question": "Podeli 328 sa 8 i proveri rezultat.",
+        "answer": "41",
+        "why": "8 · 40 = 320. Još jedna osmica daje 328. Provera je 41 · 8 = 328."
+      },
+      {
+        "id": "3-3-k2",
+        "question": "Učenik kaže da je 185 podeljeno sa 7 jednako 25 sa ostatkom 10. Ispravi grešku.",
+        "answer": "26, ostatak 3",
+        "why": "Od 10 možemo uzeti još jednu sedmicu. 26 · 7 + 3 = 185."
+      },
+      {
+        "id": "3-3-k3",
+        "question": "Od 98 jaja punimo kutije sa po 8 jaja. Koliko je punih kutija i koliko jaja ostaje?",
+        "answer": "12 punih kutija i 2 jajeta",
+        "why": "12 · 8 = 96. Još dva jajeta ne mogu napuniti kutiju."
+      },
+      {
+        "id": "3-3-k4",
+        "question": "Koliko najmanje kutija sa po 8 mesta treba da se spakuje svih 98 jaja?",
+        "answer": "13 kutija",
+        "why": "U prvih 12 staje 96. Za poslednja dva jajeta potrebna je još jedna kutija."
+      }
+    ],
+    "grading": "Za 12 punih kutija i ostatak dajte 1 bod. Za još jednu kutiju i konačan odgovor dodajte još 1."
+  },
+  {
+    "id": "3-4",
+    "rule": "Označi nepoznati broj slovom x. Zapiši događaje redom, pa vrati rešenje u priču.",
+    "example": "Iz kutije su uzete 24 kocke. Ostalo je 56. Koliko ih je bilo?",
+    "worked": "x − 24 = 56. Vraćamo uzete kocke, pa je x = 56 + 24 = 80. Provera je 80 − 24 = 56.",
+    "test": [
+      {
+        "id": "3-4-k1",
+        "question": "Zapiši i reši jednačinu. Posle dodavanja 135 knjiga na polici ih je 410. Koliko ih je bilo?",
+        "answer": "x + 135 = 410, x = 275",
+        "why": "410 − 135 = 275. Provera je 275 + 135 = 410."
+      },
+      {
+        "id": "3-4-k2",
+        "question": "Posle prodaje 267 ulaznica ostalo ih je 143. Zapiši jednačinu i nađi početni broj.",
+        "answer": "x − 267 = 143, x = 410",
+        "why": "Saberi prodate i preostale. 143 + 267 = 410."
+      },
+      {
+        "id": "3-4-k3",
+        "question": "Od 610 sadnica nekoliko se osušilo. Ostalo je 489 zdravih. Koliko se osušilo?",
+        "answer": "610 − x = 489, x = 121",
+        "why": "610 − 489 = 121. Provera je 610 − 121 = 489."
+      },
+      {
+        "id": "3-4-k4",
+        "question": "Šest istih paketa ima ukupno 432 čaše. Koliko je u svakom? Napiši jednačinu.",
+        "answer": "6 · x = 432, x = 72 čaše",
+        "why": "432 : 6 = 72. Provera je 6 · 72 = 432."
+      }
+    ],
+    "grading": "Za jednačinu dajte 1 bod. Za broj čaša u jednom paketu dodajte još 1."
+  },
+  {
+    "id": "3-5",
+    "rule": "Znak < znači „manje od“, a znak > znači „veće od“. Ako su obe strane jednake, broj nije rešenje. Proveri i susedne brojeve.",
+    "example": "Koji brojevi iz skupa {0, 1, 2, 3, 4} zadovoljavaju 18 + x < 21?",
+    "worked": "Za x = 3 dobijamo 21. Broj 21 nije manji od 21, pa 3 nije rešenje. Za 2 dobijamo 20. Odgovaraju i manji ponuđeni brojevi. Rešenja su 0, 1 i 2.",
+    "test": [
+      {
+        "id": "3-5-k1",
+        "question": "Za koje vrednosti x iz skupa {0, 1, 2, 3, 4, 5} važi 56 + x < 60?",
+        "answer": "0, 1, 2 i 3",
+        "why": "56 + 3 = 59 je manje od 60. Za 4 dobijamo 60, pa 4 i 5 otpadaju."
+      },
+      {
+        "id": "3-5-k2",
+        "question": "Za koje vrednosti x iz skupa {0, 1, 2, 3, 4, 5} važi 80 − x > 77?",
+        "answer": "0, 1 i 2",
+        "why": "80 − 2 = 78, a 78 je veće od 77. Za 3 dobijamo 77. Oduzimanje većeg broja još smanjuje razliku."
+      },
+      {
+        "id": "3-5-k3",
+        "question": "Iz skupa {10, 11, 12, 13, 14, 15} izdvoj sva rešenja nejednačine x − 8 > 4.",
+        "answer": "13, 14 i 15",
+        "why": "12 − 8 = 4 je jednakost. 13 − 8 = 5 je prvi veći rezultat."
+      },
+      {
+        "id": "3-5-k4",
+        "question": "Maja ima 45 nalepnica. Želi da joj posle poklanjanja ostane više od 38. Zapiši nejednačinu i nađi najveći broj nalepnica koje može da pokloni.",
+        "answer": "45 − x > 38. Najviše 6 nalepnica.",
+        "why": "Ako pokloni 6, ostaje 39. Ako pokloni 7, ostaje 38, što više ne odgovara."
+      }
+    ],
+    "grading": "Za nejednačinu dajte 1 bod. Za najveći dozvoljeni broj nalepnica dodajte još 1. Proverite šta ostaje ako pokloni 7 nalepnica."
+  },
+  {
+    "id": "3-6",
+    "rule": "Prvo prepričaj pitanje. Pored svakog broja napiši šta predstavlja. Pre računanja odluči koji podatak ti ne treba.",
+    "example": "U četiri reda je po 18 sedišta. Predstava traje 50 minuta. Koliko je slobodnih mesta ako sedi 65 gledalaca?",
+    "worked": "Trajanje predstave nam ne treba. 4 · 18 = 72 je broj svih sedišta. 72 − 65 = 7 je broj slobodnih mesta.",
+    "test": [
+      {
+        "id": "3-6-k1",
+        "question": "U prodavnici sa tri izloga prošle nedelje prodato je 245 svezaka, a ove 68 više. Koliko je prodato ove nedelje? Koji podatak ti ne treba?",
+        "answer": "313 svezaka. Broj izloga nije potreban.",
+        "why": "„Ove nedelje“ traži samo drugi broj. Dodajemo povećanje na prošlonedeljni broj. 245 + 68 = 313."
+      },
+      {
+        "id": "3-6-k2",
+        "question": "Za školski vašar stiglo je 7 kutija sa po 32 kolača i poslužavnik sa još 26 kolača. Do podne je prodato 185 kolača. Koliko ih je ostalo?",
+        "answer": "65 kolača",
+        "why": "7 · 32 = 224 kolača u kutijama. Ukupno je 224 + 26 = 250 kolača. Preostalo je 250 − 185 = 65."
+      },
+      {
+        "id": "3-6-k3",
+        "question": "Biblioteka je dobila 9 paketa sa po 24 knjige. U čitaonici je ostavila 36, a sve ostale ravnomerno podelila na 5 polica. Koliko je na jednoj polici?",
+        "answer": "36 knjiga",
+        "why": "9 · 24 = 216 primljenih knjiga. Na police je stavljeno 216 − 36 = 180. Na svakoj je 180 : 5 = 36."
+      },
+      {
+        "id": "3-6-k4",
+        "question": "Mila je skupila 168 čepova, što je za 46 više nego što je skupio Vuk. Za mozaik im treba 350 čepova. Koliko im još nedostaje?",
+        "answer": "60 čepova",
+        "why": "Vuk ima manje. 168 − 46 = 122 su Vukovi čepovi. Imaju 168 + 122 = 290. Do cilja im treba 350 − 290 = 60."
+      }
+    ],
+    "grading": "Za tačno određen broj Vukovih čepova dajte 1 bod. Za tačan broj preostalih čepova do cilja dodajte još 1."
+  },
+  {
+    "id": "3-7",
+    "rule": "Kad porediš delove, počni od iste celine. Za poređenje mera prvo ih zapiši u istoj jedinici.",
+    "example": "Da li je 1 kg više od dve kese od po 450 g?",
+    "worked": "1 kg je 1 000 g. Dve kese imaju 900 g. Jedan kilogram je za 100 g više.",
+    "test": [
+      {
+        "id": "3-7-k1",
+        "question": "Lea i Ana imaju jednake boce pune soka. Lea je popila 4/7 svoje boce, a Ana 3/7 svoje. Ko je popio više?",
+        "answer": "Lea",
+        "why": "Sedmine su jednake. Četiri takva dela su više od tri."
+      },
+      {
+        "id": "3-7-k2",
+        "question": "Napiši 5 m i 3 dm u metrima sa jednom decimalom.",
+        "answer": "5,3 m",
+        "why": "3 dm su tri desetine metra."
+      },
+      {
+        "id": "3-7-k3",
+        "question": "Iz punog bokala od 1 l sipano je po 180 ml u 4 čaše. Koliko je ostalo?",
+        "answer": "280 ml",
+        "why": "4 · 180 = 720 ml. U bokalu ostaje 1 000 − 720 = 280 ml."
+      },
+      {
+        "id": "3-7-k4",
+        "question": "Uporedi masu 4 paketa od po 240 g sa 1 kg. Kolika je razlika?",
+        "answer": "Paketi su lakši za 40 g.",
+        "why": "4 · 240 = 960 g. Razlika je 1 000 − 960 = 40 g."
+      }
+    ],
+    "grading": "Za masu četiri paketa dajte 1 bod. Za poređenje i tačnu razliku dodajte još 1."
+  },
+  {
+    "id": "3-8",
+    "rule": "Obim je zbir dužina svih stranica. Kod pravougaonika dve naspramne stranice imaju istu dužinu.",
+    "example": "Pravougaonik ima stranice 14 cm i 6 cm. Koliki je obim?",
+    "worked": "U jednom paru je 14 + 6 = 20 cm. Dva para daju 2 · 20 = 40 cm.",
+    "test": [
+      {
+        "id": "3-8-k1",
+        "question": "Koji od prikazanih uglova je veći od pravog, a koji je manji?",
+        "answer": "C je veći, A manji.",
+        "why": "B je prav. C je tup, a A oštar.",
+        "figure": "angles"
+      },
+      {
+        "id": "3-8-k2",
+        "question": "Sve tri stranice trougla su po 18 cm. Kako se zove prema stranicama i koliki je obim?",
+        "answer": "Jednakostranični trougao, obim 54 cm.",
+        "why": "Sve stranice su jednake. 3 · 18 = 54."
+      },
+      {
+        "id": "3-8-k3",
+        "question": "Oko pravougaone bašte stranica 28 m i 15 m postavlja se ograda. Otvor za kapiju je 3 m. Koliko metara ograde treba?",
+        "answer": "83 m",
+        "why": "Obim je 2 · (28 + 15) = 86 m. Oduzmi otvor. 86 − 3 = 83 m."
+      },
+      {
+        "id": "3-8-k4",
+        "question": "Kvadrat ima obim 124 cm. Kolika je stranica?",
+        "answer": "31 cm",
+        "why": "Delimo na četiri jednake stranice. 124 : 4 = 31."
+      }
+    ],
+    "grading": "Za deljenje obima brojem stranica dajte 1 bod. Za tačnu dužinu stranice dodajte još 1."
+  },
+  {
+    "id": "3-9",
+    "title": "Paralelne i normalne prave",
+    "goal": "Prepoznajem odnose pravih i crtam ih pomoću pribora.",
+    "tip": "Prav ugao proverite uglom trougaonog lenjira. Obratite pažnju na razliku između pravih i duži.",
+    "rule": "Paralelne prave u ravni se ne seku. Normalne prave se seku pod pravim uglom.",
+    "example": "Šta primećuješ na kvadratnoj mreži?",
+    "worked": "Dve vodoravne linije su paralelne. Vodoravna i uspravna linija su normalne jedna na drugu.",
+    "tasks": [
+      {
+        "id": "3-9-1",
+        "question": "Kakav je odnos pravih na kojima leže naspramne stranice kvadrata?",
+        "answer": "Paralelne su.",
+        "why": "Ne seku se ni kada ih produžimo."
+      },
+      {
+        "id": "3-9-2",
+        "question": "Nacrtaj dve paralelne prave udaljene 3 polja.",
+        "answer": "Na primer, dve vodoravne prave na razmaku od tri polja.",
+        "why": "Prihvati i uspravne sa istim razmakom.",
+        "figure": "grid"
+      },
+      {
+        "id": "3-9-3",
+        "question": "Da li su svake dve prave koje se seku normalne? Objasni.",
+        "answer": "Ne.",
+        "why": "Mogu se seći i pod uglom koji nije prav."
+      },
+      {
+        "id": "3-9-4",
+        "question": "Nacrtaj dve uspravne prave i jednu koja je normalna na obe.",
+        "answer": "Treća je vodoravna.",
+        "why": "Oba preseka daju prave uglove.",
+        "figure": "grid"
+      }
+    ],
+    "test": [
+      {
+        "id": "3-9-k1",
+        "question": "Kakav je odnos pravih na kojima leže susedne stranice pravougaonika?",
+        "answer": "Normalne su.",
+        "why": "Seku se pod pravim uglom."
+      },
+      {
+        "id": "3-9-k2",
+        "question": "Nacrtaj dve normalne prave koje se seku u čvoru mreže.",
+        "answer": "Na primer, jedna vodoravna i jedna uspravna prava.",
+        "why": "U preseku su četiri prava ugla.",
+        "figure": "grid"
+      },
+      {
+        "id": "3-9-k3",
+        "question": "Mogu li dve različite prave biti i paralelne i normalne jedna na drugu?",
+        "answer": "Ne.",
+        "why": "Normalne se seku, a paralelne nemaju zajedničku tačku."
+      },
+      {
+        "id": "3-9-k4",
+        "question": "Nacrtaj dve vodoravne prave i treću normalnu na prvu. Kakva je prema drugoj?",
+        "answer": "Normalna je i na drugu.",
+        "why": "Uspravna prava seče obe vodoravne pod pravim uglom.",
+        "figure": "grid"
+      }
+    ],
+    "grading": "Za dve paralelne vodoravne prave dajte 1 bod. Za normalnu pravu i zaključak o drugom preseku dodajte još 1."
+  },
+  {
+    "id": "3-10",
+    "title": "Kružnica i konstrukcija trougla",
+    "goal": "Koristim šestar i lenjir da prenesem dužinu.",
+    "tip": "Za konstrukcije obezbedite šestar, lenjir i poseban list. Prihvatite oba položaja trećeg temena.",
+    "rule": "Šestar čuva rastojanje od centra do svake tačke kružnice. To rastojanje je poluprečnik. Prečnik spaja dve tačke kružnice kroz centar.",
+    "example": "Koliki je prečnik ako je poluprečnik 4 cm?",
+    "worked": "Od jednog do drugog kraja kroz centar prelazimo dva poluprečnika. 4 + 4 = 8 cm.",
+    "tasks": [
+      {
+        "id": "3-10-1",
+        "question": "Koliki je prečnik kružnice poluprečnika 6 cm?",
+        "answer": "12 cm",
+        "why": "Dva poluprečnika daju 6 + 6 = 12."
+      },
+      {
+        "id": "3-10-2",
+        "question": "Na posebnom listu nacrtaj kružnicu poluprečnika 3 cm i jedan prečnik.",
+        "answer": "Prečnik je 6 cm.",
+        "why": "Otvori šestar na 3 cm. Duž kroz centar spaja dve tačke kružnice."
+      },
+      {
+        "id": "3-10-3",
+        "question": "Tačka je 4 cm od centra kružnice poluprečnika 5 cm. Da li je unutra, na kružnici ili spolja?",
+        "answer": "Unutra.",
+        "why": "Rastojanje je manje od poluprečnika."
+      },
+      {
+        "id": "3-10-4",
+        "question": "Na posebnom listu konstruiši trougao čije su stranice 5 cm, 4 cm i 3 cm.",
+        "answer": "Trougao stranica 5 cm, 4 cm i 3 cm.",
+        "why": "Nacrtaj osnovicu 5 cm. Iz krajeva opiši lukove poluprečnika 4 cm i 3 cm. Njihov presek spoji sa krajevima osnovice."
+      }
+    ],
+    "test": [
+      {
+        "id": "3-10-k1",
+        "question": "Koliki je poluprečnik kružnice prečnika 14 cm?",
+        "answer": "7 cm",
+        "why": "Polovina prečnika je 14 : 2 = 7."
+      },
+      {
+        "id": "3-10-k2",
+        "question": "Na posebnom listu nacrtaj kružnicu poluprečnika 2 cm i označi dva poluprečnika.",
+        "answer": "Obe duži su duge po 2 cm.",
+        "why": "Svaka počinje u centru i završava se na kružnici."
+      },
+      {
+        "id": "3-10-k3",
+        "question": "Tačka je 6 cm od centra kružnice poluprečnika 4 cm. Gde je u odnosu na kružnicu?",
+        "answer": "Spolja.",
+        "why": "Rastojanje je veće od poluprečnika."
+      },
+      {
+        "id": "3-10-k4",
+        "question": "Na posebnom listu konstruiši trougao čije su stranice 6 cm, 5 cm i 5 cm.",
+        "answer": "Jednakokraki trougao osnovice 6 cm.",
+        "why": "Iz krajeva osnovice od 6 cm opiši lukove poluprečnika 5 cm. Njihov presek je treće teme. Spoji ga sa krajevima osnovice."
+      }
+    ],
+    "grading": "Za osnovicu i pravilno otvoren šestar dajte 1 bod. Za određen presek lukova i dovršen trougao dodajte još 1."
+  },
+  {
+    "id": "3-11",
+    "title": "Kako se menja rezultat?",
+    "goal": "Koristim poznat račun da odredim novi rezultat.",
+    "tip": "Neka dete pre računanja predvidi smer promene. Razlikujte izraze „za dva“ i „dva puta“.",
+    "rule": "Prati koji se broj menja, a koji ostaje isti. Kod oduzimanja je važno da li menjaš umanjenik ili umanjilac.",
+    "example": "Zašto je 80 − 32 za 2 manje od 80 − 30?",
+    "worked": "Od iste količine uzeli smo još 2. Ostalo je 48 umesto 50.",
+    "tasks": [
+      {
+        "id": "3-11-1",
+        "question": "Ako je 235 + 148 = 383, koliko je 245 + 148?",
+        "answer": "393",
+        "why": "Prvi sabirak je za 10 veći. I zbir raste za 10."
+      },
+      {
+        "id": "3-11-2",
+        "question": "Ako je 450 − 170 = 280, koliko je 450 − 190?",
+        "answer": "260",
+        "why": "Od istog broja oduzimamo još 20, pa je razlika za 20 manja."
+      },
+      {
+        "id": "3-11-3",
+        "question": "Ako je 24 · 6 = 144, koliko je 48 · 6?",
+        "answer": "288",
+        "why": "Dvostruki prvi činilac daje dvostruki proizvod."
+      },
+      {
+        "id": "3-11-4",
+        "question": "Deljenik 240 ostaje isti, a delilac 4 se udvostruči. Šta se događa sa količnikom?",
+        "answer": "Smanjuje se sa 60 na 30.",
+        "why": "240 : 4 = 60, a 240 : 8 = 30."
+      }
+    ],
+    "test": [
+      {
+        "id": "3-11-k1",
+        "question": "Ako je 235 + 148 = 383, koliko je 235 + 128?",
+        "answer": "363",
+        "why": "Drugi sabirak je za 20 manji. Zbir se smanjuje za 20."
+      },
+      {
+        "id": "3-11-k2",
+        "question": "Ako je 450 − 170 = 280, koliko je 480 − 170?",
+        "answer": "310",
+        "why": "Umanjenik raste za 30. Razlika raste za 30."
+      },
+      {
+        "id": "3-11-k3",
+        "question": "Ako je 24 · 6 = 144, koliko je 24 · 3?",
+        "answer": "72",
+        "why": "Drugi činilac je prepolovljen. Prepolovi i 144."
+      },
+      {
+        "id": "3-11-k4",
+        "question": "U računu 360 : 6 prepolovimo deljenik, a delilac ostane isti. Kako se menja rezultat?",
+        "answer": "Smanjuje se sa 60 na 30.",
+        "why": "360 : 6 = 60 i 180 : 6 = 30."
+      }
+    ],
+    "grading": "Za prepolovljen deljenik dajte 1 bod. Za tačan novi količnik i opis promene dodajte još 1."
+  },
+  {
+    "id": "3-12",
+    "title": "Površina u poljima",
+    "goal": "Merim površinu zadatom jedinicom i poredim figure.",
+    "tip": "Za proveru napravite jedinicu od dva papirna polja. Promena jedinice menja broj, a površina ostaje ista.",
+    "rule": "Površinu možeš meriti brojanjem jednakih polja. Pokrij celu figuru bez praznina i preklapanja.",
+    "example": "Dva reda imaju po pet polja. Kolika je površina?",
+    "worked": "5 + 5 = 10 malih polja. Ako su jedinica dva spojena polja, dobijamo 5 takvih jedinica.",
+    "tasks": [
+      {
+        "id": "3-12-1",
+        "question": "Koliko je osenčenih polja na slici?",
+        "answer": "12 polja",
+        "why": "Tri reda po četiri polja daju 12.",
+        "figure": "area1"
+      },
+      {
+        "id": "3-12-2",
+        "question": "Oboj pravougaonik od 8 polja u dva jednaka reda.",
+        "answer": "Dva reda od po 4.",
+        "why": "8 : 2 = 4 polja u redu.",
+        "figure": "grid"
+      },
+      {
+        "id": "3-12-3",
+        "question": "Ako jedinicu čine dva susedna polja, koliko takvih jedinica pokriva pravougaonik od 2 reda po 7 polja?",
+        "answer": "7 jedinica",
+        "why": "U svakoj od sedam kolona je par polja."
+      },
+      {
+        "id": "3-12-4",
+        "question": "Nacrtaj dva različita pravougaonika površine 6 polja.",
+        "answer": "1 sa 6 i 2 sa 3 polja.",
+        "why": "Oba imaju po šest polja, ali različite stranice.",
+        "figure": "grid"
+      }
+    ],
+    "test": [
+      {
+        "id": "3-12-k1",
+        "question": "Koliko je osenčenih polja na slici?",
+        "answer": "15 polja",
+        "why": "Tri reda po pet polja daju 15.",
+        "figure": "area2"
+      },
+      {
+        "id": "3-12-k2",
+        "question": "Oboj pravougaonik od 12 polja u tri jednaka reda.",
+        "answer": "Tri reda od po 4.",
+        "why": "12 : 3 = 4 polja u redu.",
+        "figure": "grid"
+      },
+      {
+        "id": "3-12-k3",
+        "question": "Ako jedinicu čine dva susedna polja, koliko takvih jedinica pokriva pravougaonik od 2 reda po 9 polja?",
+        "answer": "9 jedinica",
+        "why": "U svakoj od devet kolona je par polja."
+      },
+      {
+        "id": "3-12-k4",
+        "question": "Nacrtaj dva različita pravougaonika površine 10 polja.",
+        "answer": "1 sa 10 i 2 sa 5 polja.",
+        "why": "Jedan red od deset ili dva reda od pet daju istu površinu.",
+        "figure": "grid"
+      }
+    ],
+    "grading": "Dajte po 1 bod za svaki različit pravougaonik. Samo okretanje istog crteža ne menja dimenzije."
+  },
+  {
+    "id": "3-13",
+    "title": "Od sekunde do veka",
+    "goal": "Pretvaram jedinice vremena i računam trajanje.",
+    "tip": "Kod prelaska sata prvo izračunajte vreme do punog sata. Na vremenskoj liniji označite početak i kraj.",
+    "rule": "Minut ima 60 sekundi, sat ima 60 minuta. Decenija traje 10 godina, a vek 100 godina.",
+    "example": "Koliko traje put od 12 h 48 min do 13 h 10 min?",
+    "worked": "Do 13 h prolazi 12 minuta. Još 10 minuta daje ukupno 22 minuta.",
+    "tasks": [
+      {
+        "id": "3-13-1",
+        "question": "Koliko sekundi ima 3 min i 12 s?",
+        "answer": "192 s",
+        "why": "3 · 60 + 12 = 192."
+      },
+      {
+        "id": "3-13-2",
+        "question": "Koliko godina ima jedan vek i 3 decenije?",
+        "answer": "130 godina",
+        "why": "100 + 3 · 10 = 130."
+      },
+      {
+        "id": "3-13-3",
+        "question": "Koliko traje vožnja od 8 h 35 min do 10 h 05 min?",
+        "answer": "1 h 30 min",
+        "why": "Do 9 h ima 25 minuta. Još sat i 5 minuta daju 90 minuta."
+      },
+      {
+        "id": "3-13-4",
+        "question": "Trka traje 4 min. Prošlo je 155 s. Koliko sekundi je ostalo do kraja?",
+        "answer": "85 s",
+        "why": "4 · 60 = 240 s. Preostaje 240 − 155 = 85 s."
+      }
+    ],
+    "test": [
+      {
+        "id": "3-13-k1",
+        "question": "Koliko sekundi ima 5 min i 8 s?",
+        "answer": "308 s",
+        "why": "5 · 60 + 8 = 308."
+      },
+      {
+        "id": "3-13-k2",
+        "question": "Koliko godina ima dva veka i 4 decenije?",
+        "answer": "240 godina",
+        "why": "2 · 100 + 4 · 10 = 240."
+      },
+      {
+        "id": "3-13-k3",
+        "question": "Koliko traje predstava od 17 h 50 min do 19 h 15 min?",
+        "answer": "1 h 25 min",
+        "why": "Do 18 h ima 10 minuta. Još sat i 15 minuta daju 85 minuta."
+      },
+      {
+        "id": "3-13-k4",
+        "question": "Trka je trajala 185 s. Koliko je to minuta i sekundi?",
+        "answer": "3 min i 5 s",
+        "why": "Tri puna minuta su 180 sekundi. Preostaje 5 sekundi."
+      }
+    ],
+    "grading": "Za broj punih minuta dajte 1 bod. Za preostalih pet sekundi dodajte još 1."
+  },
+  {
+    "id": "3-14",
+    "title": "Podaci iz više dana",
+    "goal": "Čitam dijagram, upoređujem podatke i dopunjujem ih.",
+    "tip": "Neka dete na početku zapiše tri broja. Ako pogrešno pročita prvi podatak, odvojeno proverite kasniji postupak.",
+    "rule": "U tabeli prvo izaberi red i kolonu. U dijagramu potraži vrednost jednog znaka. Tek onda računaj.",
+    "example": "U jednom redu su 4 znaka, u drugom 6. Znak vredi 10 bodova. Kolika je razlika?",
+    "worked": "Razlika su dva znaka. To je 2 · 10 = 20 bodova.",
+    "tasks": [
+      {
+        "id": "3-14-1",
+        "question": "Jedan kvadratić znači 12 pročitanih strana. Koliko je strana pročitano u sva tri dana pojedinačno, redom?",
+        "answer": "36, 24 i 48 strana",
+        "why": "Brojeve 3, 2 i 4 množimo sa 12.",
+        "figure": "books"
+      },
+      {
+        "id": "3-14-2",
+        "question": "Koliko strana je pročitano za prva dva dana zajedno?",
+        "answer": "60 strana",
+        "why": "36 + 24 = 60."
+      },
+      {
+        "id": "3-14-3",
+        "question": "Za koliko je strana u sredu pročitano više nego u ponedeljak?",
+        "answer": "12 strana",
+        "why": "48 − 36 = 12."
+      },
+      {
+        "id": "3-14-4",
+        "question": "Do četvrtka uveče treba pročitati ukupno 144 strane. Koliko ostaje za četvrtak?",
+        "answer": "36 strana",
+        "why": "Do srede je pročitano 60 + 48 = 108. Ostaje 144 − 108 = 36."
+      }
+    ],
+    "test": [
+      {
+        "id": "3-14-k1",
+        "question": "Jedan kvadratić znači 15 pročitanih strana. Koliko je strana pročitano u sva tri dana pojedinačno, redom?",
+        "answer": "45, 30 i 60 strana",
+        "why": "Brojeve 3, 2 i 4 množimo sa 15.",
+        "figure": "books"
+      },
+      {
+        "id": "3-14-k2",
+        "question": "Koliko strana je pročitano u utorak i sredu zajedno?",
+        "answer": "90 strana",
+        "why": "30 + 60 = 90."
+      },
+      {
+        "id": "3-14-k3",
+        "question": "Koliko puta je broj strana pročitanih u sredu veći od broja strana pročitanih u utorak?",
+        "answer": "Dva puta.",
+        "why": "60 : 30 = 2."
+      },
+      {
+        "id": "3-14-k4",
+        "question": "Do četvrtka uveče treba pročitati ukupno 180 strana. Koliko treba pročitati u četvrtak?",
+        "answer": "45 strana",
+        "why": "Do srede je pročitano 45 + 90 = 135. Ostaje 180 − 135 = 45."
+      }
+    ],
+    "grading": "Za ukupan broj strana do srede dajte 1 bod. Za razliku do cilja dodajte još 1."
+  },
+  {
+    "id": "3-15",
+    "title": "Mere za dužinu, masu i zapreminu tečnosti",
+    "goal": "Pretvaram mere za dužinu, masu i zapreminu tečnosti.",
+    "tip": "Uz svaku vrednost zapišite jedinicu. Za vežbu koristite etikete sa ambalaže.",
+    "rule": "1 km = 1 000 m. Jedan centimetar ima 10 mm. U kilogramu je 1 000 g. Litar ima 10 dl ili 1 000 ml.",
+    "example": "Koliko mililitara ima 4 dl?",
+    "worked": "1 dl je 100 ml. Zato je 4 dl isto što i 400 ml.",
+    "tasks": [
+      {
+        "id": "3-15-1",
+        "question": "Pretvori 7 cm i 4 mm u milimetre.",
+        "answer": "74 mm",
+        "why": "7 · 10 + 4 = 74."
+      },
+      {
+        "id": "3-15-2",
+        "question": "Koliko metara nedostaje do kilometra ako je pređeno 685 m?",
+        "answer": "315 m",
+        "why": "1 000 − 685 = 315."
+      },
+      {
+        "id": "3-15-3",
+        "question": "Koliko grama treba dodati na 365 g da se dobije 1 kg?",
+        "answer": "635 g",
+        "why": "1 000 − 365 = 635."
+      },
+      {
+        "id": "3-15-4",
+        "question": "Od 8 dl soka odlijemo 350 ml. Koliko ostaje u mililitrima?",
+        "answer": "450 ml",
+        "why": "8 dl = 800 ml. 800 − 350 = 450."
+      }
+    ],
+    "test": [
+      {
+        "id": "3-15-k1",
+        "question": "Koliko celih centimetara ima u 93 mm i koliko milimetara preostaje?",
+        "answer": "9 cm i 3 mm",
+        "why": "U 90 mm ima 9 cm, jer je 9 · 10 = 90. Preostaju 3 mm."
+      },
+      {
+        "id": "3-15-k2",
+        "question": "Koliko metara nedostaje do kilometra ako je pređeno 748 m?",
+        "answer": "252 m",
+        "why": "1 000 − 748 = 252."
+      },
+      {
+        "id": "3-15-k3",
+        "question": "Koliko grama treba dodati na 720 g da se dobije 1 kg?",
+        "answer": "280 g",
+        "why": "1 000 − 720 = 280."
+      },
+      {
+        "id": "3-15-k4",
+        "question": "U bokal od 1 l sipamo 6 dl i još 250 ml. Koliko još staje?",
+        "answer": "150 ml",
+        "why": "600 + 250 = 850 ml. Još staje 1 000 − 850 = 150 ml."
+      }
+    ],
+    "grading": "Za zapreminu sipane tečnosti u mililitrima dajte 1 bod. Za slobodni deo bokala dodajte još 1."
+  },
+  {
+    "id": "3-16",
+    "title": "Poredim razlomke",
+    "goal": "Prikazujem i uređujem delove iste celine.",
+    "tip": "Isecite jednake trake. Proverite jesu li svi delovi iste trake međusobno jednaki.",
+    "rule": "Kod jednakih celina i istih imenilaca poredi broj uzetih delova. To je broj iznad razlomačke crte.",
+    "example": "Koji deo iste trake je duži, 2/5 ili 4/5?",
+    "worked": "Oba puta brojimo petine. Četiri petine su duže od dve petine, pa je 4/5 > 2/5.",
+    "tasks": [
+      {
+        "id": "3-16-1",
+        "question": "Oboj 2/6 trake. Koliko polja ostaje belo?",
+        "answer": "4 polja",
+        "why": "Od šest polja obojena su dva.",
+        "figure": "six"
+      },
+      {
+        "id": "3-16-2",
+        "question": "Uporedi znakom < ili >.  4/9 □ 7/9",
+        "answer": "4/9 < 7/9",
+        "why": "Četiri devetine su manje od sedam devetina."
+      },
+      {
+        "id": "3-16-3",
+        "question": "Poređaj od najmanjeg do najvećeg.  3/5, 1/5, 4/5",
+        "answer": "1/5, 3/5, 4/5",
+        "why": "Brojevi petina rastu od 1 preko 3 do 4."
+      },
+      {
+        "id": "3-16-4",
+        "question": "Dve iste pogače podeljene su na sedmine. Ostalo je 3/7 prve i 2/7 druge. Od koje je pojedeno više?",
+        "answer": "Od druge.",
+        "why": "Od prve su pojedena 4 dela, a od druge 5 delova."
+      }
+    ],
+    "test": [
+      {
+        "id": "3-16-k1",
+        "question": "Oboj 5/6 trake. Koliko polja ostaje belo?",
+        "answer": "1 polje",
+        "why": "Od šest polja obojeno je pet.",
+        "figure": "six"
+      },
+      {
+        "id": "3-16-k2",
+        "question": "Uporedi znakom < ili >.  6/8 □ 3/8",
+        "answer": "6/8 > 3/8",
+        "why": "Šest osmina je više od tri osmine."
+      },
+      {
+        "id": "3-16-k3",
+        "question": "Poređaj od najmanjeg do najvećeg.  7/10, 2/10, 5/10",
+        "answer": "2/10, 5/10, 7/10",
+        "why": "Poredi broj desetina."
+      },
+      {
+        "id": "3-16-k4",
+        "question": "Mija je pročitala 5/9 knjige, a Uroš 7/9 iste knjige. Kome je ostalo više?",
+        "answer": "Miji.",
+        "why": "Miji su ostala četiri jednaka dela, a Urošu dva."
+      }
+    ],
+    "grading": "Za poređenje pročitanih delova dajte 1 bod. Za zaključak kome ostaje više dodajte još 1."
+  }
+]

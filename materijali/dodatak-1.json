@@ -1,0 +1,777 @@
+[
+  {
+    "id": "1-1",
+    "rule": "Prva cifra dvocifrenog broja kazuje koliko ima desetica. Druga pokazuje koliko još ima jedinica.",
+    "example": "Koji broj je veći, 37 ili 73?",
+    "worked": "37 ima 3 desetice, a 73 ih ima 7. Zato je 73 veći broj. Pročitaj oba broja naglas.",
+    "test": [
+      {
+        "id": "1-1-k1",
+        "question": "Napiši broj sa 6 desetica i 3 jedinice.",
+        "answer": "63",
+        "why": "Šest desetica je 60. Dodajemo još 3."
+      },
+      {
+        "id": "1-1-k2",
+        "question": "Koji su susedi broja 80?",
+        "answer": "79 i 81",
+        "why": "Jedan korak unazad daje 79, a jedan unapred 81."
+      },
+      {
+        "id": "1-1-k3",
+        "question": "Poređaj od najvećeg do najmanjeg.  29, 92, 22, 90",
+        "answer": "92, 90, 29, 22",
+        "why": "Prvo izdvajamo brojeve sa 9 desetica. Kod jednakih desetica odlučuju jedinice."
+      },
+      {
+        "id": "1-1-k4",
+        "question": "Zaokruži neparne brojeve.  17, 40, 55, 62, 89",
+        "answer": "17, 55 i 89",
+        "why": "Na kraju imaju 7, 5 ili 9. Pri spajanju u parove ostaje po jedan."
+      }
+    ],
+    "grading": "Dajte 1 bod ako su izdvojena dva od tri neparna broja bez pogrešnih izbora. Proverite parove na primeru broja 17."
+  },
+  {
+    "id": "1-2",
+    "rule": "Kad sabiraš do 20, pogledaj koliko prvom broju nedostaje do 10.",
+    "example": "Kako da sabereš 7 + 5?",
+    "worked": "Od 5 uzmi 3. Dobijaš 7 + 3 = 10. Dodaj preostala 2. Zbir je 12.",
+    "test": [
+      {
+        "id": "1-2-k1",
+        "question": "Koliko treba dodati broju 8 da se dobije 10?",
+        "answer": "2",
+        "why": "Od 8 brojimo još dva koraka, 9 pa 10."
+      },
+      {
+        "id": "1-2-k2",
+        "question": "Dopuni do deset, pa izračunaj 9 + 7.",
+        "answer": "16",
+        "why": "9 + 1 = 10. Od 7 ostaje 6. Zato je 10 + 6 = 16."
+      },
+      {
+        "id": "1-2-k3",
+        "question": "U ribnjaku pliva 8 pataka. Stiže još 6. Koliko ih je sada?",
+        "answer": "14 pataka",
+        "why": "8 + 2 = 10, pa 10 + 4 = 14."
+      },
+      {
+        "id": "1-2-k4",
+        "question": "Da li su zbirovi 7 + 6 i 8 + 5 jednaki? Objasni.",
+        "answer": "Da, oba su 13.",
+        "why": "7 + 3 + 3 = 13 i 8 + 2 + 3 = 13. U oba slučaja posle desetice ostaju 3."
+      }
+    ],
+    "grading": "Dajte 1 bod za tačan račun bez zaključka, a 2 za oba tačna zbira i poređenje."
+  },
+  {
+    "id": "1-3",
+    "rule": "Desetice sabiraj sa deseticama, a jedinice sa jedinicama. Isto važi za oduzimanje.",
+    "example": "Koliko je 56 − 24?",
+    "worked": "Od 5 desetica oduzmi 2, a od 6 jedinica oduzmi 4. Ostaju 3 desetice i 2 jedinice, dakle 32.",
+    "test": [
+      {
+        "id": "1-3-k1",
+        "question": "Izračunaj 42 + 6.",
+        "answer": "48",
+        "why": "2 + 6 = 8. Četiri desetice ostaju."
+      },
+      {
+        "id": "1-3-k2",
+        "question": "Od broja 89 oduzmi 40.",
+        "answer": "49",
+        "why": "Oduzimamo četiri desetice. Jedinice se ne menjaju."
+      },
+      {
+        "id": "1-3-k3",
+        "question": "Izračunaj 36 + 43.",
+        "answer": "79",
+        "why": "30 + 40 = 70 i 6 + 3 = 9. Zbir je 79."
+      },
+      {
+        "id": "1-3-k4",
+        "question": "Od 78 sadnica posađene su 32. Koliko ih još treba posaditi?",
+        "answer": "46 sadnica",
+        "why": "78 − 30 = 48, pa 48 − 2 = 46."
+      }
+    ],
+    "grading": "Ako je izabrano 78 − 32, a jedna cifra je pogrešna, dajte 1 bod. Proverite posebno desetice i jedinice."
+  },
+  {
+    "id": "1-4",
+    "rule": "U prazno polje upiši broj uz koji obe strane jednakosti imaju istu vrednost.",
+    "example": "Kako da dopuniš □ − 5 = 12?",
+    "worked": "Broju 12 dodaj 5. Dobijaš 12 + 5 = 17. Proveri da li je 17 − 5 = 12.",
+    "test": [
+      {
+        "id": "1-4-k1",
+        "question": "Dopuni 4 + □ = 9.",
+        "answer": "5",
+        "why": "4 + 5 = 9."
+      },
+      {
+        "id": "1-4-k2",
+        "question": "Dopuni □ + 30 = 74.",
+        "answer": "44",
+        "why": "74 − 30 = 44. Provera je 44 + 30 = 74."
+      },
+      {
+        "id": "1-4-k3",
+        "question": "Koji broj nedostaje u 59 − □ = 53?",
+        "answer": "6",
+        "why": "Razlika 59 − 53 je 6. Kada oduzmemo 6, ostaje 53."
+      },
+      {
+        "id": "1-4-k4",
+        "question": "Kad je iz torbe izvadio 4 sveske, Vuku je ostalo 7. Koliko ih je bilo u torbi?",
+        "answer": "11 svezaka",
+        "why": "Vraćamo izvađene sveske. Dobijamo 7 + 4 = 11."
+      }
+    ],
+    "grading": "Za prepoznato vraćanje četiri sveske dajte 1 bod, a za ukupan broj još 1. Pitajte šta je bilo pre vađenja."
+  },
+  {
+    "id": "1-5",
+    "rule": "Položaj opisuj u odnosu na drugi predmet. Reci i oblik i mesto.",
+    "example": "Lopta je ispod klupe. Gde je klupa u odnosu na loptu?",
+    "worked": "Klupa je iznad lopte. Lopta je dole, a klupa je iznad nje.",
+    "test": [
+      {
+        "id": "1-5-k1",
+        "question": "Koji je oblik odmah levo od trougla?",
+        "answer": "Krug",
+        "why": "Redom sleva vidimo krug, trougao i kvadrat.",
+        "figure": "shapes"
+      },
+      {
+        "id": "1-5-k2",
+        "question": "Nacrtaj kvadrat i desno od njega mali trougao.",
+        "answer": "Kvadrat levo, trougao desno.",
+        "why": "Proveri da li kvadrat ima četiri jednake stranice i prave uglove, a trougao tri stranice."
+      },
+      {
+        "id": "1-5-k3",
+        "question": "Nacrtaj dve tačke i spoji ih jednom duži.",
+        "answer": "Dve tačke spojene duži.",
+        "why": "Prisloni lenjir uz obe tačke. Linija počinje u jednoj i završava se u drugoj."
+      },
+      {
+        "id": "1-5-k4",
+        "question": "Na koja geometrijska tela te podsećaju pomorandža i kutija za cipele?",
+        "answer": "Na loptu i kvadar.",
+        "why": "Lopta je obla. Kutija ima šest ravnih strana oblika pravougaonika."
+      }
+    ],
+    "grading": "Dajte po 1 bod za svako prepoznato telo. Prihvatite i druge razumne odgovore za kutiju ako su obrazloženi."
+  },
+  {
+    "id": "1-6",
+    "rule": "Za kusur od datog novca oduzmi cenu. Kada meriš, ređaj jednake predmete bez razmaka.",
+    "example": "Za celu traku treba 7 kockica. Na njoj su već 4. Koliko još treba?",
+    "worked": "7 − 4 = 3. Treba dodati tri kockice iste veličine.",
+    "test": [
+      {
+        "id": "1-6-k1",
+        "question": "Imaš novčanice od 50 i 10 dinara. Koliko je to ukupno?",
+        "answer": "60 dinara",
+        "why": "Sabiramo vrednosti novčanica. 50 + 10 = 60."
+      },
+      {
+        "id": "1-6-k2",
+        "question": "Gumica košta 25 dinara. Daješ 35 dinara. Koliki je kusur?",
+        "answer": "10 dinara",
+        "why": "35 − 25 = 10. Zajedno sa cenom opet dobijaš 35 dinara."
+      },
+      {
+        "id": "1-6-k3",
+        "question": "Koliko polja pokrivaju dve ovakve trake zajedno, bez preklapanja?",
+        "answer": "12 polja",
+        "why": "Svaka pokriva po 6 polja. 6 + 6 = 12.",
+        "figure": "strip6"
+      },
+      {
+        "id": "1-6-k4",
+        "question": "Olovka je duga 9 spajalica. Kreda je za 4 iste takve spajalice kraća. Koliko je duga kreda?",
+        "answer": "5 spajalica",
+        "why": "Od dužine olovke oduzimamo razliku. 9 − 4 = 5."
+      }
+    ],
+    "grading": "Za izbor oduzimanja dajte 1 bod. Za tačnu dužinu u spajalicama dodajte još 1."
+  },
+  {
+    "id": "1-7",
+    "rule": "Zamisli priču pre nego što izabereš račun. Ko ima više? Čiji broj tražimo?",
+    "example": "Iva ima 8 perli. To je 2 više nego što ima Ana. Koliko ima Ana?",
+    "worked": "Ana ima manje, pa od Ivinih 8 oduzimamo 2. Ana ima 6 perli.",
+    "test": [
+      {
+        "id": "1-7-k1",
+        "question": "U tegli je 9 plavih i 5 belih dugmadi. Koliko ih je ukupno?",
+        "answer": "14 dugmadi",
+        "why": "Spajamo dve grupe. 9 + 5 = 14."
+      },
+      {
+        "id": "1-7-k2",
+        "question": "Ivan ima 16 balona. Pukla su 4. Koliko ih je ostalo?",
+        "answer": "12 balona",
+        "why": "Broj balona se smanjio. 16 − 4 = 12."
+      },
+      {
+        "id": "1-7-k3",
+        "question": "Una ima 18 bojica, a Lea 11. Za koliko Una ima više?",
+        "answer": "Za 7 bojica.",
+        "why": "Tražimo razliku. 18 − 11 = 7."
+      },
+      {
+        "id": "1-7-k4",
+        "question": "Mia ima 9 stripova. To je 4 manje nego što ima Danilo. Koliko ima Danilo?",
+        "answer": "13 stripova",
+        "why": "Danilo ima više od Mije. Zato je račun 9 + 4 = 13."
+      }
+    ],
+    "grading": "Ako dete kaže da Danilo ima više, prepoznalo je odnos i dobija 1 bod. Za tačan broj dodajte još 1."
+  },
+  {
+    "id": "1-8",
+    "rule": "Pogledaj svaki korak u nizu. Na crtežu proveri šta označava jedan znak.",
+    "example": "Kako se nastavlja niz 30, 35, 40?",
+    "worked": "Posle 30 dodato je 5, pa još 5. Dodaj 5 i broju 40. Sledeći broj je 45.",
+    "test": [
+      {
+        "id": "1-8-k1",
+        "question": "Nastavi istim korakom.  21, 23, 25, □, □",
+        "answer": "27 i 29",
+        "why": "Svaki sledeći broj je za 2 veći."
+      },
+      {
+        "id": "1-8-k2",
+        "question": "Dopiši dva broja.  96, 86, 76, …",
+        "answer": "66 i 56",
+        "why": "Svaki put oduzimamo po jednu deseticu."
+      },
+      {
+        "id": "1-8-k3",
+        "question": "Svaki kružić je jedan glas. Ko ima najmanje glasova i koliko?",
+        "answer": "Lana ima 3 glasa.",
+        "why": "U Laninom redu su tri kružića. Druga dva reda imaju više.",
+        "figure": "vote"
+      },
+      {
+        "id": "1-8-k4",
+        "question": "Prema istom crtežu, koliko glasova zajedno imaju Iva i Pavle?",
+        "answer": "9 glasova",
+        "why": "Iva ima 5, a Pavle 4 glasa. 5 + 4 = 9."
+      }
+    ],
+    "grading": "Dajte 1 bod ako su pročitana oba broja glasova i još 1 bod za tačan zbir."
+  },
+  {
+    "id": "1-9",
+    "title": "Brojim do 10",
+    "goal": "Brojim predmete i upoređujem grupe.",
+    "tip": "Pustite dete da dodirne svaki predmet dok broji. Posle promenite raspored i ponovite brojanje.",
+    "rule": "Svaki predmet prebroj jednom. Ako nema nijednog, napiši 0.",
+    "example": "Od tri jabuke sve tri su pojedene. Koliko je ostalo?",
+    "worked": "Nije ostala nijedna jabuka. To zapisujemo brojem 0.",
+    "tasks": [
+      {
+        "id": "1-9-1",
+        "question": "Koliko je kružića na slici?",
+        "answer": "7",
+        "why": "U prvom redu je 5, u drugom 2. Zajedno ih je 7.",
+        "figure": "dots7"
+      },
+      {
+        "id": "1-9-2",
+        "question": "Nacrtaj tačno 4 zvezdice.",
+        "answer": "4 zvezdice",
+        "why": "Pokaži svaku jednom i broji do četiri."
+      },
+      {
+        "id": "1-9-3",
+        "question": "Koji je broj između 6 i 8?",
+        "answer": "7",
+        "why": "Kada brojimo redom, posle 6 ide 7, pa 8."
+      },
+      {
+        "id": "1-9-4",
+        "question": "Ima 5 šolja i 3 tacne. Koliko šolja nema svoju tacnu ako svaku tacnu iskoristiš?",
+        "answer": "2 šolje",
+        "why": "Upari tri šolje sa tri tacne. Dve šolje ostaju same."
+      }
+    ],
+    "test": [
+      {
+        "id": "1-9-k1",
+        "question": "U praznoj korpi nema lopti. Zapiši njihov broj.",
+        "answer": "0",
+        "why": "Nijedna lopta znači nula lopti."
+      },
+      {
+        "id": "1-9-k2",
+        "question": "Nacrtaj 6 tačaka u dva reda po 3.",
+        "answer": "Ukupno 6 tačaka.",
+        "why": "U svakom redu treba da budu tri tačke."
+      },
+      {
+        "id": "1-9-k3",
+        "question": "Zaokruži veći broj u svakom paru.  3 i 8, 9 i 5",
+        "answer": "8 i 9",
+        "why": "Broj 8 dolazi posle 3, a 9 posle 5."
+      },
+      {
+        "id": "1-9-k4",
+        "question": "Za četvoro dece ima 7 kapa. Svako uzme po jednu. Koliko kapa ostaje?",
+        "answer": "3 kape",
+        "why": "Uz svako dete stavi po jednu kapu. Od sedam ostaju tri."
+      }
+    ],
+    "grading": "Za uparivanje četiri kape sa četvoro dece dajte 1 bod. Za broj preostalih kapa dodajte još 1."
+  },
+  {
+    "id": "1-10",
+    "title": "Računam do 10",
+    "goal": "Dodajem i oduzimam pomoću crteža ili brojanjem.",
+    "tip": "Za svaki korak pomerite po jedan žeton. Početni broj se ne računa kao korak.",
+    "rule": "Kada nešto dodaješ, broji unapred. Kada sklanjaš, broji unazad.",
+    "example": "Koliko je 6 − 2?",
+    "worked": "Kreni od 6. Posle jednog koraka si na 5, a posle još jednog na 4.",
+    "tasks": [
+      {
+        "id": "1-10-1",
+        "question": "Izračunaj 3 + 4.",
+        "answer": "7",
+        "why": "Od 3 brojimo još četiri broja, 4, 5, 6 i 7."
+      },
+      {
+        "id": "1-10-2",
+        "question": "Izračunaj 9 − 3.",
+        "answer": "6",
+        "why": "Tri koraka unazad su 8, 7 i 6."
+      },
+      {
+        "id": "1-10-3",
+        "question": "Nacrtaj 5 tačaka. Dodaj još toliko. Koliko ih je sada?",
+        "answer": "10",
+        "why": "Još toliko znači još 5. Dobijamo 5 + 5 = 10."
+      },
+      {
+        "id": "1-10-4",
+        "question": "Na grani je 8 ptica. Sve odlete. Koliko ih ostane?",
+        "answer": "0 ptica",
+        "why": "Oduzimamo svih osam. 8 − 8 = 0."
+      }
+    ],
+    "test": [
+      {
+        "id": "1-10-k1",
+        "question": "Izračunaj 2 + 6.",
+        "answer": "8",
+        "why": "Dve tačke i još šest daju osam tačaka."
+      },
+      {
+        "id": "1-10-k2",
+        "question": "Izračunaj 10 − 4.",
+        "answer": "6",
+        "why": "Brojimo unazad do 9, 8, 7 i 6."
+      },
+      {
+        "id": "1-10-k3",
+        "question": "Na tanjiru je 5 keksića. Niko nije uzeo nijedan. Zapiši oduzimanje.",
+        "answer": "5 − 0 = 5",
+        "why": "Broj keksića ostaje isti."
+      },
+      {
+        "id": "1-10-k4",
+        "question": "Sara kaže da je 4 + 5 = 10. Proveri crtežom.",
+        "answer": "4 + 5 = 9",
+        "why": "Nacrtaj red od četiri i red od pet tačaka. Do deset nedostaje jedna."
+      }
+    ],
+    "grading": "Za crtež obe grupe dajte 1 bod. Za ispravljen zbir dodajte još 1."
+  },
+  {
+    "id": "1-11",
+    "title": "Oduzimanje do 20",
+    "goal": "Prelazim preko desetice u dva mala koraka.",
+    "tip": "Tražite da dete izgovori na koja dva broja je rastavilo broj koji oduzima.",
+    "rule": "Prvo oduzmi toliko da stigneš do 10. Zatim oduzmi ostatak.",
+    "example": "Kako da izračunaš 14 − 6?",
+    "worked": "Od 14 oduzmi 4, pa još 2. Dobijaš 10 − 2 = 8.",
+    "tasks": [
+      {
+        "id": "1-11-1",
+        "question": "Koliko treba oduzeti od 16 da ostane 10?",
+        "answer": "6",
+        "why": "16 ima jednu deseticu i šest jedinica."
+      },
+      {
+        "id": "1-11-2",
+        "question": "Izračunaj 13 − 5 preko desetice.",
+        "answer": "8",
+        "why": "13 − 3 = 10. Oduzmi još 2."
+      },
+      {
+        "id": "1-11-3",
+        "question": "Izračunaj 12 − 8 i proveri sabiranjem.",
+        "answer": "4",
+        "why": "12 − 2 − 6 = 4. Provera je 4 + 8 = 12."
+      },
+      {
+        "id": "1-11-4",
+        "question": "U kesi je 15 bombona. Podeljeno je 9. Koliko je ostalo?",
+        "answer": "6 bombona",
+        "why": "15 − 5 = 10. Još 4 manje je 6."
+      }
+    ],
+    "test": [
+      {
+        "id": "1-11-k1",
+        "question": "Dopuni 17 − □ = 10.",
+        "answer": "7",
+        "why": "Od 17 sklanjamo sedam jedinica."
+      },
+      {
+        "id": "1-11-k2",
+        "question": "Izračunaj 11 − 4.",
+        "answer": "7",
+        "why": "Prvo oduzmi 1, pa još 3."
+      },
+      {
+        "id": "1-11-k3",
+        "question": "Proveri da li je 16 − 9 = 8.",
+        "answer": "Nije, rezultat je 7.",
+        "why": "16 − 6 − 3 = 7. Proveri da li 7 + 9 daje 16."
+      },
+      {
+        "id": "1-11-k4",
+        "question": "U grupi je 14 dece. Osmoro je u dvorištu, a ostala deca su u sali. Koliko ih je u sali?",
+        "answer": "Šestoro dece",
+        "why": "14 − 4 = 10, pa 10 − 4 = 6."
+      }
+    ],
+    "grading": "Za račun 14 − 8 ili odgovarajući crtež dajte 1 bod. Za broj dece u sali dodajte još 1."
+  },
+  {
+    "id": "1-12",
+    "title": "Redni brojevi",
+    "goal": "Razlikujem koliko ima i koji je po redu.",
+    "tip": "Dogovorite sa koje strane počinje brojanje. Za čitanje koristite i predmete na stolu.",
+    "rule": "Broj može da kaže koliko nečega ima ili koje je nešto po redu. Kad redni broj pišemo ciframa, iza njega stavljamo tačku.",
+    "example": "Kako zapisujemo „treći dan“?",
+    "worked": "Pišemo 3. dan. Zapis 3 dana govori koliko je dana prošlo.",
+    "tasks": [
+      {
+        "id": "1-12-1",
+        "question": "Napiši cifrom i tačkom reč „peti“.",
+        "answer": "5.",
+        "why": "Tačka posle cifre označava redni broj."
+      },
+      {
+        "id": "1-12-2",
+        "question": "Koji je oblik drugi sleva?",
+        "answer": "Trougao",
+        "why": "Krug je prvi, trougao drugi.",
+        "figure": "shapes"
+      },
+      {
+        "id": "1-12-3",
+        "question": "U redu od prvog do poslednjeg mesta stoje Ema, Ana, Luka i Vuk. Ko je treći od početka?",
+        "answer": "Luka",
+        "why": "Ispred Luke su dvoje dece."
+      },
+      {
+        "id": "1-12-4",
+        "question": "Sima je šesti u redu. Koliko je dece ispred njega?",
+        "answer": "Petoro dece",
+        "why": "Pre šestog mesta dolaze mesta od prvog do petog."
+      }
+    ],
+    "test": [
+      {
+        "id": "1-12-k1",
+        "question": "Napiši cifrom i tačkom reč „osmi“.",
+        "answer": "8.",
+        "why": "Iza broja 8 stavljamo tačku."
+      },
+      {
+        "id": "1-12-k2",
+        "question": "Koji je prvi oblik zdesna?",
+        "answer": "Kvadrat",
+        "why": "Počinjemo od desne ivice slike.",
+        "figure": "shapes"
+      },
+      {
+        "id": "1-12-k3",
+        "question": "Ana je odmah iza četvrtog deteta u redu. Koja je Ana po redu?",
+        "answer": "Peta, odnosno 5.",
+        "why": "Posle četvrtog mesta sledi peto."
+      },
+      {
+        "id": "1-12-k4",
+        "question": "U redu je 10 dece. Lena je sedma od početka. Koliko dece je iza nje?",
+        "answer": "Troje dece",
+        "why": "Iza nje su osmo, deveto i deseto dete."
+      }
+    ],
+    "grading": "Za nabrajanje mesta iza Lene dajte 1 bod. Za tačan broj dece dodajte još 1."
+  },
+  {
+    "id": "1-13",
+    "title": "Čime merim dužinu?",
+    "goal": "Poredim dužine i menjam jedinicu merenja.",
+    "tip": "Merite olovku kockicama, pa spajalicama. Uporedite brojeve tek kad se koriste jednake jedinice.",
+    "rule": "Što je jedinica duža, manje takvih jedinica treba za istu dužinu.",
+    "example": "Dve male kocke u nizu duge su kao jedna velika. Koliko malih kocki treba za niz dug kao tri velike kocke?",
+    "worked": "Umesto svake velike stavi dve male. Tri para daju šest malih kocki.",
+    "tasks": [
+      {
+        "id": "1-13-1",
+        "question": "Šta je duže, niz od 7 ili od 9 jednakih kockica?",
+        "answer": "Niz od 9 kockica.",
+        "why": "Kockice su jednake. Duži niz ima dve više."
+      },
+      {
+        "id": "1-13-2",
+        "question": "Traka je duga 6 malih polja. Koliko parova polja pokriva?",
+        "answer": "3 para",
+        "why": "Uparujemo prvo i drugo, treće i četvrto, peto i šesto.",
+        "figure": "strip6"
+      },
+      {
+        "id": "1-13-3",
+        "question": "Lena je ostavila razmake između spajalica dok je merila knjigu. Šta da popravi?",
+        "answer": "Treba da spoji krajeve spajalica.",
+        "why": "Svaki razmak dodaje dužinu koju nismo izmerili spajalicom."
+      },
+      {
+        "id": "1-13-4",
+        "question": "Za istu klupu Ani treba 8 štapića, a Vuku 6. Ko ima duže štapiće ako svako meri jednakim štapićima bez praznina?",
+        "answer": "Vuk",
+        "why": "Manje štapića pokriva istu klupu. Zato je svaki Vukov štapić duži."
+      }
+    ],
+    "test": [
+      {
+        "id": "1-13-k1",
+        "question": "Koji je kanap kraći ako je jedan dug 5, a drugi 8 istih olovaka?",
+        "answer": "Kanap od 5 olovaka.",
+        "why": "Jedna olovka je ista mera u oba slučaja."
+      },
+      {
+        "id": "1-13-k2",
+        "question": "Dve kratke slamke duge su kao jedna duga. Koliko kratkih slamki treba za dužinu dve duge slamke?",
+        "answer": "4 kratke slamke",
+        "why": "Za svaku dugu uzimamo dve kratke. 2 + 2 = 4."
+      },
+      {
+        "id": "1-13-k3",
+        "question": "Mila je pri merenju stavila kraj jedne kockice preko druge. Kako da ih poređa?",
+        "answer": "Jednu do druge, bez preklapanja.",
+        "why": "Isti deo predmeta treba pokriti samo jednom."
+      },
+      {
+        "id": "1-13-k4",
+        "question": "Isti hodnik Marko pređe u 9 jednakih koraka, a Tara u 7 jednakih koraka. Čiji je korak kraći? Objasni.",
+        "answer": "Markov",
+        "why": "Za istu dužinu treba mu više koraka."
+      }
+    ],
+    "grading": "Za odgovor da Marko ima kraći korak dajte 1 bod. Za objašnjenje koje povezuje broj i dužinu koraka dodajte još 1."
+  },
+  {
+    "id": "1-14",
+    "title": "Linije oko nas",
+    "goal": "Prepoznajem otvorene, zatvorene i izlomljene linije.",
+    "tip": "Za duži pripremite lenjir. Kod izlomljene linije brojite delove, a zatim uporedite krajeve.",
+    "rule": "Prati liniju prstom. Ako se završi tamo gde je počela, zatvorena je. Izlomljenu liniju čine spojene duži.",
+    "example": "Kakva je ivica trougla?",
+    "worked": "Sastoji se od tri duži. Posle obilaska vraćamo se na početak, pa je to zatvorena izlomljena linija.",
+    "tasks": [
+      {
+        "id": "1-14-1",
+        "question": "Nacrtaj otvorenu krivu liniju.",
+        "answer": "Primer je luk.",
+        "why": "Krajevi se ne dodiruju. Linija je savijena."
+      },
+      {
+        "id": "1-14-2",
+        "question": "Nacrtaj zatvorenu krivu liniju.",
+        "answer": "Primer je kružna linija.",
+        "why": "Završi potez tamo gde je počeo."
+      },
+      {
+        "id": "1-14-3",
+        "question": "Nacrtaj otvorenu izlomljenu liniju od tri duži.",
+        "answer": "Primer su tri duži poređane kao cikcak linija.",
+        "why": "Tri spojene duži menjaju pravac, a krajevi se ne sastaju."
+      },
+      {
+        "id": "1-14-4",
+        "question": "Koliko duži čini ivicu kvadrata? Da li je ta linija zatvorena?",
+        "answer": "Četiri duži. Jeste.",
+        "why": "Svaka stranica je jedna duž. Poslednja se spaja sa prvom."
+      }
+    ],
+    "test": [
+      {
+        "id": "1-14-k1",
+        "question": "Nacrtaj jednu duž i označi oba kraja.",
+        "answer": "Duž sa označenim krajevima.",
+        "why": "Lenjirom spoji tačke i zaustavi se kod druge."
+      },
+      {
+        "id": "1-14-k2",
+        "question": "Nacrtaj krivu liniju čiji se krajevi sastaju.",
+        "answer": "Zatvorena kriva linija.",
+        "why": "Može imati oblik jajeta."
+      },
+      {
+        "id": "1-14-k3",
+        "question": "Nacrtaj dve spojene duži koje menjaju pravac. Da li je linija zatvorena?",
+        "answer": "Otvorena je.",
+        "why": "Primer je oblik krova sa dva kraka. Krajevi se ne sastaju."
+      },
+      {
+        "id": "1-14-k4",
+        "question": "Nacrtaj takvu liniju i zatvori je još jednom duži. Koju figuru dobijaš?",
+        "answer": "Trougao",
+        "why": "Spajanjem krajeva nastaje figura sa tri stranice."
+      }
+    ],
+    "grading": "Za pravilno zatvaranje linije dajte 1 bod. Za naziv nastale figure dodajte još 1."
+  },
+  {
+    "id": "1-15",
+    "title": "Sastavljam figure",
+    "goal": "Povezujem tela, njihove otiske i delove figura.",
+    "tip": "Pokažite kutiju, konzervu i lopticu. Za deljenje figura koristite papir koji dete može da savije.",
+    "rule": "Ravan otisak jedne strane tela može biti figura koju poznaješ.",
+    "example": "Kakav otisak dobijaš kada obojenu stranu kocke pritisneš na papir?",
+    "worked": "Ostavlja kvadrat. Kocka ima šest takvih strana.",
+    "tasks": [
+      {
+        "id": "1-15-1",
+        "question": "Na koje telo liči konzerva?",
+        "answer": "Na valjak.",
+        "why": "Ima dva ravna kružna kraja i obli deo između njih."
+      },
+      {
+        "id": "1-15-2",
+        "question": "Koji oblik ostavlja obojeno ravno dno konzerve?",
+        "answer": "Krug",
+        "why": "Dno valjka je oblika kruga."
+      },
+      {
+        "id": "1-15-3",
+        "question": "Nacrtaj kvadrat i spoji dva suprotna temena. Koje figure vidiš unutar njega?",
+        "answer": "Dva trougla",
+        "why": "Svaki deo ima tri stranice."
+      },
+      {
+        "id": "1-15-4",
+        "question": "Spoji dva jednaka kvadrata duž cele stranice. Koja figura nastaje?",
+        "answer": "Pravougaonik",
+        "why": "Spolja se vide dve duže i dve kraće stranice."
+      }
+    ],
+    "test": [
+      {
+        "id": "1-15-k1",
+        "question": "Na koje telo liči kocka šećera?",
+        "answer": "Na kocku.",
+        "why": "Sve njene strane imaju oblik kvadrata."
+      },
+      {
+        "id": "1-15-k2",
+        "question": "Koje telo nema ravnu stranu, lopta ili kocka?",
+        "answer": "Lopta",
+        "why": "Kocku možeš da osloniš na ravnu stranu. Lopta je svuda obla."
+      },
+      {
+        "id": "1-15-k3",
+        "question": "Dva jednaka kvadrata su jedan iznad drugog i dele celu stranicu. Nacrtaj ih. Koju figuru dobijaš ako pratiš spoljnu ivicu?",
+        "answer": "Pravougaonik.",
+        "why": "Zajednička stranica je unutra. Spolja ostaju četiri stranice."
+      },
+      {
+        "id": "1-15-k4",
+        "question": "Nacrtaj pravougaonik. Podeli ga jednom duži na dva trougla.",
+        "answer": "Duž spaja suprotna temena.",
+        "why": "Oba dela imaju po tri stranice. Prihvati oba izbora suprotnih temena."
+      }
+    ],
+    "grading": "Za pravougaonik dajte 1 bod. Za duž koja ga deli na dva trougla dodajte još 1."
+  },
+  {
+    "id": "1-16",
+    "title": "Crteži na mreži",
+    "goal": "Pratim uputstva i prenosim crtež po poljima.",
+    "tip": "Pokreti se izvode po linijama mreže. Broje se pređene stranice polja.",
+    "rule": "Broj polja između dve tačke pokazuje koliko se pomeraš po mreži.",
+    "example": "Kreneš 2 polja desno, pa 2 levo. Gde si sada?",
+    "worked": "Na početku. Vratio si se istim putem za isti broj polja.",
+    "tasks": [
+      {
+        "id": "1-16-1",
+        "question": "Oboj dva susedna polja u gornjem redu.",
+        "answer": "Dva polja jedno uz drugo.",
+        "why": "Polja treba da imaju zajedničku stranicu.",
+        "figure": "grid"
+      },
+      {
+        "id": "1-16-2",
+        "question": "Iz donjeg levog ugla idi 4 polja desno, pa 3 gore. Označi kraj.",
+        "answer": "4 desno i 3 gore.",
+        "why": "Prvi deo je vodoravan, a drugi uspravan.",
+        "figure": "grid"
+      },
+      {
+        "id": "1-16-3",
+        "question": "Nacrtaj kvadrat čija stranica prati 3 polja.",
+        "answer": "Kvadrat širine i visine 3 polja.",
+        "why": "Sve četiri stranice su jednake.",
+        "figure": "grid"
+      },
+      {
+        "id": "1-16-4",
+        "question": "Nacrtaj stepenik od 2 polja desno i 1 gore. Ponovi isti pokret od kraja crteža.",
+        "answer": "Kraj je 4 desno i 2 gore od početka.",
+        "why": "Na oba stepenika ideš po dva polja desno i jedno gore.",
+        "figure": "grid"
+      }
+    ],
+    "test": [
+      {
+        "id": "1-16-k1",
+        "question": "Oboj tri polja jedno ispod drugog.",
+        "answer": "Tri polja u istoj koloni.",
+        "why": "Nema praznog polja između njih.",
+        "figure": "grid"
+      },
+      {
+        "id": "1-16-k2",
+        "question": "Iz gornjeg levog ugla idi 5 polja desno i 2 dole. Označi kraj.",
+        "answer": "5 desno i 2 dole.",
+        "why": "Oba puta broji od mesta na kojem si stao.",
+        "figure": "grid"
+      },
+      {
+        "id": "1-16-k3",
+        "question": "Nacrtaj pravougaonik širok 5 polja i visok 2 polja.",
+        "answer": "Pravougaonik 5 sa 2 polja.",
+        "why": "Gornja i donja stranica prate po pet polja.",
+        "figure": "grid"
+      },
+      {
+        "id": "1-16-k4",
+        "question": "Nacrtaj dva ista kvadrata stranice 2 polja. Ostavi jedno prazno polje između njih.",
+        "answer": "Dva kvadrata sa razmakom od jednog polja.",
+        "why": "Proveri veličinu obe figure i razmak.",
+        "figure": "grid"
+      }
+    ],
+    "grading": "Za dva kvadrata zadate veličine dajte 1 bod. Za razmak od jednog polja dodajte još 1."
+  }
+]

@@ -8,3 +8,4 @@
 *.png binary
 *.pdf binary
 *.webp binary
+materijali/generator/vendor/** -whitespace

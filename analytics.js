@@ -5,7 +5,7 @@
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const production = location.protocol === 'https:' && ['tablica.rs', 'www.tablica.rs'].includes(location.hostname);
   const test = local && config?.debug === true;
-  const resourceEvents = ['educational_page_viewed', 'printable_previewed', 'printable_download_clicked', 'practice_cta_clicked'];
+  const resourceEvents = ['generator_opened','exercise_generated','exercise_pdf_exported','exercise_print_clicked','educational_page_viewed', 'printable_previewed', 'printable_download_clicked', 'practice_cta_clicked'];
   const allowedEvents = new Set([...resourceEvents, '$pageview', '$pageleave', '$autocapture', 'practice_started', 'practice_finished']);
   const consentKey = 'mala-tablica.statistics.v1';
   let enabled = false;
@@ -16,14 +16,17 @@
       const safe = {};
       if (resourceEvents.includes(event)) {
         const fields = {
-          source_page: ['multiply','divide','library','products','quotients','charts'],
+          source_page: ['grade','area','generator','multiply','divide','library','products','quotients','charts'],
           script: ['latn','cyrl'], placement: ['intro','numbers','sheet'],
-          category: ['color','mono','blank','varied','single'], file_type: ['sheet','key'],
+          category: ['color','mono','blank','varied','single'], file_type: ['sheet','key','book','bundle','guide','example','test','solution','area_test','area_key'],
+          grade: [1,2,3,4], group_count: [1,2,3,4],
           question_count: [20,30,50]
         };
         for (const [key, choices] of Object.entries(fields)) {
           if (choices.includes(properties[key])) safe[key] = properties[key];
         }
+        if (typeof properties.lesson_id === 'string' && /^[1-4]-([1-9]|[1-4][0-9]|50)$/.test(properties.lesson_id)) safe.lesson_id=properties.lesson_id;
+        if (typeof properties.area_id === 'string' && /^oblast-[1-4]-[a-z0-9-]{2,40}$/.test(properties.area_id)) safe.area_id=properties.area_id;
         if (typeof properties.resource_id === 'string' && /^(tablica-mnozenja-(1-10|crno-bela)|prazna-tablica-mnozenja|(mnozenje|deljenje)-brojem-([1-9]|10)-zadaci|(mnozenje|deljenje|mesoviti)-(20|30|50)-zadataka)$/.test(properties.resource_id)) safe.resource_id = properties.resource_id;
       }
       if (['parent', 'child'].includes(properties.learner_mode)) safe.learner_mode = properties.learner_mode;
@@ -122,6 +125,8 @@
           for (const key of ['$elements', '$elements_chain', '$set', '$set_once', '$ip']) delete properties[key];
           for (const key of Object.keys(properties)) {
             if (/^(?:\$?(?:initial_)?)?(?:gclid|fbclid|msclkid|ttclid|dclid|gbraid|wbraid|twclid|li_fat_id|utm_.+)$/i.test(key)) delete properties[key];
+            if (/(?:search|hash|fragment|query|code|answer|pin)$/i.test(key)) delete properties[key];
+            if (typeof properties[key]==='string' && /#?MT[1-4]-\d-/.test(properties[key]) && !/url$/i.test(key)) delete properties[key];
             if (/(url|referrer|pathname)$/i.test(key) && typeof properties[key] === 'string' && properties[key].includes('://')) properties[key] = cleanUrl(properties[key]);
           }
           properties.app = 'mala-tablica';

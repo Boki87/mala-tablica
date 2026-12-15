@@ -10,7 +10,7 @@ const { routes, origin } = require('../scripts/site.cjs');
 test('crawl built sitemap, internal links, anchors, files, redirects and errors', async context => {
   const tmp = mkdtempSync(join(tmpdir(), 'mala-tablica-crawl-'));
   context.after(() => rmSync(tmp, { recursive: true, force: true }));
-  for (const file of ['index.html','pwa.js','analytics.js','analytics-config.js','sw.js','manifest.webmanifest','icons','scripts','learn.css','learn.js','printables']) {
+  for (const file of ['index.html','pwa.js','analytics.js','analytics-config.js','sw.js','manifest.webmanifest','icons','scripts','materijali','learn.css','learn.js','printables']) {
     cpSync(join(__dirname, '..', file), join(tmp, file), { recursive:true });
   }
   execFileSync(process.execPath, ['scripts/build.cjs'], { cwd: tmp, env: { NODE_ENV: 'production' } });
@@ -25,7 +25,8 @@ test('crawl built sitemap, internal links, anchors, files, redirects and errors'
     assert.equal(response.status, 200, path);
     const type = response.headers.get('content-type');
     if (path.endsWith('.pdf')) assert.equal(type, 'application/pdf');
-    const text = await response.text();
+    if (path.endsWith('.zip')) assert.equal(type,'application/zip');
+    const text = /\.(zip|pdf|webp)$/.test(path) ? (await response.arrayBuffer(), '') : await response.text();
     fetched.set(path, text);
     return text;
   }
@@ -47,7 +48,7 @@ test('crawl built sitemap, internal links, anchors, files, redirects and errors'
       if (link.hash) assert.ok(target.includes(`id="${link.hash.slice(1)}"`), link.href);
     }
   }
-  assert.equal([...fetched.keys()].filter(file => file.endsWith('.pdf')).length, 122);
+  assert.equal([...fetched.keys()].filter(file => file.endsWith('.pdf')).length, 122 + 1942);
   for (const path of ['/unknown', '/printables/missing.pdf', '/.env.local', '/docs/product.md']) {
     assert.equal((await fetch(base+path)).status, 404, path);
   }

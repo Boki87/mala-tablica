@@ -27,8 +27,11 @@ const pages = {
   charts: ['Tablica množenja za štampanje – Besplatan PDF', 'Preuzmite tablicu množenja od 1 do 10 za štampanje. Izaberite tablicu u boji, crno-belu ili praznu, na latinici ili ćirilici.', 'Tablica množenja za štampanje'],
   products: ['Zadaci za vežbanje množenja – Besplatni PDF radni listovi', 'Odštampajte zadatke za množenje jednim brojem ili izaberite 20, 30 ili 50 zadataka iz više tablica. Rešenja preuzmite odvojeno.', 'Zadaci za vežbanje množenja'],
   quotients: ['Zadaci za vežbanje deljenja – Besplatni PDF radni listovi', 'Vežbajte deljenje bez ostatka do 100. Preuzmite zadatke po deliocu, listove sa više delilaca i mešovite zadatke sa zasebnim rešenjima.', 'Zadaci za vežbanje deljenja'],
-  library: ['Besplatni materijali za štampanje – Množenje i deljenje', 'Pronađite tablice, praznu mrežu i radne listove sa rešenjima na latinici i ćirilici. Besplatni PDF materijali za kuću i nastavu.', 'Besplatni materijali za štampanje']
+  library: ['Matematika za 1–4. razred – Besplatni materijali za štampanje', 'Pronađite lekcije, radne listove i pripremne kontrolne sa rešenjima za prva četiri razreda. Preuzmite PDF na latinici ili ćirilici.', 'Matematika za 1–4. razred']
 };
+
+const school = require('./school.cjs');
+school.register(routes, pages);
 
 function metadata(key, verification) {
   const [title, description, name] = pages[key];
@@ -36,6 +39,7 @@ function metadata(key, verification) {
   const url = origin + routes[key];
   const label = home ? title : title + ' | Mala tablica';
   const common = { url, description, inLanguage: 'sr-Latn', isAccessibleForFree: true };
+  const parents = school.parents(key);
   const graph = home ? [
     { '@type': 'WebSite', name: 'Mala tablica', ...common },
     { '@type': 'WebApplication', name: 'Mala tablica', ...common, applicationCategory: 'EducationalApplication',
@@ -44,7 +48,8 @@ function metadata(key, verification) {
     { '@type': 'LearningResource', name, ...common },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Početna', item: { '@type': 'WebPage', '@id': origin + '/' } },
-      { '@type': 'ListItem', position: 2, name, item: { '@type': 'WebPage', '@id': url } }
+      ...parents.map((k,i)=>({ '@type':'ListItem', position:2+i, name:pages[k][2], item:{ '@type':'WebPage', '@id':origin+routes[k] } })),
+      { '@type': 'ListItem', position: 2+parents.length, name, item: { '@type': 'WebPage', '@id': url } }
     ] }
   ];
   if (verification && !/^[a-zA-Z0-9_-]+$/.test(verification)) throw Error('Invalid Google site verification token');
@@ -75,7 +80,8 @@ ${Object.values(routes).map(route => `  <url><loc>${origin}${route}</loc></url>`
   const style = source.split('<style>')[1].split('</style>')[0];
   const shared = style.slice(0, style.indexOf('.setup {')) + style.slice(style.indexOf('.btn {'), style.indexOf('.start {')) + style.split('/* Resource links */')[1];
   put('learn.css', shared + contents.get('learn.css').toString());
-  put('text.js', textScript);
+  put('text.js', textScript.replace('(?:PostHog|','(?:[IVXLCDM]{2,}|[ABCDVXLM]|AB|(?<=[0-9_] )a|mm|cm|dm|km|m|kg|g|t|ml|dl|hl|cl|l|ha|h|min|s|x|ZIP|MB|KB|PostHog|'));
+  school.assets(contents, textScript);
   const { render } = require('./pages.cjs');
   for (const [key, route] of Object.entries(routes)) {
     if (key !== 'home') put(route.slice(1) + '.html', render(key));

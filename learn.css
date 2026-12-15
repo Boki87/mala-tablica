@@ -109,3 +109,90 @@ summary { cursor: pointer; }
 @media(min-width: 721px) and (max-width: 1019px) {
   .learn-menu div { right: 0; }
 }
+
+/* School library */
+.finder { margin-block: 24px; }
+.filters,.lookup,.results-head,.maker,.grade-card,.area-link,.unit>summary { display:flex; align-items:center; gap:12px; }
+.lookup,.filters select { background:white; border:1px solid #afc7bf; border-radius:14px; height:54px; padding:0 15px; }
+.lookup { color:var(--teal); flex:1; min-width:0; }
+.lookup input { border:0; background:transparent; height:100%; color:var(--ink); width:100%; min-width:0; outline:none; }
+.lookup:focus-within { outline:3px solid #cd8a24; outline-offset:2px; }
+.filters select { max-width:100%; font-size:.95rem; }
+#matches { margin-top:12px; background:white; padding:12px 20px; border:1px solid var(--line); border-radius:16px; }
+.results-head { justify-content:space-between; padding-block:8px; }
+#clear { color:var(--teal); background:none; border:0; text-decoration:underline; }
+#results a { display:block; padding:12px 0; font-weight:650; text-decoration:none; border-top:1px solid var(--line); }
+#results a:hover { text-decoration:underline; }
+#results small,.grade-card small,.pdf-link small { display:block; font-size:.82rem; color:var(--muted); font-weight:500; }
+#more { margin:12px 0; }
+.grades,.areas,.book-list,.choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:20px; }
+.grades { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.grade-card,.area-link { padding:20px; text-decoration:none; color:var(--ink); font-weight:700; transition:box-shadow .16s,border-color .16s; }
+.grade-card { font-size:1.18rem; gap:10px; }
+.grade-card small { margin-top:3px; }
+.grade-card:hover,.area-link:hover,.pdf-link:hover,.unit:hover { border-color:#74aca0; box-shadow:0 4px 14px #1738340c; }
+.grade-card span:last-child,.area-link span { margin-left:auto; color:var(--teal); font-size:1.3rem; }
+.number { background:#d8f2e6; color:#155e58; font-size:1.8rem; letter-spacing:-.05em; display:grid; place-items:center; border-radius:16px; width:54px; height:60px; flex-shrink:0; }
+.grade-card:nth-child(2) .number { background:#ffedc6; color:#87561b; }
+.grade-card:nth-child(3) .number { background:#e1eafa; color:#335585; }
+.grade-card:nth-child(4) .number { background:#fce4d9; color:#8b402f; }
+.maker { padding:24px 28px; margin:28px auto; border-radius:22px; color:white; background:#155e58; gap:22px; }
+.maker svg { flex-shrink:0; }
+.maker p { color:#e1f4ee; margin-top:4px; }
+.maker a { margin-left:auto; flex-shrink:0; color:var(--teal-dark); }
+.units { margin-top:18px; display:grid; gap:10px; }
+.unit { border-radius:15px; }
+.unit>summary { font-weight:670; padding:16px 20px; list-style:none; justify-content:space-between; }
+.unit>summary::-webkit-details-marker { display:none; }
+.unit>summary:after { content:'+'; color:var(--teal); font-size:1.45rem; line-height:1; }
+.unit[open]>summary:after { content:'−'; }
+.unit[open]>summary { border-bottom:1px solid var(--line); color:var(--teal); }
+.unit-body,.unit .book-list { padding:18px 20px 22px; margin-top:0; }
+.unit-body p+p,.answers p { margin-top:8px; }
+.unit:target { border-color:var(--teal); }
+.worked,.tip { padding:18px 20px; margin-top:16px; background:white; border-radius:16px; border:1px solid var(--line); }
+.worked { background:#e7f4ee; border-color:transparent; }
+.worked p { margin-top:6px; }
+.worked summary,.answers summary { font-weight:650; color:var(--teal); padding-top:12px; }
+.tip { background:#fff3d9; border-color:transparent; }
+.grid-example { width:140px; background:repeating-linear-gradient(90deg,#a8cbc2 0 1px,transparent 1px 10px),repeating-linear-gradient(0deg,#a8cbc2 0 1px,transparent 1px 10px); }
+.related,.answers { margin-top:18px; border-top:1px solid var(--line); }
+.related { padding-top:12px; font-size:.9rem; }
+.bundle { display:inline-block; margin-top:20px; font-weight:650; }
+.teaching { display:grid; grid-template-columns:1.25fr 1fr; gap:28px; margin-top:26px; align-items:start; }
+.test-card { padding:24px; }
+.test-card>p { color:var(--muted); margin:6px 0 18px; }
+.test-card .btn { width:100%; margin-top:10px; }
+.pdf-pair { display:grid; gap:8px; }
+.pdf-link { display:block; border:1px solid #c7dcd5; background:white; border-radius:12px; padding:13px 16px; text-decoration:none; }
+.pdf-link small { margin-top:3px; }
+.pdf-link.important { background:var(--teal); color:white; border-color:transparent; }
+.important small { color:#e1f4ee; }
+.answers .pdf-pair { margin-top:10px; }
+.create { color:var(--teal); border-color:#82b2a6; }
+@media(max-width:1050px) {
+  .grades { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .areas,.book-list,.choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:800px) {
+  .filters { display:grid; grid-template-columns:2fr 3fr; gap:8px; }
+  .lookup,.filters [hidden]+select { grid-column:1/-1; }
+  .filters select { width:100%; min-width:0; padding:0 6px; height:44px; font-size:.88rem; }
+  .maker { flex-wrap:wrap; gap:14px; padding:20px; }
+  .maker div { flex:1; }
+  .maker .btn { width:100%; }
+  .teaching { grid-template-columns:1fr; gap:18px; }
+}
+@media(max-width:620px) {
+  .areas,.book-list,.choices { grid-template-columns:1fr; gap:9px; }
+  .grades { gap:9px; }
+  .grade-card { flex-wrap:wrap; padding:14px; gap:8px; position:relative; border-radius:16px; font-size:1rem; }
+  .grade-card span:last-child { position:absolute; top:16px; right:14px; }
+  .grade-card span:nth-child(2) { width:100%; }
+  .grade-card small { font-size:.76rem; }
+  .number { height:38px; width:40px; border-radius:11px; font-size:1.3rem; }
+  .test-card,.unit-body,.unit>summary,.unit .book-list,.area-link { padding:16px; }
+  .maker svg { width:54px; height:54px; }
+  .maker p { font-size:.92rem; }
+}
+@media print { .finder,.maker,.choices,.test-card,.bundle { display:none; } }

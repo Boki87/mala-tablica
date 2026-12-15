@@ -35,7 +35,10 @@ if (token && host) {
 contents.set('analytics-config.js', Buffer.from(`window.TablicaAnalyticsConfig = ${JSON.stringify(analyticsConfig)};\n`));
 require('./site.cjs').addSite(contents, env);
 const hash = createHash('sha256');
+// Library changes must not evict the offline practice shell.
+const shell = new Set(['index.html','pwa.js','analytics.js','analytics-config.js','sw.js','manifest.webmanifest']);
 for (const [file, content] of contents) {
+  if (!shell.has(file) && !file.startsWith('icons/')) continue;
   hash.update(file).update('\0').update(String(content.length)).update('\0').update(content);
 }
 const version = hash.digest('hex').slice(0, 20);

@@ -14,6 +14,12 @@
     script = value === 'cyrl' ? 'cyrl' : 'latn';
     select.value = script;
     window.TablicaText.apply(script);
+    for (const a of document.querySelectorAll('.pdf-link')) a.hidden = a.dataset.script !== script;
+    for (const a of document.querySelectorAll('[data-generator]')) {
+      const url = new URL(a.href);
+      url.searchParams.set('pismo', script === 'latn' ? 'lat' : 'cyr');
+      a.href = url.href;
+    }
     for (const a of document.querySelectorAll('.preview,[data-preferred]')) {
       const next = a.getAttribute('href').replace(/-(latinica|cirilica)\./, script === 'latn' ? '-latinica.' : '-cirilica.');
       a.href = next;
@@ -33,7 +39,10 @@
     const resource = element?.closest('[data-resource]')?.dataset;
     try {
       window.TablicaAnalytics?.capture(event, {
-        source_page: page, script: element?.dataset.script || script,
+        source_page: page.startsWith('grade-')?'grade':page.startsWith('oblast-')?'area':page,
+        grade: Number(element?.closest('[data-grade]')?.dataset.grade || page.split('-')[1]),
+        area_id: page.startsWith('oblast-') ? page : undefined,
+        lesson_id: element?.closest('[data-lesson]')?.dataset.lesson, script: element?.dataset.script || script,
         resource_id: resource?.resource, category: resource?.category,
         operation: element?.dataset.operation || resource?.operation,
         placement: element?.dataset.placement, question_count: Number(resource?.count),
@@ -48,10 +57,34 @@
       menu.querySelector('summary').focus();
     }
   });
+  function reveal() {
+    const id = location.hash.slice(1);
+    const unit = document.getElementById(id);
+    if (!unit?.matches('details[data-lesson]')) return;
+    unit.open = true;
+    let target;
+    try {
+      const type = sessionStorage.getItem('mala-tablica.focus.'+id);
+      sessionStorage.removeItem('mala-tablica.focus.'+id);
+      if (['sheet','test','example'].includes(type)) target=unit.querySelector('[data-file="'+type+'"]:not([hidden])');
+    } catch {}
+    (target || unit).scrollIntoView();
+    target?.focus({preventScroll:true});
+  }
+  window.addEventListener('hashchange',reveal);
+  window.addEventListener('pageshow',event=>{
+    if (!event.persisted) return;
+    try { apply(sessionStorage.getItem('mala-tablica.reader') || script); } catch {}
+  });
+  if (location.hash) requestAnimationFrame(reveal);
   track('educational_page_viewed');
   document.addEventListener('click', event => {
     const a = event.target.closest('a');
     if (!a) return;
+    if (a.dataset.focus) {
+      try { sessionStorage.setItem('mala-tablica.focus.'+a.hash.slice(1),a.dataset.focus); } catch {}
+    }
+    if (a.hash && a.hash === location.hash && a.pathname === location.pathname) requestAnimationFrame(reveal);
     if (a.hasAttribute('download')) track('printable_download_clicked', a);
     if (a.dataset.placement) track('practice_cta_clicked', a);
     if (a.matches('.preview')) {

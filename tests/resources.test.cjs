@@ -87,7 +87,7 @@ test('all configured PDFs and previews are present, linked and named by script',
     }
   }
   assert.equal(files.size, 122 + 64);
-  assert.deepEqual(new Set(readdirSync(directory)), files);
+  assert.deepEqual(new Set(readdirSync(directory)), new Set([...files,'matematika']));
   const docs = documents();
   for (let i=0; i<docs.length; i+=2) {
     assert.equal(docs[i].tasks, docs[i+1].tasks);
@@ -97,8 +97,8 @@ test('all configured PDFs and previews are present, linked and named by script',
 });
 
 test('Latin initial HTML, canonical URLs, matching JSON-LD and indexable math', () => {
-  assert.equal(new Set(Object.values(pages).map(p => p[0])).size, 7);
-  assert.equal(new Set(Object.values(pages).map(p => p[1])).size, 7);
+  assert.equal(new Set(Object.values(pages).map(p => p[0])).size, 57);
+  assert.equal(new Set(Object.values(pages).map(p => p[1])).size, 57);
   assert.match(metadata('home', 'abc_123'), /google-site-verification" content="abc_123"/);
   assert.throws(() => metadata('home', 'bad" token'));
   for (const [key, route] of Object.entries(routes)) {
@@ -112,7 +112,7 @@ test('Latin initial HTML, canonical URLs, matching JSON-LD and indexable math', 
     const page = render(key);
     assert.ok(page.includes(`<h1>${pages[key][2]}</h1>`));
     assert.ok(page.includes('lang="sr-Latn"'));
-    assert.equal(schema['@graph'][1].itemListElement[1].item['@id'], origin + route);
+    assert.equal(schema['@graph'][1].itemListElement.at(-1).item['@id'], origin + route);
     for (const match of page.matchAll(/href="(\/\?vezba=[^"]+)"/g)) {
       assert.ok(core.lessonFromSearch(match[1].slice(1).replaceAll('&amp;', '&')));
     }

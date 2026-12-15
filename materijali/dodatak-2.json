@@ -1,0 +1,774 @@
+[
+  {
+    "id": "2-1",
+    "rule": "Dopuni broj do sledeće desetice pri sabiranju. Pri oduzimanju prvo se vrati do prethodne desetice.",
+    "example": "Kako se računa 54 − 7?",
+    "worked": "54 − 4 = 50. Od 7 su ostala još 3 za oduzimanje. 50 − 3 = 47.",
+    "test": [
+      {
+        "id": "2-1-k1",
+        "question": "Izračunaj 46 + 8 preko pune desetice.",
+        "answer": "54",
+        "why": "Dodaj 4 do 50, pa još 4."
+      },
+      {
+        "id": "2-1-k2",
+        "question": "Izračunaj 83 − 6.",
+        "answer": "77",
+        "why": "Oduzmi 3 do 80, pa još 3."
+      },
+      {
+        "id": "2-1-k3",
+        "question": "U sali je 38 dece i 24 odrasle osobe. Koliko je ljudi ukupno?",
+        "answer": "62 osobe",
+        "why": "38 + 20 = 58. Još 4 daju 62."
+      },
+      {
+        "id": "2-1-k4",
+        "question": "Luka tvrdi da mu od 90 dinara posle kupovine od 46 dinara ostaju 54 dinara. Proveri.",
+        "answer": "Ostaju 44 dinara.",
+        "why": "90 − 40 = 50, pa 50 − 6 = 44. Provera je 44 + 46 = 90."
+      }
+    ],
+    "grading": "Za pronalaženje netačnog kusura dajte 1 bod. Za tačan kusur uz postupak dodajte još 1."
+  },
+  {
+    "id": "2-2",
+    "rule": "Kada znaš broj grupa i broj predmeta u svakoj, množiš. Ako znaš ukupan broj i tražiš jedan od ta dva podatka, deliš.",
+    "example": "U 3 kese su po 4 jabuke. Koliko ih je ukupno?",
+    "worked": "4 + 4 + 4 = 3 · 4 = 12. Deljenjem 12 sa 3 dobijamo 4 jabuke po kesi.",
+    "test": [
+      {
+        "id": "2-2-k1",
+        "question": "Zapiši kao proizvod i izračunaj 7 + 7 + 7 + 7 + 7.",
+        "answer": "5 · 7 = 35",
+        "why": "Pet puta se ponavlja broj 7."
+      },
+      {
+        "id": "2-2-k2",
+        "question": "Podeli 48 karata jednako šestorici igrača. Koliko dobija svaki?",
+        "answer": "8 karata",
+        "why": "48 : 6 = 8 jer je 6 · 8 = 48."
+      },
+      {
+        "id": "2-2-k3",
+        "question": "Koliko kesica sa po 6 klikera možeš da napuniš sa 42 klikera?",
+        "answer": "7 kesica",
+        "why": "42 : 6 = 7. Sada tražimo broj grupa."
+      },
+      {
+        "id": "2-2-k4",
+        "question": "Napiši dva deljenja koristeći 9 · 4 = 36.",
+        "answer": "36 : 9 = 4 i 36 : 4 = 9",
+        "why": "Podeli proizvod svakim od činilaca."
+      }
+    ],
+    "grading": "Dajte po 1 bod za svaku različitu i tačnu jednakost sa deljenjem."
+  },
+  {
+    "id": "2-3",
+    "rule": "Prvo izračunaj deo u zagradi. Izvan zagrada množenje i deljenje imaju prednost nad sabiranjem i oduzimanjem.",
+    "example": "Koliko je 30 − 3 · 6?",
+    "worked": "Prvo je 3 · 6 = 18. Od 30 oduzmi 18. Ostaje 12.",
+    "test": [
+      {
+        "id": "2-3-k1",
+        "question": "Izračunaj 48 − 24 : 6.",
+        "answer": "44",
+        "why": "24 : 6 = 4, pa 48 − 4 = 44."
+      },
+      {
+        "id": "2-3-k2",
+        "question": "Izračunaj (48 − 24) : 6.",
+        "answer": "4",
+        "why": "U zagradi ostaje 24. Delimo 24 sa 6."
+      },
+      {
+        "id": "2-3-k3",
+        "question": "Dopuni 72 − □ = 35.",
+        "answer": "37",
+        "why": "72 − 35 = 37. Provera je 72 − 37 = 35."
+      },
+      {
+        "id": "2-3-k4",
+        "question": "Reši x · 8 = 56 i proveri.",
+        "answer": "x = 7",
+        "why": "56 : 8 = 7. Provera je 7 · 8 = 56."
+      }
+    ],
+    "grading": "Za tačnu vrednost nepoznatog činioca dajte 1 bod. Za proveru množenjem dodajte još 1."
+  },
+  {
+    "id": "2-4",
+    "rule": "Jedna petina znači jedan od pet jednakih delova. Broj ispod crte kaže na koliko delova delimo celinu.",
+    "example": "Kolika je jedna četvrtina od 20 oraha?",
+    "worked": "Podeli 20 oraha u četiri jednake grupe. U svakoj je 20 : 4 = 5 oraha.",
+    "test": [
+      {
+        "id": "2-4-k1",
+        "question": "Oboj jedno polje. Koji deo cele trake je to?",
+        "answer": "1/6",
+        "why": "Traka ima šest jednakih polja. Jedno je šestina.",
+        "figure": "six"
+      },
+      {
+        "id": "2-4-k2",
+        "question": "Oboj polovinu trake. Koliko polja ostaje belo?",
+        "answer": "3 polja",
+        "why": "Polovina od 6 je 3. Ostaje 6 − 3 = 3.",
+        "figure": "six"
+      },
+      {
+        "id": "2-4-k3",
+        "question": "Na polici su 32 knjige. Četvrtinu tih knjiga čine stripovi. Koliko ima stripova?",
+        "answer": "8 stripova",
+        "why": "Delimo broj knjiga na četiri jednaka dela. 32 : 4 = 8."
+      },
+      {
+        "id": "2-4-k4",
+        "question": "Od 30 lala jedna šestina je žuta. Ostale su bele. Koliko ima belih lala?",
+        "answer": "25 belih lala",
+        "why": "30 : 6 = 5 žutih. Preostalih 30 − 5 = 25 su bele."
+      }
+    ],
+    "grading": "Za broj žutih lala dajte 1 bod. Za broj belih lala dodajte još 1."
+  },
+  {
+    "id": "2-5",
+    "rule": "Obim dobijaš obilaskom cele ivice figure. Svaku stranicu uračunaj jednom u istoj jedinici.",
+    "example": "Trougao ima stranice 4 cm, 5 cm i 6 cm. Koliki je obim?",
+    "worked": "4 + 5 + 6 = 15. Obim je 15 cm.",
+    "test": [
+      {
+        "id": "2-5-k1",
+        "question": "Zapiši 6 dm i 2 cm u centimetrima.",
+        "answer": "62 cm",
+        "why": "1 dm ima 10 cm. Zato je 60 + 2 = 62."
+      },
+      {
+        "id": "2-5-k2",
+        "question": "Tri dela staze su duga 14 m, 8 m i 6 m. Koliki je ceo put?",
+        "answer": "28 m",
+        "why": "14 + 6 = 20, pa još 8 daje 28."
+      },
+      {
+        "id": "2-5-k3",
+        "question": "Trougao ima stranice 8 cm, 5 cm i 7 cm. Izračunaj obim.",
+        "answer": "20 cm",
+        "why": "8 + 5 + 7 = 20."
+      },
+      {
+        "id": "2-5-k4",
+        "question": "Nacrtaj kvadrat stranice 3 polja. Koliko stranica malih polja čini njegov obim?",
+        "answer": "12 stranica polja",
+        "why": "Brojimo duž ivice. 3 + 3 + 3 + 3 = 12.",
+        "figure": "grid"
+      }
+    ],
+    "grading": "Za nacrtan kvadrat zadatih dimenzija dajte 1 bod. Za tačan obim dodajte još 1."
+  },
+  {
+    "id": "2-6",
+    "rule": "Na starom satu brojevi mogu biti zapisani rimskim ciframa. Manja cifra neposredno ispred veće može značiti oduzimanje.",
+    "example": "Kako čitamo broj XIV?",
+    "worked": "X je 10, a IV je 5 − 1 = 4. Zato je XIV broj 14.",
+    "test": [
+      {
+        "id": "2-6-k1",
+        "question": "Pročitaj rimske brojeve XI, XIX i XL.",
+        "answer": "11, 19 i 40",
+        "why": "XI je 10 + 1, XIX je 10 + 9, XL je 50 − 10."
+      },
+      {
+        "id": "2-6-k2",
+        "question": "Napiši broj 64 rimskim ciframa.",
+        "answer": "LXIV",
+        "why": "L je 50, X je 10, a IV je 4."
+      },
+      {
+        "id": "2-6-k3",
+        "question": "Trening počinje u 17 h 35 min i traje 40 minuta. Kada se završava?",
+        "answer": "U 18 h 15 min.",
+        "why": "Do 18 h ima 25 minuta. Ostaje još 15 minuta."
+      },
+      {
+        "id": "2-6-k4",
+        "question": "Pokaži dva načina da platiš tačno 90 dinara novčanicama od 10, 20 i 50 dinara.",
+        "answer": "50 + 20 + 20 i 50 + 20 + 10 + 10",
+        "why": "Oba zbira su 90. Prihvati i druge različite raspodele."
+      }
+    ],
+    "grading": "Dajte po 1 bod za svaki ispravan način plaćanja. Drugi redosled istih novčanica je isti način."
+  },
+  {
+    "id": "2-7",
+    "rule": "Posle prvog računa reci šta označava dobijeni broj. Tako ćeš znati šta još treba izračunati.",
+    "example": "U četiri kese su po 3 kruške. Pojedene su dve. Koliko je ostalo?",
+    "worked": "4 · 3 = 12 je broj svih krušaka. Oduzimamo pojedene. 12 − 2 = 10 krušaka.",
+    "test": [
+      {
+        "id": "2-7-k1",
+        "question": "U 5 albuma je po 8 slika. Još 9 slika je na stolu. Koliko ih je ukupno?",
+        "answer": "49 slika",
+        "why": "5 · 8 = 40 u albumima. Sa ostalima je 40 + 9 = 49."
+      },
+      {
+        "id": "2-7-k2",
+        "question": "Imamo 60 cedulja. Oštećeno ih je 12. Ostale deliš jednako u 6 grupa. Koliko je u svakoj?",
+        "answer": "8 cedulja",
+        "why": "60 − 12 = 48 upotrebljivih. 48 : 6 = 8."
+      },
+      {
+        "id": "2-7-k3",
+        "question": "Mila ima 6 školjki. Lana ima četiri puta toliko. Koliko imaju zajedno?",
+        "answer": "30 školjki",
+        "why": "Lana ima 4 · 6 = 24. Zajedno imaju 24 + 6 = 30."
+      },
+      {
+        "id": "2-7-k4",
+        "question": "U sali su 54 stolice. Sedam grupa od po 6 gostiju zauzelo je mesta. Koliko je stolica slobodno?",
+        "answer": "12 stolica",
+        "why": "Zauzete su 7 · 6 = 42 stolice. 54 − 42 = 12."
+      }
+    ],
+    "grading": "Za broj zauzetih mesta dajte 1 bod. Za broj slobodnih mesta dodajte još 1."
+  },
+  {
+    "id": "2-8",
+    "rule": "Prvo pročitaj koliko predmeta vredi jedan znak. Broj znakova pomnoži tom vrednošću.",
+    "example": "Ako jedan krug znači 5 glasova, koliko glasova su tri kruga?",
+    "worked": "Tri puta po pet daje 15 glasova. Za 20 glasova nacrtali bismo četiri kruga.",
+    "test": [
+      {
+        "id": "2-8-k1",
+        "question": "Svaki kvadratić znači 3 pozajmljene knjige. Koliko je knjiga pozajmljeno u utorak?",
+        "answer": "6 knjiga",
+        "why": "U utorak su dva znaka. 2 · 3 = 6.",
+        "figure": "books"
+      },
+      {
+        "id": "2-8-k2",
+        "question": "Koristi isti dijagram. Koliko knjiga je pozajmljeno u ponedeljak i sredu zajedno?",
+        "answer": "21 knjiga",
+        "why": "Ukupno je 3 + 4 = 7 znakova. 7 · 3 = 21."
+      },
+      {
+        "id": "2-8-k3",
+        "question": "Za koliko je manje knjiga pozajmljeno u ponedeljak nego u sredu?",
+        "answer": "Za 3 knjige.",
+        "why": "Razlika je jedan znak, a on označava tri knjige."
+      },
+      {
+        "id": "2-8-k4",
+        "question": "U petak je pozajmljeno 15 knjiga. Nacrtaj odgovarajući broj kvadratića.",
+        "answer": "5 kvadratića",
+        "why": "15 : 3 = 5."
+      }
+    ],
+    "grading": "Za korišćenje odnosa jedan znak za tri knjige dajte 1 bod. Za crtež sa pet znakova dodajte još 1."
+  },
+  {
+    "id": "2-9",
+    "title": "Nula i jedinica",
+    "goal": "Razlikujem ulogu nule i jedinice u računu.",
+    "tip": "Koristite prazne kutije. Posebno proverite da li dete razlikuje 0 : 5 i 5 : 0.",
+    "rule": "Množenje jedinicom čuva broj. Množenje nulom daje nulu. Nulu možemo deliti brojem različitim od nule.",
+    "example": "Podeli nula karata četvorici igrača.",
+    "worked": "Svako dobija 0 karata. Provera je 4 · 0 = 0. Nulom ne delimo.",
+    "tasks": [
+      {
+        "id": "2-9-1",
+        "question": "Izračunaj 8 · 1 i 8 · 0.",
+        "answer": "8 i 0",
+        "why": "Jedna grupa od osam je osam. Nema predmeta u osam praznih grupa."
+      },
+      {
+        "id": "2-9-2",
+        "question": "Izračunaj 0 : 9 i 9 : 1.",
+        "answer": "0 i 9",
+        "why": "9 · 0 = 0 i 1 · 9 = 9."
+      },
+      {
+        "id": "2-9-3",
+        "question": "Četiri kutije su prazne. Koliko je u njima lopti?",
+        "answer": "0 lopti",
+        "why": "4 · 0 = 0."
+      },
+      {
+        "id": "2-9-4",
+        "question": "Koji račun nema smisla, 5 : 0 ili 0 : 5?",
+        "answer": "5 : 0",
+        "why": "Ne postoji broj koji množenjem nulom daje 5."
+      }
+    ],
+    "test": [
+      {
+        "id": "2-9-k1",
+        "question": "Izračunaj 1 · 6 i 0 · 6.",
+        "answer": "6 i 0",
+        "why": "Jednom po šest je šest. Nula puta šest je nula."
+      },
+      {
+        "id": "2-9-k2",
+        "question": "Izračunaj 7 : 7 i 0 : 7.",
+        "answer": "1 i 0",
+        "why": "7 · 1 = 7 i 7 · 0 = 0."
+      },
+      {
+        "id": "2-9-k3",
+        "question": "U svakoj od 9 kesica je jedna perla. Koliko ih je ukupno?",
+        "answer": "9 perli",
+        "why": "9 · 1 = 9."
+      },
+      {
+        "id": "2-9-k4",
+        "question": "Koji račun nije dozvoljen, 0 : 8 ili 8 : 0? Objasni.",
+        "answer": "8 : 0",
+        "why": "Množenjem nulom ne možemo dobiti 8."
+      }
+    ],
+    "grading": "Za prepoznavanje nedozvoljenog deljenja dajte 1 bod. Za objašnjenje množenjem ili rečima dodajte još 1."
+  },
+  {
+    "id": "2-10",
+    "title": "Lakši put do proizvoda",
+    "goal": "Menjam redosled činilaca i rastavljam brojeve.",
+    "tip": "Pokažite da se raspored može okrenuti. Broj predmeta ostaje isti.",
+    "rule": "Jedan od činilaca možeš rastaviti na zbir ili razliku. Pomnoži oba dela, pa rezultate saberi ili oduzmi.",
+    "example": "Kako da izračunaš 7 · 9 pomoću 7 · 10?",
+    "worked": "Devet je za jedan manje od deset. Od deset sedmica oduzmi jednu. 70 − 7 = 63.",
+    "tasks": [
+      {
+        "id": "2-10-1",
+        "question": "Zameni mesta činiocima pa izračunaj 6 · 4.",
+        "answer": "4 · 6 = 24",
+        "why": "Četiri šestice daju 24."
+      },
+      {
+        "id": "2-10-2",
+        "question": "Izračunaj ceo izraz. Počni od zagrade.  (5 · 2) · 7",
+        "answer": "70",
+        "why": "5 · 2 = 10. Zatim 10 · 7 = 70."
+      },
+      {
+        "id": "2-10-3",
+        "question": "Izračunaj 6 · 7 tako što 7 rastaviš na 5 + 2.",
+        "answer": "42",
+        "why": "6 · 5 = 30 i 6 · 2 = 12. Zbir je 42."
+      },
+      {
+        "id": "2-10-4",
+        "question": "U 4 reda je po 9 mesta. Pomoću broja 10 izračunaj ukupan broj mesta.",
+        "answer": "36 mesta",
+        "why": "Od 40 mesta oduzmi po jedno za svaki red. 40 − 4 = 36."
+      }
+    ],
+    "test": [
+      {
+        "id": "2-10-k1",
+        "question": "Zameni mesta činiocima pa izračunaj 8 · 3.",
+        "answer": "3 · 8 = 24",
+        "why": "Tri osmice daju 24."
+      },
+      {
+        "id": "2-10-k2",
+        "question": "Izračunaj ceo izraz. Počni od zagrade.  (2 · 5) · 9",
+        "answer": "90",
+        "why": "U zagradi je 10. Zatim 10 · 9 = 90."
+      },
+      {
+        "id": "2-10-k3",
+        "question": "Izračunaj 8 · 6 tako što 6 rastaviš na 5 + 1.",
+        "answer": "48",
+        "why": "8 · 5 = 40. Još jedna osmica daje 48."
+      },
+      {
+        "id": "2-10-k4",
+        "question": "Kako bi pomoću 10 · 6 izračunao 9 · 6?",
+        "answer": "54",
+        "why": "Od 60 oduzmi jednu šesticu. 60 − 6 = 54."
+      }
+    ],
+    "grading": "Za korišćenje proizvoda 10 · 6 dajte 1 bod. Za oduzimanje šestice i tačan rezultat dodajte još 1."
+  },
+  {
+    "id": "2-11",
+    "title": "Nepoznati broj u deljenju",
+    "goal": "Nalazim deljenik ili delilac i proveravam deljenjem.",
+    "tip": "Tražite da dete pre računanja pokaže gde se nalazi nepoznati broj.",
+    "rule": "U deljenju prvi broj je deljenik. Drugi je delilac. Proizvod delioca i količnika vraća deljenik.",
+    "example": "Kako da rešiš 24 : x = 6?",
+    "worked": "Tražimo broj koji pomnožen sa 6 daje 24. To je 4 jer je 4 · 6 = 24.",
+    "tasks": [
+      {
+        "id": "2-11-1",
+        "question": "Reši x : 5 = 9.",
+        "answer": "x = 45",
+        "why": "5 · 9 = 45 i 45 : 5 = 9."
+      },
+      {
+        "id": "2-11-2",
+        "question": "Reši 56 : x = 7.",
+        "answer": "x = 8",
+        "why": "56 : 7 = 8. Provera je 56 : 8 = 7."
+      },
+      {
+        "id": "2-11-3",
+        "question": "Broj klikera je podeljen na 6 grupa po 6. Napiši jednačinu i nađi ukupan broj.",
+        "answer": "x : 6 = 6, x = 36",
+        "why": "Šest grupa po šest daje 36."
+      },
+      {
+        "id": "2-11-4",
+        "question": "Od 40 oraha napravljeno je nekoliko jednakih grupa po 5. Koliko grupa ima? Proveri.",
+        "answer": "8 grupa",
+        "why": "40 : x = 5. Dobijamo 40 : 5 = 8 i proveravamo 40 : 8 = 5."
+      }
+    ],
+    "test": [
+      {
+        "id": "2-11-k1",
+        "question": "Reši x : 8 = 4.",
+        "answer": "x = 32",
+        "why": "8 · 4 = 32 i 32 : 8 = 4."
+      },
+      {
+        "id": "2-11-k2",
+        "question": "Reši 63 : x = 9.",
+        "answer": "x = 7",
+        "why": "63 : 9 = 7. Provera je 63 : 7 = 9."
+      },
+      {
+        "id": "2-11-k3",
+        "question": "Četvoro dece deli sve sličice jednako. Svako dobija 7. Napiši jednačinu i nađi broj sličica.",
+        "answer": "x : 4 = 7, x = 28",
+        "why": "4 · 7 = 28. Svako dobija po sedam."
+      },
+      {
+        "id": "2-11-k4",
+        "question": "Koliko dece deli 54 karte ako svako dobije po 6 i ništa ne ostane? Proveri.",
+        "answer": "Devetoro dece",
+        "why": "54 : x = 6. Dobijamo 54 : 6 = 9 i proveravamo 54 : 9 = 6."
+      }
+    ],
+    "grading": "Za broj dece dajte 1 bod. Za proveru jednakom raspodelom svih karata dodajte još 1."
+  },
+  {
+    "id": "2-12",
+    "title": "Desetice i nizovi",
+    "goal": "Nalazim najbližu deseticu i pravilo niza.",
+    "tip": "Nacrtajte brojevnu pravu i označite dve desetice između kojih je dati broj.",
+    "rule": "Nađi dve susedne desetice i uporedi koliko je broj udaljen od svake. Na polovini biramo veću deseticu.",
+    "example": "Koja je desetica najbliža broju 67?",
+    "worked": "Do 60 ima 7 koraka, do 70 samo 3. Bliže je 70.",
+    "tasks": [
+      {
+        "id": "2-12-1",
+        "question": "Između koje dve susedne desetice je 38?",
+        "answer": "30 i 40",
+        "why": "38 je veće od 30 i manje od 40."
+      },
+      {
+        "id": "2-12-2",
+        "question": "Odredi najbližu deseticu brojevima 43 i 58.",
+        "answer": "40 i 60",
+        "why": "43 je za 3 veće od 40. Od 58 do 60 ima 2."
+      },
+      {
+        "id": "2-12-3",
+        "question": "Nastavi istim korakom.  7, 17, 27, □, □",
+        "answer": "37 i 47",
+        "why": "Dodajemo po 10."
+      },
+      {
+        "id": "2-12-4",
+        "question": "Da li je 35 bliže 30 ili 40? Kako ga zaokružujemo?",
+        "answer": "Jednako je daleko. Biramo 40.",
+        "why": "Obe razlike su 5. Biramo veću deseticu."
+      }
+    ],
+    "test": [
+      {
+        "id": "2-12-k1",
+        "question": "Između koje dve susedne desetice je 72?",
+        "answer": "70 i 80",
+        "why": "72 je veće od 70 i manje od 80."
+      },
+      {
+        "id": "2-12-k2",
+        "question": "Odredi najbližu deseticu brojevima 26 i 91.",
+        "answer": "30 i 90",
+        "why": "Do 30 nedostaje 4. Od 90 do 91 je jedan korak."
+      },
+      {
+        "id": "2-12-k3",
+        "question": "Nastavi istim korakom.  93, 83, 73, □, □",
+        "answer": "63 i 53",
+        "why": "Oduzimamo po 10."
+      },
+      {
+        "id": "2-12-k4",
+        "question": "Koji je najmanji dvocifreni broj koji zaokružujemo na 70? Objasni.",
+        "answer": "65",
+        "why": "64 je bliže 60, a 65 je na sredini pa biramo 70."
+      }
+    ],
+    "grading": "Za prepoznavanje sredine između dve desetice dajte 1 bod. Za tačan izbor najmanjeg broja dodajte još 1."
+  },
+  {
+    "id": "2-13",
+    "title": "Prava, poluprava i duž",
+    "goal": "Razlikujem šta ima krajeve i crtam lenjirom.",
+    "tip": "Za produžavanje linija učenik može da koristi strelice kao znak nastavka.",
+    "rule": "Duž ima dva kraja. Poluprava ima početak i nastavlja se u jednom smeru. Prava se nastavlja u oba smera.",
+    "example": "Šta možeš da izmeriš između dve tačke na pravoj?",
+    "worked": "Možeš da izmeriš duž čiji su krajevi te dve tačke. Prava se nastavlja i dalje.",
+    "tasks": [
+      {
+        "id": "2-13-1",
+        "question": "Kako se zove deo prave sa dva kraja?",
+        "answer": "Duž",
+        "why": "Određena je dvema krajnjim tačkama."
+      },
+      {
+        "id": "2-13-2",
+        "question": "Nacrtaj duž dugu 4 cm.",
+        "answer": "Duž od 4 cm.",
+        "why": "Počni od nule na lenjiru i stani kod 4."
+      },
+      {
+        "id": "2-13-3",
+        "question": "Nacrtaj polupravu sa početkom u tački A kroz tačku B.",
+        "answer": "Počinje u A i ide preko B.",
+        "why": "Produži crtež iza B, a ne iza A.",
+        "figure": "points"
+      },
+      {
+        "id": "2-13-4",
+        "question": "Na duži od 7 cm označi tačku 3 cm od levog kraja. Koliko je daleko od desnog?",
+        "answer": "4 cm",
+        "why": "Cela duž je 7 cm. 7 − 3 = 4."
+      }
+    ],
+    "test": [
+      {
+        "id": "2-13-k1",
+        "question": "Šta ima početnu tačku i nastavlja se u jednom smeru?",
+        "answer": "Poluprava",
+        "why": "Ima početak, ali nema drugi kraj."
+      },
+      {
+        "id": "2-13-k2",
+        "question": "Nacrtaj duž dugu 6 cm.",
+        "answer": "Duž od 6 cm.",
+        "why": "Krajevi treba da budu udaljeni 6 cm."
+      },
+      {
+        "id": "2-13-k3",
+        "question": "Kroz tačke A i B nacrtaj pravu.",
+        "answer": "Prava prolazi kroz obe tačke.",
+        "why": "Produži liniju i iza A i iza B.",
+        "figure": "points"
+      },
+      {
+        "id": "2-13-k4",
+        "question": "Na duži od 9 cm tačka je 5 cm od desnog kraja. Koliko je od levog?",
+        "answer": "4 cm",
+        "why": "Delovi zajedno daju 9 cm. 9 − 5 = 4."
+      }
+    ],
+    "grading": "Za skicu ili odgovarajuće oduzimanje dajte 1 bod. Za tačnu dužinu dodajte još 1."
+  },
+  {
+    "id": "2-14",
+    "title": "Podudarnost i simetrija",
+    "goal": "Poredim figure i dopunjavam crtež kao u ogledalu.",
+    "tip": "Za proveru upotrebite providan papir ili presavijte zaseban list po označenoj liniji.",
+    "rule": "Podudarne figure se tačno poklope kad jednu premestiš ili okreneš. Pri presavijanju duž ose simetrije polovine se poklapaju.",
+    "example": "Gde presaviti pravougaoni papir da se levi rub poklopi sa desnim?",
+    "worked": "Presavij ga uspravno po sredini. Pregib je jedna osa simetrije.",
+    "tasks": [
+      {
+        "id": "2-14-1",
+        "question": "Nacrtaj dva jednaka kvadrata stranice 2 polja.",
+        "answer": "Dva kvadrata 2 sa 2.",
+        "why": "Moraju se potpuno poklopiti pri premeštanju.",
+        "figure": "grid"
+      },
+      {
+        "id": "2-14-2",
+        "question": "Da li su kvadrati stranica 2 cm i 3 cm podudarni?",
+        "answer": "Nisu.",
+        "why": "Različite su veličine."
+      },
+      {
+        "id": "2-14-3",
+        "question": "Dopuni crtež desno od debele linije kao u ogledalu.",
+        "answer": "Polja u prvom i trećem redu, prvo pa drugo od ose.",
+        "why": "Sačuvaj red i broj polja od ose. Broji od linije ka desnoj strani.",
+        "figure": "mirror1"
+      },
+      {
+        "id": "2-14-4",
+        "question": "Koliko osa simetrije ima kvadrat? Nacrtaj ih.",
+        "answer": "Četiri.",
+        "why": "Dve idu kroz sredine naspramnih stranica, dve spajaju suprotna temena."
+      }
+    ],
+    "test": [
+      {
+        "id": "2-14-k1",
+        "question": "Nacrtaj dva jednaka pravougaonika širine 4 i visine 2 polja.",
+        "answer": "Dva pravougaonika 4 sa 2.",
+        "why": "I širine i visine se poklapaju.",
+        "figure": "grid"
+      },
+      {
+        "id": "2-14-k2",
+        "question": "Okrenemo jedan od dva ista trougla. Da li su i dalje podudarni?",
+        "answer": "Da.",
+        "why": "Okretanje ne menja oblik ni veličinu."
+      },
+      {
+        "id": "2-14-k3",
+        "question": "Dopuni crtež desno od debele linije kao u ogledalu.",
+        "answer": "Polja u drugom i četvrtom redu, treće pa prvo od ose.",
+        "why": "Sačuvaj red i broj polja od ose. Broji od linije ka desnoj strani.",
+        "figure": "mirror2"
+      },
+      {
+        "id": "2-14-k4",
+        "question": "Nacrtaj pravougaonik koji nije kvadrat. Ucrtaj sve ose simetrije.",
+        "answer": "Dve ose.",
+        "why": "Povuci linije kroz sredine suprotnih stranica. Dijagonale nisu ose takvog pravougaonika."
+      }
+    ],
+    "grading": "Dajte po 1 bod za svaku tačno postavljenu osu. Ako su dodate i dijagonale, zadržite najviše 1 bod."
+  },
+  {
+    "id": "2-15",
+    "title": "Sat i kalendar",
+    "goal": "Čitam kazaljke, računam trajanje i brojim dane.",
+    "tip": "Pripremite sat na kome se mogu pomerati kazaljke. Pri brojanju dana prvi korak vodi na sutrašnji dan.",
+    "rule": "Mala kazaljka pokazuje sate, velika minute. Od jednog broja do sledećeg velika kazaljka pređe pet minuta.",
+    "example": "Velika je na 6, mala između 2 i 3. Koliko je sati pre podne?",
+    "worked": "Velika je prešla šest razmaka po pet minuta. Prošlo je 30 minuta posle 2. To je pola tri.",
+    "tasks": [
+      {
+        "id": "2-15-1",
+        "question": "Koliko sati pokazuje sat pre podne?",
+        "answer": "8 h 15 min",
+        "why": "Mala je malo iza 8, velika na 3. To je 15 minuta.",
+        "figure": "clock1"
+      },
+      {
+        "id": "2-15-2",
+        "question": "Koliko minuta ima pola sata?",
+        "answer": "30 minuta",
+        "why": "Sat ima 60 minuta. Dve polovine od po 30 čine 60."
+      },
+      {
+        "id": "2-15-3",
+        "question": "Čas počinje u 9 h 30 min i traje 45 minuta. Kada se završava?",
+        "answer": "U 10 h 15 min.",
+        "why": "30 minuta do 10 h i još 15."
+      },
+      {
+        "id": "2-15-4",
+        "question": "Danas je četvrtak. Koji će dan biti za 5 dana?",
+        "answer": "Utorak",
+        "why": "Broji petak, subotu, nedelju, ponedeljak i utorak."
+      }
+    ],
+    "test": [
+      {
+        "id": "2-15-k1",
+        "question": "Koliko sati pokazuje sat pre podne?",
+        "answer": "10 h 30 min",
+        "why": "Mala je između 10 i 11, velika na 6. To je 30 minuta.",
+        "figure": "clock2"
+      },
+      {
+        "id": "2-15-k2",
+        "question": "Koliko minuta ima četvrt sata?",
+        "answer": "15 minuta",
+        "why": "Četiri puta po 15 minuta čini 60 minuta."
+      },
+      {
+        "id": "2-15-k3",
+        "question": "Od 11 h 40 min do podneva traje odmor. Koliko traje?",
+        "answer": "20 minuta",
+        "why": "Od 40. do 60. minuta ostaje 20 minuta."
+      },
+      {
+        "id": "2-15-k4",
+        "question": "Danas je 28. april. Koji datum će biti za 4 dana?",
+        "answer": "2. maj",
+        "why": "April ima 30 dana. Slede 29. i 30. april, pa 1. i 2. maj."
+      }
+    ],
+    "grading": "Za prelazak sa aprila na maj dajte 1 bod. Za tačan datum dodajte još 1."
+  },
+  {
+    "id": "2-16",
+    "title": "Kupovina i kusur",
+    "goal": "Biram novac, računam cenu i proveravam kusur.",
+    "tip": "Od papira napravite novac. Neka dete odigra ulogu kupca, a zatim prodavca.",
+    "rule": "Pre kupovine saberi cene. Ako imaš dovoljno novca, od iznosa kojim plaćaš oduzmi ukupnu cenu.",
+    "example": "Daješ 100 dinara za sok od 65 dinara. Koliki je kusur?",
+    "worked": "Do 70 treba 5, pa do 100 još 30. Kusur je 35 dinara.",
+    "tasks": [
+      {
+        "id": "2-16-1",
+        "question": "Koliko vrede tri novčanice od 20 dinara?",
+        "answer": "60 dinara",
+        "why": "20 + 20 + 20 = 60."
+      },
+      {
+        "id": "2-16-2",
+        "question": "Plati 35 dinara koristeći dve novčanice i jednu kovanicu.",
+        "answer": "20 + 10 + 5",
+        "why": "Dve novčanice i kovanica daju 35."
+      },
+      {
+        "id": "2-16-3",
+        "question": "Sok košta 45 dinara, a kifla 38. Koliko koštaju zajedno?",
+        "answer": "83 dinara",
+        "why": "45 + 38 = 45 + 35 + 3 = 83."
+      },
+      {
+        "id": "2-16-4",
+        "question": "Od 100 dinara kupuješ olovke od 28 i 37 dinara. Koliko ti ostaje?",
+        "answer": "35 dinara",
+        "why": "Cena je 28 + 37 = 65. Kusur je 100 − 65 = 35."
+      }
+    ],
+    "test": [
+      {
+        "id": "2-16-k1",
+        "question": "Koliko vrede dve novčanice od 20 i jedna od 50 dinara?",
+        "answer": "90 dinara",
+        "why": "20 + 20 + 50 = 90."
+      },
+      {
+        "id": "2-16-k2",
+        "question": "Plati 70 dinara sa tačno dve novčanice.",
+        "answer": "50 + 20",
+        "why": "Njihov zbir je 70."
+      },
+      {
+        "id": "2-16-k3",
+        "question": "Imaš 80 dinara. Za olovku i gumicu treba 47 i 36 dinara. Imaš li dovoljno?",
+        "answer": "Ne.",
+        "why": "47 + 36 = 83. To je više od 80."
+      },
+      {
+        "id": "2-16-k4",
+        "question": "Za blok od 64 dinara daješ 100. Prodavac vraća 26 dinara. Koliki je ispravan kusur?",
+        "answer": "36 dinara",
+        "why": "100 − 64 = 36. Provera je 64 + 36 = 100."
+      }
+    ],
+    "grading": "Za izbor računa 100 − 64 dajte 1 bod. Za tačan kusur dodajte još 1."
+  }
+]

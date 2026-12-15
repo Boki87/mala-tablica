@@ -1,0 +1,846 @@
+[
+  {
+    "id": "2-brojevi",
+    "title": "Brojevi, nizovi i rimske cifre",
+    "goal": "Najbliža desetica, pravila nizova i rimski zapis do 100.",
+    "area": "Brojevi",
+    "tasks": [
+      {
+        "lessons": [
+          12
+        ],
+        "question": "Između koje dve pune desetice je 57? Koja je bliža?",
+        "answer": "50 i 60. Bliža je 60.",
+        "why": "Do 50 ima 7 koraka, a do 60 samo 3."
+      },
+      {
+        "lessons": [
+          12
+        ],
+        "question": "Zaokruži 64 i 65 na najbližu deseticu.",
+        "answer": "60 i 70",
+        "why": "64 je bliže 60. Na sredini biramo veću deseticu."
+      },
+      {
+        "lessons": [
+          12
+        ],
+        "question": "Dopiši dva člana istim korakom.  91, 81, 71, …",
+        "answer": "61 i 51",
+        "why": "Oduzimaj po 10."
+      },
+      {
+        "lessons": [
+          12
+        ],
+        "question": "Pronađi pravilo i dopuni niz.  14, 19, □, 29, □",
+        "answer": "24 i 34",
+        "why": "Svaki sledeći broj je za 5 veći."
+      },
+      {
+        "lessons": [
+          6,
+          27
+        ],
+        "question": "Na satu su oznake III, VII i XII. Pročitaj brojeve.",
+        "answer": "3, 7 i 12",
+        "why": "III su tri jedinice. VII je 5 + 2, a XII je 10 + 2."
+      },
+      {
+        "lessons": [
+          27
+        ],
+        "question": "Napiši 39 i 54 rimskim ciframa.",
+        "answer": "XXXIX i LIV",
+        "why": "30 + 9 pišemo XXX i IX. Za 54 spojimo L i IV."
+      },
+      {
+        "lessons": [
+          27
+        ],
+        "question": "Uporedi XLVI i LXIV znakom < ili >.",
+        "answer": "XLVI < LXIV",
+        "why": "XLVI je 46, a LXIV je 64."
+      },
+      {
+        "lessons": [
+          27,
+          12
+        ],
+        "question": "Na strani knjige piše LIX. Zapiši rimskim ciframa broj prethodne i sledeće strane.",
+        "answer": "LVIII i LX",
+        "why": "LIX je 59. Susedi su 58 i 60."
+      }
+    ]
+  },
+  {
+    "id": "2-prelazak",
+    "title": "Sabiranje i oduzimanje do 100",
+    "goal": "Prelazak preko desetice, združivanje i provera obrnutim računom.",
+    "area": "Računanje",
+    "tasks": [
+      {
+        "lessons": [
+          1,
+          25
+        ],
+        "question": "Izračunaj 47 + 8 dopunom do 50.",
+        "answer": "55",
+        "why": "47 + 3 = 50. Ostaje da dodaš 5."
+      },
+      {
+        "lessons": [
+          1,
+          26
+        ],
+        "question": "Vrati se prvo do 70 i izračunaj 74 − 9.",
+        "answer": "65",
+        "why": "74 − 4 = 70, pa 70 − 5 = 65."
+      },
+      {
+        "lessons": [
+          25
+        ],
+        "question": "Izračunaj 36 + 48.",
+        "answer": "84",
+        "why": "36 + 40 = 76. Još 8 daje 84."
+      },
+      {
+        "lessons": [
+          26,
+          18
+        ],
+        "question": "Izračunaj 92 − 57 i proveri rezultat.",
+        "answer": "35",
+        "why": "92 − 50 = 42. Oduzmi još 7. Provera je 35 + 57 = 92."
+      },
+      {
+        "lessons": [
+          17
+        ],
+        "question": "Zameni mesta i združi sabirke tako da lakše izračunaš 26 + 37 + 14.",
+        "answer": "77",
+        "why": "26 + 14 = 40. Još 37 daje 77."
+      },
+      {
+        "lessons": [
+          18
+        ],
+        "question": "Napiši dva oduzimanja koristeći 29 + 45 = 74.",
+        "answer": "74 − 29 = 45 i 74 − 45 = 29",
+        "why": "Od zbira možemo oduzeti bilo koji sabirak."
+      },
+      {
+        "lessons": [
+          26
+        ],
+        "question": "Da li je 81 − 46 = 45? Proveri sabiranjem i ispravi.",
+        "answer": "Nije. Razlika je 35.",
+        "why": "45 + 46 = 91. Rezultat je veći za 10. Provera je 35 + 46 = 81."
+      },
+      {
+        "lessons": [
+          7,
+          25,
+          26
+        ],
+        "question": "Na izlet ide 28 učenika iz jednog i 35 iz drugog odeljenja. Voz ima 80 slobodnih mesta. Koliko će mesta ostati slobodno kada svi sednu?",
+        "answer": "17 mesta",
+        "why": "28 + 35 = 63 učenika. Ostaje 80 − 63 = 17 mesta."
+      }
+    ]
+  },
+  {
+    "id": "2-tablica",
+    "title": "Tablica množenja i deljenja",
+    "goal": "Jednake grupe, proizvodi i količnici u tablicama od 1 do 10.",
+    "area": "Računanje",
+    "tasks": [
+      {
+        "lessons": [
+          2,
+          28,
+          29
+        ],
+        "question": "Zapiši pomoću množenja i izračunaj 2 + 2 + 2 + 2 + 2.",
+        "answer": "5 · 2 = 10",
+        "why": "Broj 2 se ponavlja pet puta."
+      },
+      {
+        "lessons": [
+          9,
+          30
+        ],
+        "question": "Izračunaj 10 · 1, 0 · 10 i 0 : 5.",
+        "answer": "10, 0 i 0",
+        "why": "Množenje jedinicom čuva broj. Nula puta deset je nula. Nula podeljena sa pet je nula."
+      },
+      {
+        "lessons": [
+          31,
+          32
+        ],
+        "question": "Izračunaj 3 · 8 i 4 · 6. Uporedi proizvode.",
+        "answer": "24 = 24",
+        "why": "Oba proizvoda su jednaka iako su činioci različiti."
+      },
+      {
+        "lessons": [
+          33,
+          34
+        ],
+        "question": "Dopuni 6 · □ = 42 i □ : 7 = 6.",
+        "answer": "7 i 42",
+        "why": "6 · 7 = 42, a 42 : 7 = 6."
+      },
+      {
+        "lessons": [
+          35,
+          36
+        ],
+        "question": "Koristeći 8 · 9 = 72 napiši dva različita deljenja.",
+        "answer": "72 : 8 = 9 i 72 : 9 = 8",
+        "why": "Proizvod podeli svakim od činilaca."
+      },
+      {
+        "lessons": [
+          30,
+          29
+        ],
+        "question": "Koliko je 50 : 10, a koliko 50 : 5? Koji količnik je veći?",
+        "answer": "5 i 10. Drugi je veći.",
+        "why": "5 · 10 = 50 i 10 · 5 = 50. Manje grupe daju veći broj grupa."
+      },
+      {
+        "lessons": [
+          34,
+          35
+        ],
+        "question": "Na svakoj stranici albuma je po 7 fotografija. Koliko ih je na 8 takvih stranica?",
+        "answer": "56 fotografija",
+        "why": "Osam grupa po sedam daje 8 · 7 = 56."
+      },
+      {
+        "lessons": [
+          2,
+          36,
+          33
+        ],
+        "question": "Podeli 54 klikera u 9 jednakih grupa. Zatim napravi grupe od po 6 klikera. Koliko klikera ima u grupi prvi put, a koliko grupa drugi put?",
+        "answer": "Prvi put po 6 klikera. Drugi put 9 grupa.",
+        "why": "54 : 9 = 6 i 54 : 6 = 9. Obrati pažnju šta se traži u svakom pitanju."
+      }
+    ]
+  },
+  {
+    "id": "2-svojstva",
+    "title": "Svojstva množenja i deljenja",
+    "goal": "Nula i jedinica, zamena mesta, deljivost i račun sa zagradama.",
+    "area": "Računanje",
+    "tasks": [
+      {
+        "lessons": [
+          9
+        ],
+        "question": "Koji račun nije dozvoljen?  0 : 4, 4 : 1, 4 : 0. Preostala dva izračunaj.",
+        "answer": "4 : 0 nije dozvoljeno. Ostalo je 0 i 4.",
+        "why": "Nulom ne delimo. Nula se može deliti brojem različitim od nule."
+      },
+      {
+        "lessons": [
+          10
+        ],
+        "question": "Izračunaj 2 · 7 · 5 tako što ćeš prvo dobiti 10.",
+        "answer": "70",
+        "why": "Zameni mesta činiocima. 2 · 5 = 10. Još pomnoži sa 7."
+      },
+      {
+        "lessons": [
+          10,
+          41
+        ],
+        "question": "Pomoću 10 · 8 izračunaj 9 · 8.",
+        "answer": "72",
+        "why": "Od deset osmica oduzimamo jednu. 80 − 8 = 72."
+      },
+      {
+        "lessons": [
+          37
+        ],
+        "question": "Od brojeva 16, 18, 24 i 28 izdvoj sve deljive sa 6.",
+        "answer": "18 i 24",
+        "why": "3 · 6 = 18 i 4 · 6 = 24."
+      },
+      {
+        "lessons": [
+          37
+        ],
+        "question": "Napiši sve pozitivne sadržaoce broja 7 koji su manji od 30.",
+        "answer": "7, 14, 21 i 28",
+        "why": "Brojimo po sedam. Sledeći broj je 35, koji prelazi 30."
+      },
+      {
+        "lessons": [
+          41
+        ],
+        "question": "Pomnoži svaki sabirak sa 5 i izračunaj (6 + 3) · 5.",
+        "answer": "45",
+        "why": "6 · 5 + 3 · 5 = 30 + 15 = 45."
+      },
+      {
+        "lessons": [
+          41
+        ],
+        "question": "Izračunaj (48 − 12) : 6 deljenjem oba broja u zagradi.",
+        "answer": "6",
+        "why": "48 : 6 = 8 i 12 : 6 = 2. Razlika je 6."
+      },
+      {
+        "lessons": [
+          37,
+          2
+        ],
+        "question": "Učitelj želi da 24 kartice rasporedi bez ostatka u jednake grupe od 3, 5 ili 8 kartica. Koje veličine grupa može da izabere? Objasni.",
+        "answer": "Grupe od 3 ili 8 kartica.",
+        "why": "24 : 3 = 8 i 24 : 8 = 3. Broj 24 nije sadržalac broja 5."
+      }
+    ]
+  },
+  {
+    "id": "2-jednacine",
+    "title": "Jednačine sa jednom operacijom",
+    "goal": "Nepoznati sabirak, umanjenik, umanjilac, činilac, deljenik i delilac.",
+    "area": "Jednačine i nejednačine",
+    "tasks": [
+      {
+        "lessons": [
+          19
+        ],
+        "question": "Reši 26 + x = 71.",
+        "answer": "x = 45",
+        "why": "71 − 26 = 45. Provera je 26 + 45 = 71."
+      },
+      {
+        "lessons": [
+          20
+        ],
+        "question": "Reši x − 28 = 37.",
+        "answer": "x = 65",
+        "why": "37 + 28 = 65. Provera je 65 − 28 = 37."
+      },
+      {
+        "lessons": [
+          21
+        ],
+        "question": "Reši 83 − x = 46.",
+        "answer": "x = 37",
+        "why": "83 − 46 = 37. Provera je 83 − 37 = 46."
+      },
+      {
+        "lessons": [
+          22,
+          3
+        ],
+        "question": "Reši 6 · x = 48 i proveri.",
+        "answer": "x = 8",
+        "why": "48 : 6 = 8. Provera je 6 · 8 = 48."
+      },
+      {
+        "lessons": [
+          11,
+          23
+        ],
+        "question": "Koji broj podeljen sa 9 daje 5? Zapiši jednačinu.",
+        "answer": "x : 9 = 5, x = 45",
+        "why": "9 · 5 = 45. Provera je 45 : 9 = 5."
+      },
+      {
+        "lessons": [
+          11,
+          24
+        ],
+        "question": "Reši 32 : x = 4 i proveri rešenje.",
+        "answer": "x = 8",
+        "why": "32 : 4 = 8. Provera je 32 : 8 = 4."
+      },
+      {
+        "lessons": [
+          21
+        ],
+        "question": "U autobusu je bilo 62 putnika. Posle izlaska nekoliko putnika ostalo ih je 39. Napiši jednačinu i nađi koliko ih je izašlo.",
+        "answer": "62 − x = 39. Izašla su 23 putnika.",
+        "why": "Broj izašlih je umanjilac. 62 − 39 = 23."
+      },
+      {
+        "lessons": [
+          22,
+          24
+        ],
+        "question": "Koliko dece deli 35 nalepnica ako svako dobije po 5 i ništa ne ostane? Napiši jednačinu sa deljenjem i proveri.",
+        "answer": "35 : x = 5. Sedmoro dece.",
+        "why": "35 : 5 = 7. Provera je 35 : 7 = 5."
+      }
+    ]
+  },
+  {
+    "id": "2-izrazi",
+    "title": "Brojevni izrazi i zadaci u dva koraka",
+    "goal": "Redosled operacija, zagrade i sastavljanje izraza na osnovu priče.",
+    "area": "Priče i podaci",
+    "tasks": [
+      {
+        "lessons": [
+          3,
+          42
+        ],
+        "question": "Izračunaj 40 − 16 : 4.",
+        "answer": "36",
+        "why": "Najpre 16 : 4 = 4. Zatim 40 − 4 = 36."
+      },
+      {
+        "lessons": [
+          42
+        ],
+        "question": "Izračunaj (40 − 16) : 4. Šta računaš prvo?",
+        "answer": "6",
+        "why": "Prvo oduzimamo u zagradi. Zatim 24 : 4 = 6."
+      },
+      {
+        "lessons": [
+          42
+        ],
+        "question": "Stavi zagrade tako da jednakost bude tačna.  3 + 5 · 4 = 32",
+        "answer": "(3 + 5) · 4 = 32",
+        "why": "Saberi 3 i 5 pre množenja. 8 · 4 = 32."
+      },
+      {
+        "lessons": [
+          3
+        ],
+        "question": "Zapiši izraz i izračunaj. Od broja 90 oduzmi proizvod brojeva 8 i 7.",
+        "answer": "90 − 8 · 7 = 34",
+        "why": "Proizvod je 56. Ostaje 90 − 56 = 34."
+      },
+      {
+        "lessons": [
+          7
+        ],
+        "question": "Tri police imaju po 9 knjiga. Na stolu su još 4. Koliko je knjiga ukupno?",
+        "answer": "31 knjiga",
+        "why": "3 · 9 + 4 = 27 + 4 = 31."
+      },
+      {
+        "lessons": [
+          7,
+          42
+        ],
+        "question": "Od 54 olovke izdvojeno je 6 oštećenih. Ostale su ravnomerno raspoređene u 8 čaša. Napiši jedan izraz i izračunaj broj olovaka po čaši.",
+        "answer": "(54 − 6) : 8 = 6",
+        "why": "Raspoređujemo 48 ispravnih olovaka. Svaka čaša dobija 6."
+      },
+      {
+        "lessons": [
+          7
+        ],
+        "question": "Vuk ima 8 maraka, a Mina ima četiri puta toliko. Koliko više maraka ima Mina?",
+        "answer": "24 marke više",
+        "why": "Mina ima 4 · 8 = 32 marke. Razlika je 32 − 8 = 24."
+      },
+      {
+        "lessons": [
+          7,
+          3
+        ],
+        "question": "Za svakim od šest stolova sedelo je po 7 đaka. Iz prostorije je izašlo ukupno devetoro. Koliko je đaka ostalo? Napiši izraz i objasni postupak.",
+        "answer": "6 · 7 − 9 = 33",
+        "why": "Devetoro je izašlo ukupno. Prvo izračunaj broj svih đaka, pa oduzmi 9."
+      }
+    ]
+  },
+  {
+    "id": "2-delovi",
+    "title": "Jednaki delovi i deljenje celine",
+    "goal": "Čitanje razlomka, bojenje delova, deljenje na grupe i preostala količina.",
+    "area": "Razlomci i decimale",
+    "tasks": [
+      {
+        "lessons": [
+          4
+        ],
+        "question": "Zapiši razlomkom deo trake koji je obojen. Koliko ima jednakih delova?",
+        "answer": "1/4. Četiri dela.",
+        "why": "Obojen je jedan od četiri jednaka dela.",
+        "figure": "quarters"
+      },
+      {
+        "lessons": [
+          4
+        ],
+        "question": "Oboj jednu polovinu trake. Koliko je polja obojeno?",
+        "answer": "4 polja",
+        "why": "Od 8 polja polovina je 8 : 2 = 4.",
+        "figure": "strip-8"
+      },
+      {
+        "lessons": [
+          4,
+          31
+        ],
+        "question": "Oboj jednu trećinu trake i napiši koliko je polja ostalo belo.",
+        "answer": "4 bela polja",
+        "why": "6 : 3 = 2 polja treba obojiti. Ostaju 4.",
+        "figure": "six"
+      },
+      {
+        "lessons": [
+          4,
+          29
+        ],
+        "question": "Podeli 25 jabuka na pet jednakih grupa. Koliko jabuka čini jednu petinu?",
+        "answer": "5 jabuka",
+        "why": "25 : 5 = 5. Svaka grupa je jedna petina."
+      },
+      {
+        "lessons": [
+          4,
+          33
+        ],
+        "question": "Kolika je jedna šestina od 42 klikera?",
+        "answer": "7 klikera",
+        "why": "42 : 6 = 7 jer je 6 · 7 = 42."
+      },
+      {
+        "lessons": [
+          4,
+          35
+        ],
+        "question": "U kutiji je 56 kreda. Jedna osmina je crvena. Koliko je crvenih kreda?",
+        "answer": "7 kreda",
+        "why": "56 : 8 = 7."
+      },
+      {
+        "lessons": [
+          4,
+          7
+        ],
+        "question": "Stefan ima 36 sličica. Četvrtinu je poklonio. Koliko mu ostaje?",
+        "answer": "27 sličica",
+        "why": "36 : 4 = 9 je poklonjeno. Ostaje 36 − 9 = 27."
+      },
+      {
+        "lessons": [
+          4,
+          2
+        ],
+        "question": "Jedna sedmina broja bombona u kesi iznosi 6. Koliko bombona ima u punoj kesi? Proveri.",
+        "answer": "42 bombone",
+        "why": "Sedam grupa po 6 daje 42. Provera je 42 : 7 = 6."
+      }
+    ]
+  },
+  {
+    "id": "2-geometrija",
+    "title": "Prave, duži, figure i simetrija",
+    "goal": "Geometrijski pribor, crtanje na mreži, podudarnost i osa simetrije.",
+    "area": "Geometrija",
+    "tasks": [
+      {
+        "lessons": [
+          13
+        ],
+        "question": "Uporedi duž i polupravu. Šta ima samo početnu tačku, a šta ima dva kraja?",
+        "answer": "Poluprava ima početak, duž dva kraja.",
+        "why": "Poluprava se nastavlja u jednom smeru. Duž je ograničena sa obe strane."
+      },
+      {
+        "lessons": [
+          13
+        ],
+        "question": "Nacrtaj pravu kroz A i B. Po čemu se razlikuje od duži AB?",
+        "answer": "Produži liniju sa obe strane.",
+        "why": "Prava nema krajeve, a duž se završava u A i B.",
+        "figure": "points"
+      },
+      {
+        "lessons": [
+          38
+        ],
+        "question": "Nacrtaj otvorenu izlomljenu liniju od tri dela. Zatvori je jednom duži. Koliko delova sada ima?",
+        "answer": "Četiri dela",
+        "why": "Spoji slobodne krajeve. Proveri da završna duž nije već nacrtana."
+      },
+      {
+        "lessons": [
+          39
+        ],
+        "question": "Nacrtaj trougao čija donja stranica ima 5 razmaka.",
+        "answer": "Trougao sa osnovicom od 5 razmaka.",
+        "why": "Treće teme izaberi van prave na kojoj je osnovica.",
+        "figure": "dotgrid"
+      },
+      {
+        "lessons": [
+          39
+        ],
+        "question": "Nacrtaj pravougaonik širine 5 i visine 3 polja.",
+        "answer": "Pravougaonik 5 sa 3 polja.",
+        "why": "Prebroj razmake između temena na dve susedne stranice.",
+        "figure": "grid"
+      },
+      {
+        "lessons": [
+          14
+        ],
+        "question": "Jedan pravougaonik ima stranice 3 cm i 5 cm, a drugi 5 cm i 3 cm. Da li su podudarni? Zašto?",
+        "answer": "Da.",
+        "why": "Okretanjem jednog pravougaonika i pomeranjem mogu se potpuno poklopiti."
+      },
+      {
+        "lessons": [
+          14
+        ],
+        "question": "Dopuni crtež kao u ogledalu sa desne strane debele linije.",
+        "answer": "Oboj prvo polje u prvom redu i drugo u trećem, brojeći od ose.",
+        "why": "Sa obe strane sačuvaj rastojanje od ose i isti red.",
+        "figure": "mirror1"
+      },
+      {
+        "lessons": [
+          14,
+          39
+        ],
+        "question": "Na posebnom listu nacrtaj kvadrat i obeleži sve ose simetrije. Koliko ih je?",
+        "answer": "Četiri ose",
+        "why": "Dve spajaju sredine naspramnih stranica, a dve su dijagonale."
+      }
+    ]
+  },
+  {
+    "id": "2-duzina",
+    "title": "Dužina i obim figura",
+    "goal": "Metar, decimetar, centimetar, izlomljena linija i obim.",
+    "area": "Merenje i mere",
+    "tasks": [
+      {
+        "lessons": [
+          40
+        ],
+        "question": "Izrazi jedan metar u decimetrima i u centimetrima.",
+        "answer": "10 dm i 100 cm",
+        "why": "U metru je deset delova od po 10 cm."
+      },
+      {
+        "lessons": [
+          5,
+          40
+        ],
+        "question": "Šta je duže, 4 dm ili 37 cm? Za koliko?",
+        "answer": "4 dm je duže za 3 cm.",
+        "why": "4 dm = 40 cm. Razlika je 40 − 37 = 3 cm."
+      },
+      {
+        "lessons": [
+          13,
+          40
+        ],
+        "question": "Nacrtaj duž od 7 cm. Obeleži tačku 2 cm od jednog kraja. Koliko je od drugog kraja?",
+        "answer": "5 cm",
+        "why": "7 − 2 = 5. Izmeri oba dela."
+      },
+      {
+        "lessons": [
+          38
+        ],
+        "question": "Na pravoj nadoveži duži od 3 cm, 2 cm i 4 cm. Izmeri ukupnu dužinu.",
+        "answer": "9 cm",
+        "why": "3 + 2 + 4 = 9. Kraj jedne duži je početak sledeće."
+      },
+      {
+        "lessons": [
+          5
+        ],
+        "question": "Odredi obim trougla čije su stranice 5 cm, 7 cm i 9 cm.",
+        "answer": "21 cm",
+        "why": "Saberi sve tri dužine. 5 + 7 + 9 = 21."
+      },
+      {
+        "lessons": [
+          5,
+          39
+        ],
+        "question": "Nacrtaj kvadrat stranice 4 polja. Koliko stranica malih polja ima njegov obim?",
+        "answer": "16 stranica polja",
+        "why": "4 + 4 + 4 + 4 = 16.",
+        "figure": "grid"
+      },
+      {
+        "lessons": [
+          5
+        ],
+        "question": "Za pravougaoni ram stranica 12 cm i 8 cm treba traka duž cele ivice. Kolika je potrebna dužina?",
+        "answer": "40 cm",
+        "why": "12 + 8 + 12 + 8 = 40."
+      },
+      {
+        "lessons": [
+          5,
+          40
+        ],
+        "question": "Jedan deo izlomljene linije ima 3 dm, drugi 16 cm. Koliko je ukupno centimetara duga linija?",
+        "answer": "46 cm",
+        "why": "Prvo pretvori 3 dm u 30 cm. Zatim 30 + 16 = 46."
+      }
+    ]
+  },
+  {
+    "id": "2-vreme-novac",
+    "title": "Vreme, kalendar i kupovina",
+    "goal": "Čitanje sata, trajanje, datumi, apoeni i kusur.",
+    "area": "Merenje i mere",
+    "tasks": [
+      {
+        "lessons": [
+          15
+        ],
+        "question": "Očitaj sat pre podne. Koliko je minuta prošlo od 8 h?",
+        "answer": "8 h 15 min. Prošlo je 15 minuta.",
+        "why": "Velika kazaljka je na 3, mala malo iza 8.",
+        "figure": "clock1"
+      },
+      {
+        "lessons": [
+          6,
+          15
+        ],
+        "question": "Koliko minuta ima od 10 h 40 min do 11 h 10 min?",
+        "answer": "30 minuta",
+        "why": "Do 11 h ima 20 minuta, a zatim još 10."
+      },
+      {
+        "lessons": [
+          15
+        ],
+        "question": "Trening počinje u 16 h 25 min i traje 45 minuta. Kada se završava?",
+        "answer": "U 17 h 10 min.",
+        "why": "Posle 35 minuta je 17 h. Dodaj preostalih 10 minuta."
+      },
+      {
+        "lessons": [
+          15
+        ],
+        "question": "Danas je 30. maj. Koji datum će biti za tri dana?",
+        "answer": "2. jun",
+        "why": "Slede 31. maj, 1. jun i 2. jun."
+      },
+      {
+        "lessons": [
+          16
+        ],
+        "question": "Napiši dva načina da dobiješ 60 dinara novčanicama od 10, 20 ili 50 dinara.",
+        "answer": "50 + 10 i 20 + 20 + 20",
+        "why": "Oba zbira su 60. Prihvati i druge različite raspodele."
+      },
+      {
+        "lessons": [
+          16
+        ],
+        "question": "Imaš 70 dinara. Da li je dovoljno za kesu od 24 i sok od 49 dinara? Objasni.",
+        "answer": "Nije. Nedostaju 3 dinara.",
+        "why": "24 + 49 = 73. To je za 3 više od 70."
+      },
+      {
+        "lessons": [
+          16,
+          7
+        ],
+        "question": "Kupuješ svesku za 46 i gumicu za 18 dinara. Plaćaš sa 100 dinara. Koliki je kusur?",
+        "answer": "36 dinara",
+        "why": "Cena je 46 + 18 = 64. Kusur je 100 − 64 = 36."
+      },
+      {
+        "lessons": [
+          6,
+          16
+        ],
+        "question": "Blagajna se zatvara u 18 h. Stižeš u 17 h 50 min sa 80 dinara. Karta košta 65 dinara. Koliko vremena imaš i koliki kusur dobijaš?",
+        "answer": "10 minuta i 15 dinara",
+        "why": "Do 18 h ostaje 10 minuta. Kusur je 80 − 65 = 15."
+      }
+    ]
+  },
+  {
+    "id": "2-podaci",
+    "title": "Tabele i dijagrami",
+    "goal": "Vrednost jednog znaka, čitanje podataka i crtanje stubova.",
+    "area": "Priče i podaci",
+    "tasks": [
+      {
+        "lessons": [
+          8
+        ],
+        "question": "Jedan kvadratić znači 4 pozajmljene knjige. Koliko ih je pozajmljeno svakog dana redom?",
+        "answer": "12, 8 i 16 knjiga",
+        "why": "U redovima su 3, 2 i 4 znaka. Pomnoži svaki broj sa 4.",
+        "figure": "books"
+      },
+      {
+        "lessons": [
+          8
+        ],
+        "question": "Prema dijagramu iz prvog zadatka, kog dana je pozajmljeno najmanje knjiga i koliko?",
+        "answer": "U utorak, 8 knjiga.",
+        "why": "Najkraći red ima dva znaka. 2 · 4 = 8."
+      },
+      {
+        "lessons": [
+          8
+        ],
+        "question": "Prema istom dijagramu, za koliko je knjiga sreda ispred ponedeljka?",
+        "answer": "Za 4 knjige.",
+        "why": "Razlika je jedan znak, odnosno 4 knjige."
+      },
+      {
+        "lessons": [
+          8,
+          43
+        ],
+        "question": "Nacrtaj red za četvrtak ako je pozajmljeno 20 knjiga, a jedan znak vredi 4 knjige.",
+        "answer": "5 kvadratića",
+        "why": "20 : 4 = 5."
+      },
+      {
+        "lessons": [
+          43
+        ],
+        "question": "Ana ima 6 poena, Bora 10, a Ceca 4. Napravi tabelu sa imenima i poenima.",
+        "answer": "Ana 6, Bora 10, Ceca 4",
+        "why": "Ispod svakog imena zapiši odgovarajući broj."
+      },
+      {
+        "lessons": [
+          43
+        ],
+        "question": "Prikaži Aninih 6, Borinih 10 i Cecina 4 poena stubovima. Jedno polje vredi 2 poena. Obeleži stubove.",
+        "answer": "Ana 3, Bora 5, Ceca 2 polja",
+        "why": "Sva tri stuba počinju od iste linije. Broj poena deli sa 2.",
+        "figure": "grid"
+      },
+      {
+        "lessons": [
+          43
+        ],
+        "question": "Koliko poena zajedno imaju Ana i Ceca? Uporedi sa Borinim brojem poena.",
+        "answer": "10 poena, isto kao Bora.",
+        "why": "6 + 4 = 10. Bora takođe ima 10."
+      },
+      {
+        "lessons": [
+          43
+        ],
+        "question": "Ceca sada dobija još 4 poena. Koliko polja treba da ima njen novi stub ako polje vredi 2 poena?",
+        "answer": "4 polja",
+        "why": "Ceca ima 4 + 4 = 8 poena. Za njih treba 8 : 2 = 4 polja."
+      }
+    ]
+  }
+]
