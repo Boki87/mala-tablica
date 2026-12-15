@@ -3549,7 +3549,7 @@
         "Obim trougla",
         "Računam meru i pronalazim nepoznatu stranicu.",
         "Saberi dužine sve tri stranice.",
-        "Obim trougla treba izračunati za stranice dužine 4 cm, 5 cm i 6 cm. Kako ćeš to uraditi?",
+        "Koliki je obim trougla ako su dužine stranica 4 cm, 5 cm i 6 cm?",
         "Saberi dužine sve tri stranice. 4 + 5 + 6 = 15 cm.",
         "Geometrija"
       ],
@@ -3557,7 +3557,7 @@
         "Обим троугла",
         "Рачунам меру и проналазим непознату страницу.",
         "Сабери дужине све три странице.",
-        "Обим троугла треба израчунати за странице дужине 4 cm, 5 cm и 6 cm. Како ћеш то урадити?",
+        "Колики је обим троугла ако су дужине страница 4 cm, 5 cm и 6 cm?",
         "Сабери дужине све три странице. 4 + 5 + 6 = 15 cm.",
         "Геометрија"
       ],
@@ -3579,7 +3579,7 @@
         "Obim kvadrata",
         "Računam meru i pronalazim nepoznatu stranicu.",
         "Pomnoži dužinu jedne stranice sa četiri.",
-        "Obim kvadrata treba izračunati za stranicu dužine 4 cm. Kako ćeš to uraditi?",
+        "Koliki je obim kvadrata ako je stranica duga 4 cm?",
         "Pomnoži dužinu jedne stranice sa četiri. 4 · 4 = 16 cm.",
         "Geometrija"
       ],
@@ -3587,7 +3587,7 @@
         "Обим квадрата",
         "Рачунам меру и проналазим непознату страницу.",
         "Помножи дужину једне странице са четири.",
-        "Обим квадрата треба израчунати за страницу дужине 4 cm. Како ћеш то урадити?",
+        "Колики је обим квадрата ако је страница дуга 4 cm?",
         "Помножи дужину једне странице са четири. 4 · 4 = 16 cm.",
         "Геометрија"
       ],
@@ -3609,7 +3609,7 @@
         "Obim pravougaonika",
         "Računam meru i pronalazim nepoznatu stranicu.",
         "Saberi dužine dve susedne stranice pa taj zbir udvostruči.",
-        "Obim pravougaonika treba izračunati za stranice dužine 4 cm i 6 cm. Kako ćeš to uraditi?",
+        "Koliki je obim pravougaonika ako su dužine dve susedne stranice 4 cm i 6 cm?",
         "Saberi dužine dve susedne stranice pa taj zbir udvostruči. 2 · (4 + 6) = 20 cm.",
         "Geometrija"
       ],
@@ -3617,7 +3617,7 @@
         "Обим правоугаоника",
         "Рачунам меру и проналазим непознату страницу.",
         "Сабери дужине две суседне странице па тај збир удвостручи.",
-        "Обим правоугаоника треба израчунати за странице дужине 4 cm и 6 cm. Како ћеш то урадити?",
+        "Колики је обим правоугаоника ако су дужине две суседне странице 4 cm и 6 cm?",
         "Сабери дужине две суседне странице па тај збир удвостручи. 2 · (4 + 6) = 20 cm.",
         "Геометрија"
       ],
@@ -4599,7 +4599,7 @@
         "Površina kvadrata",
         "Računam meru i pronalazim nepoznatu stranicu.",
         "Pomnoži dužine dve susedne stranice u istoj jedinici. Rezultat zapiši u kvadratnim jedinicama.",
-        "Površina kvadrata treba izračunati za stranicu dužine 4 cm. Kako ćeš to uraditi?",
+        "Kolika je površina kvadrata ako je stranica duga 4 cm?",
         "Pomnoži dužine dve susedne stranice u istoj jedinici. Rezultat zapiši u kvadratnim jedinicama. 4 · 4 = 16 cm².",
         "Merenje i mere"
       ],
@@ -4607,7 +4607,7 @@
         "Површина квадрата",
         "Рачунам меру и проналазим непознату страницу.",
         "Помножи дужине две суседне странице у истој јединици. Резултат запиши у квадратним јединицама.",
-        "Површина квадрата треба израчунати за страницу дужине 4 cm. Како ћеш то урадити?",
+        "Колика је површина квадрата ако је страница дуга 4 cm?",
         "Помножи дужине две суседне странице у истој јединици. Резултат запиши у квадратним јединицама. 4 · 4 = 16 cm².",
         "Мерење и мере"
       ],
@@ -4629,7 +4629,7 @@
         "Površina pravougaonika",
         "Računam meru i pronalazim nepoznatu stranicu.",
         "Pomnoži dužine dve susedne stranice u istoj jedinici. Rezultat zapiši u kvadratnim jedinicama.",
-        "Površina pravougaonika treba izračunati za stranice dužine 4 cm i 6 cm. Kako ćeš to uraditi?",
+        "Kolika je površina pravougaonika ako su dužine dve susedne stranice 4 cm i 6 cm?",
         "Pomnoži dužine dve susedne stranice u istoj jedinici. Rezultat zapiši u kvadratnim jedinicama. 4 · 6 = 24 cm².",
         "Merenje i mere"
       ],
@@ -4637,7 +4637,7 @@
         "Површина правоугаоника",
         "Рачунам меру и проналазим непознату страницу.",
         "Помножи дужине две суседне странице у истој јединици. Резултат запиши у квадратним јединицама.",
-        "Површина правоугаоника треба израчунати за странице дужине 4 cm и 6 cm. Како ћеш то урадити?",
+        "Колика је површина правоугаоника ако су дужине две суседне странице 4 cm и 6 cm?",
         "Помножи дужине две суседне странице у истој јединици. Резултат запиши у квадратним јединицама. 4 · 6 = 24 cm².",
         "Мерење и мере"
       ],
@@ -4869,7 +4869,7 @@
         "Površina kocke",
         "Računam koliko materijala pokriva celo telo.",
         "Pomnoži površinu jedne strane sa šest.",
-        "Površina kocke ivice 2 cm je nepoznata. Kako je nalaziš?",
+        "Kolika je površina kocke ako je ivica duga 2 cm?",
         "6 · 4 = 24 cm². Pomnoži površinu jedne strane sa šest.",
         "Merenje i mere"
       ],
@@ -4877,7 +4877,7 @@
         "Површина коцке",
         "Рачунам колико материјала покрива цело тело.",
         "Помножи површину једне стране са шест.",
-        "Површина коцке ивице 2 cm је непозната. Како је налазиш?",
+        "Колика је површина коцке ако је ивица дуга 2 cm?",
         "6 · 4 = 24 cm². Помножи површину једне стране са шест.",
         "Мерење и мере"
       ],
@@ -4899,7 +4899,7 @@
         "Zapremina kocke",
         "Računam koliko prostora telo zauzima.",
         "Pomnoži dužinu i širinu za broj jediničnih kockica u sloju. Zatim pomnoži visinom za sve slojeve.",
-        "Zapremina kocke ivice 2 cm je nepoznata. Kako je nalaziš?",
+        "Kolika je zapremina kocke ako je ivica duga 2 cm?",
         "4 · 2 = 8 cm³. Pomnoži dužinu i širinu za broj jediničnih kockica u sloju. Zatim pomnoži visinom za sve slojeve.",
         "Merenje i mere"
       ],
@@ -4907,7 +4907,7 @@
         "Запремина коцке",
         "Рачунам колико простора тело заузима.",
         "Помножи дужину и ширину за број јединичних коцкица у слоју. Затим помножи висином за све слојеве.",
-        "Запремина коцке ивице 2 cm је непозната. Како је налазиш?",
+        "Колика је запремина коцке ако је ивица дуга 2 cm?",
         "4 · 2 = 8 cm³. Помножи дужину и ширину за број јединичних коцкица у слоју. Затим помножи висином за све слојеве.",
         "Мерење и мере"
       ],
@@ -4929,7 +4929,7 @@
         "Površina kvadra",
         "Računam koliko materijala pokriva celo telo.",
         "Izračunaj površine tri različito postavljene strane, saberi ih i udvostruči zbir.",
-        "Površina kvadra ivica 2 cm, 3 cm i 4 cm je nepoznata. Kako je nalaziš?",
+        "Kolika je površina kvadra ako su njegove dimenzije 2 cm, 3 cm i 4 cm?",
         "2 · (6 + 8 + 12) = 52 cm². Izračunaj površine tri različito postavljene strane, saberi ih i udvostruči zbir.",
         "Merenje i mere"
       ],
@@ -4937,7 +4937,7 @@
         "Површина квадра",
         "Рачунам колико материјала покрива цело тело.",
         "Израчунај површине три различито постављене стране, сабери их и удвостручи збир.",
-        "Површина квадра ивица 2 cm, 3 cm и 4 cm је непозната. Како је налазиш?",
+        "Колика је површина квадра ако су његове димензије 2 cm, 3 cm и 4 cm?",
         "2 · (6 + 8 + 12) = 52 cm². Израчунај површине три различито постављене стране, сабери их и удвостручи збир.",
         "Мерење и мере"
       ],
@@ -4959,7 +4959,7 @@
         "Zapremina kvadra",
         "Računam koliko prostora telo zauzima.",
         "Pomnoži dužinu i širinu za broj jediničnih kockica u sloju. Zatim pomnoži visinom za sve slojeve.",
-        "Zapremina kvadra ivica 2 cm, 3 cm i 4 cm je nepoznata. Kako je nalaziš?",
+        "Kolika je zapremina kvadra ako su njegove dimenzije 2 cm, 3 cm i 4 cm?",
         "6 · 4 = 24 cm³. Pomnoži dužinu i širinu za broj jediničnih kockica u sloju. Zatim pomnoži visinom za sve slojeve.",
         "Merenje i mere"
       ],
@@ -4967,7 +4967,7 @@
         "Запремина квадра",
         "Рачунам колико простора тело заузима.",
         "Помножи дужину и ширину за број јединичних коцкица у слоју. Затим помножи висином за све слојеве.",
-        "Запремина квадра ивица 2 cm, 3 cm и 4 cm је непозната. Како је налазиш?",
+        "Колика је запремина квадра ако су његове димензије 2 cm, 3 cm и 4 cm?",
         "6 · 4 = 24 cm³. Помножи дужину и ширину за број јединичних коцкица у слоју. Затим помножи висином за све слојеве.",
         "Мерење и мере"
       ],
@@ -6420,14 +6420,14 @@
       "sha256": "719ed33aa18328d53dd6f415fd2b47c181cd87250df7d6e63ea92d23cd7e296b"
     },
     "latinica/3-razred/01-primeri.pdf": {
-      "bytes": 192160,
+      "bytes": 192079,
       "pages": 50,
-      "sha256": "d2518a59e5d23c5d418179fb7e5924782300a0593601ad224024336a2e93918d"
+      "sha256": "7139ca01baf042f893f568114e197d66d31cd824ef6e9d984630b5f1cebf6e95"
     },
     "cirilica/3-razred/01-primeri.pdf": {
-      "bytes": 213619,
+      "bytes": 213511,
       "pages": 50,
-      "sha256": "4977223e05db9e28d7d3511742640ac1e702fd6fbfde080561cef97d1f907e32"
+      "sha256": "e7305d0209a737e35230abc23d8b25ec939ab29485e14fffedc379e6ee057727"
     },
     "latinica/3-razred/02-radni-listovi.pdf": {
       "bytes": 205651,
@@ -6470,14 +6470,14 @@
       "sha256": "aa2562e9d60d0867d9d54cc767cdbc2d495e10f57fa282e08b4986e8ea8d7989"
     },
     "latinica/4-razred/01-primeri.pdf": {
-      "bytes": 176984,
+      "bytes": 176925,
       "pages": 45,
-      "sha256": "7da88e77a4734aa21f4f92fb812f7fae5544ddb983ccb5afd7af0d40824f026b"
+      "sha256": "2d10b06fbb0aa9a9abe97bda9ad33fbee00b10c6f7e207485227c9843b395c0f"
     },
     "cirilica/4-razred/01-primeri.pdf": {
-      "bytes": 196890,
+      "bytes": 196821,
       "pages": 45,
-      "sha256": "8e528457ae3c7075d06f8c33c38163942434695ca3ea16f4146bcd7534d6c6b5"
+      "sha256": "e3f7eee68d68da5c5f283556efd752dd488efe58683ea5fd10f58f3a05a2aa41"
     },
     "latinica/4-razred/02-radni-listovi.pdf": {
       "bytes": 182359,
@@ -12420,14 +12420,14 @@
       "sha256": "10e34c45165159232435d2dd63c61d387452ee69fa90cb73a6afba4f2996fc0c"
     },
     "latinica/3-razred/listovi/3-42-01-primeri.pdf": {
-      "bytes": 31936,
+      "bytes": 31907,
       "pages": 1,
-      "sha256": "45cc0e19ec7b830d5900695f0aad2c845f535905cbe9c974e3f1ac39c5ecb80d"
+      "sha256": "a4cdb5ef8650a547290c6b3d0df4e6cd4aed580badfe17f02101b67313e129c2"
     },
     "cirilica/3-razred/listovi/3-42-01-primeri.pdf": {
-      "bytes": 39774,
+      "bytes": 39742,
       "pages": 1,
-      "sha256": "c9d7b64e914b4356f112b4ae5c0de28675935aa4f0856be7f67856a32bb5901c"
+      "sha256": "0796a30efe27a76e9ca0d98476a68149f026197a258fbc4d44899dbb51c6303c"
     },
     "latinica/3-razred/listovi/3-42-02-radni-listovi.pdf": {
       "bytes": 31634,
@@ -12470,14 +12470,14 @@
       "sha256": "a1c996e8ef0be4c601483c53e36ad6071d204c2de56e0bf03f10ad3f91da2b4a"
     },
     "latinica/3-razred/listovi/3-43-01-primeri.pdf": {
-      "bytes": 31930,
+      "bytes": 31898,
       "pages": 1,
-      "sha256": "1935ad1b14180cab168d9cd4a4bc9e4100589c870ed3d867ff3938712471739d"
+      "sha256": "79760f0490571e423c947a4b171701eb28630934262a46ed0256f7da5d074b54"
     },
     "cirilica/3-razred/listovi/3-43-01-primeri.pdf": {
-      "bytes": 39774,
+      "bytes": 39722,
       "pages": 1,
-      "sha256": "4244d0483abfc9b690d536c3ca12007fff3fedf5c2deab494a1911331eae4dfa"
+      "sha256": "198d6ec86e4b63a71424010a95176de8081d21aab1a80dd9b1549c6001a4820e"
     },
     "latinica/3-razred/listovi/3-43-02-radni-listovi.pdf": {
       "bytes": 31593,
@@ -12520,14 +12520,14 @@
       "sha256": "95f0c0ac2317f62dd59d1e7c7c14c5b34f916c095ff54af368bc787130ee7667"
     },
     "latinica/3-razred/listovi/3-44-01-primeri.pdf": {
-      "bytes": 31976,
+      "bytes": 31956,
       "pages": 1,
-      "sha256": "dab9d7aeb9444bcda3fe9422ede01cd854fce2d6c46ea860dc943568ff3a09b7"
+      "sha256": "1259d0caf71509df525269dfdfcf9e1a593f85e843569ea14618e2143b966abb"
     },
     "cirilica/3-razred/listovi/3-44-01-primeri.pdf": {
-      "bytes": 39831,
+      "bytes": 39807,
       "pages": 1,
-      "sha256": "8eaca98e44a7488ffd94f9dc7e2c40623b4292b6fdd92eb3be0f919083903a21"
+      "sha256": "9b7092a176f8ea97362c39084ea6d24f5e65a900794164096e936621720cab66"
     },
     "latinica/3-razred/listovi/3-44-02-radni-listovi.pdf": {
       "bytes": 31650,
@@ -14170,14 +14170,14 @@
       "sha256": "815e3a69ec19b47fd8451a9adefe56da1ba6ce8b2026fc3556cf6d0c63cb5f0c"
     },
     "latinica/4-razred/listovi/4-27-01-primeri.pdf": {
-      "bytes": 32312,
+      "bytes": 32278,
       "pages": 1,
-      "sha256": "6a737b5a4d7fb4a1de417bfb1d603a2e09768e75bb3d2441a06217dd54be162c"
+      "sha256": "79e99aa853883e32d5af7306477458cf86bb1856e1d25876c9c8133ec1418879"
     },
     "cirilica/4-razred/listovi/4-27-01-primeri.pdf": {
-      "bytes": 40076,
+      "bytes": 40037,
       "pages": 1,
-      "sha256": "826d5e4d1f18895c3bdb0f7276b69e8f94196ff548d8fed0f392d66a6b695dc0"
+      "sha256": "0be3f5a41c0c00514b70cdbe87ac843a77ce99480a20aef96038aac5154ec868"
     },
     "latinica/4-razred/listovi/4-27-02-radni-listovi.pdf": {
       "bytes": 32034,
@@ -14220,14 +14220,14 @@
       "sha256": "1a1b5b4ce7b7d33fb685ef33e37f4283ca8bf3a7eb718837c4cdcfc2a7275c2e"
     },
     "latinica/4-razred/listovi/4-28-01-primeri.pdf": {
-      "bytes": 32326,
+      "bytes": 32303,
       "pages": 1,
-      "sha256": "452edae646c7b7525d0cead63cec0255827e72fced54eb94ba2e19ca31bb958b"
+      "sha256": "de3249989d4e6dcada995579893df03c4860919487a8b4644a82e043a1ae0f38"
     },
     "cirilica/4-razred/listovi/4-28-01-primeri.pdf": {
-      "bytes": 40097,
+      "bytes": 40084,
       "pages": 1,
-      "sha256": "955538f69f535afcf59509f66a2cd1c4b267ff766348f9b4e64938ed15f59da5"
+      "sha256": "9bdac442a548cc47030fe1dc024c0358983e33d62f29d4a1984f82ced66cdfe5"
     },
     "latinica/4-razred/listovi/4-28-02-radni-listovi.pdf": {
       "bytes": 32084,
@@ -14620,14 +14620,14 @@
       "sha256": "5e85dc57411a004c32aa6030869af462565ae359a0c6fef09442b36eaecfca7c"
     },
     "latinica/4-razred/listovi/4-36-01-primeri.pdf": {
-      "bytes": 32213,
+      "bytes": 32207,
       "pages": 1,
-      "sha256": "9686cb3d70fb5e26d09c049849e9e14cf1d5eb092b68f988273c28207205cd2e"
+      "sha256": "7da7698170ac96dd9cff79b04d9fbd394175e519a2d15521d493c2d320d31aca"
     },
     "cirilica/4-razred/listovi/4-36-01-primeri.pdf": {
-      "bytes": 39942,
+      "bytes": 39930,
       "pages": 1,
-      "sha256": "802fd80345a490ca43f1f9c988efafd491439140a0fc273127f4c3f4fb9fca98"
+      "sha256": "b0b3c0d8bd4740062a2df3753b5939a67c2766c3ce6649c478b5b7878ea6c68d"
     },
     "latinica/4-razred/listovi/4-36-02-radni-listovi.pdf": {
       "bytes": 32034,
@@ -14670,14 +14670,14 @@
       "sha256": "e90d940d95ff65a3859e3c437b91b4105d0e5ddc87fc3a3ee97871003f44e1f5"
     },
     "latinica/4-razred/listovi/4-37-01-primeri.pdf": {
-      "bytes": 32293,
+      "bytes": 32287,
       "pages": 1,
-      "sha256": "f55ce236be5f45051fa6457d9c5c615d8f23021ece18e3e71f00ffbc22db3f1a"
+      "sha256": "70c9ad1a686f2dc5cd4ae34d518a46f77418349bdf6bec9763278d03982e991b"
     },
     "cirilica/4-razred/listovi/4-37-01-primeri.pdf": {
-      "bytes": 40049,
+      "bytes": 40039,
       "pages": 1,
-      "sha256": "2537c6ad1df66f9d60d69d5db4498fe6b25a3de730f8b41575a1bb390b6b1295"
+      "sha256": "8ce023500fe9cabefb245473f3509c469ce09d3f36492adddcb2414ec6c02041"
     },
     "latinica/4-razred/listovi/4-37-02-radni-listovi.pdf": {
       "bytes": 32063,
@@ -14720,14 +14720,14 @@
       "sha256": "137506fcadd11b356e9254f8f8c47221a53dcfa2fd0a5d9750ee03e85d9dbe26"
     },
     "latinica/4-razred/listovi/4-38-01-primeri.pdf": {
-      "bytes": 32301,
+      "bytes": 32313,
       "pages": 1,
-      "sha256": "9b288109b3bec88452f6a35cdf273288f8a0dc02a3e2079c99a624dfd4cadd47"
+      "sha256": "263f47d52a968fbc524e0b4d9507de5b3299a8917e1443baf219b21d563e82fc"
     },
     "cirilica/4-razred/listovi/4-38-01-primeri.pdf": {
-      "bytes": 40066,
+      "bytes": 40067,
       "pages": 1,
-      "sha256": "b4f131d06cee8f33f7456228ce31c52c9a6f320b6e438cbae870545a70a568ee"
+      "sha256": "bcd5aa6272ca680d9542b07721dada0965bc0be198b87903fe87a6b2b1d18113"
     },
     "latinica/4-razred/listovi/4-38-02-radni-listovi.pdf": {
       "bytes": 32106,
@@ -14770,14 +14770,14 @@
       "sha256": "ac5b4835e72d983f84d75c97e475efa17892570e9958e6f9d8346d4c6f5b2844"
     },
     "latinica/4-razred/listovi/4-39-01-primeri.pdf": {
-      "bytes": 32321,
+      "bytes": 32319,
       "pages": 1,
-      "sha256": "896bd3e633c3f1683eee288a27413136541019aa46e581f8f72f04d221bb578f"
+      "sha256": "287d69b2fe5960ac79f62b98ec742f42bd9fc6d83fd0e2e52e9ee0266e97de23"
     },
     "cirilica/4-razred/listovi/4-39-01-primeri.pdf": {
-      "bytes": 40066,
+      "bytes": 40070,
       "pages": 1,
-      "sha256": "c10f732e6abe4335cd7fa1d0b4befe8af7095eeae5b3757953f2cc73287d5b17"
+      "sha256": "e9276fea3cfc5db0f00601910496005612528f2791abc15337a10447a5da4274"
     },
     "latinica/4-razred/listovi/4-39-02-radni-listovi.pdf": {
       "bytes": 32114,
@@ -16020,9 +16020,9 @@
       "sha256": "dd3f952e39a328b569ab825e118030a596c2dead0ab8118c786b102571a3776a"
     },
     "knjizice-i-kontrolne.zip": {
-      "bytes": 12068040,
+      "bytes": 12064705,
       "pages": 2108,
-      "sha256": "debc12fba4c2a8d5524604e3db6140859631e9f9bdb4810da80c62ccf54f62dc"
+      "sha256": "c4fe19071a4595127cf39f36ce9235cad956c6319d1973b1b5ec05709f3d3500"
     }
   },
   "documents": {

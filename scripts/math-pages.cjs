@@ -10,7 +10,7 @@ const labels = ['Rešeni primeri','Radni listovi','Rešenja radnih listova','Pri
 const filePath = '/printables/matematika/';
 function size(path) {
   const {pages,bytes} = files[path];
-  const unit = pages%10===1 && pages%100!==11 || pages%10>4 || pages%10===0 || (pages%100>=11 && pages%100<=14) ? 'strana' : 'strane';
+  const unit = [2,3,4].includes(pages%10) && ![12,13,14].includes(pages%100) ? 'strane' : 'strana';
   return `${pages} ${unit} · ${bytes<1e6 ? Math.ceil(bytes/1000)+' KB' : (bytes/1e6).toFixed(1).replace('.',',')+' MB'}`;
 }
 function pdf(key, label, type, style='') {

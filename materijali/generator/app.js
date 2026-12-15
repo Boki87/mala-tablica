@@ -364,7 +364,7 @@
     catch(error) { console.error(error); notice('Dokument nije napravljen. Proveri da li su sve datoteke učitane.') }
   };
   window.addEventListener('beforeprint',()=>{
-    if(!$('paper').childElementCount) Sheet.render(state,view,group,true);
+    if(!choosing&&!$('paper').childElementCount) Sheet.render(state,view,group,true);
   });
   window.addEventListener('afterprint',()=>$('paper').replaceChildren());
   $('share').onclick=()=>{

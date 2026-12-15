@@ -2,9 +2,11 @@
 
 Samostalna aplikacija na srpskom (latinica ili ćirilica) za vežbanje tablice množenja i deljenja: usmeno sa roditeljem ili samostalno u dečjem režimu.
 
+Biblioteka za 1–4. razred sadrži 172 lekcije i 45 oblasti. Svaka ima gotove vežbe na latinici i ćirilici. Generator pravi zadatke, postupke i ključ za do četiri grupe. Učenicima prosledite samo PDF sa zadacima. Veza do generatora sadrži i pristup rešenjima.
+
 ## Pokretanje
 
-Za svih sedam stranica pokrenite `npm run build` i `npm run preview`. [Izrada materijala, održavanje stranica i provera pre objave](docs/resources.md).
+Za svih 57 stranica pokrenite `npm run build` i `npm run preview`. [Izrada materijala, održavanje stranica i provera pre objave](docs/resources.md).
 
 Otvorite `index.html` u pregledaču dvoklikom za osnovno vežbanje. Nalog i backend nisu potrebni. Za instalaciju na telefonu i rad bez interneta preko veb-adrese, posluživanje mora biti preko HTTPS-a. Prenosite ceo folder da biste sačuvali podršku za instalaciju.
 
@@ -140,6 +142,7 @@ Statistika je podrazumevano isključena. U podnožju roditelj može dati ili pov
 
 Uz saglasnost se beleže sledeći događaji.
 
+- `generator_opened` za ulazak u generator, `exercise_generated` za izričito pravljenje vežbe ili nove varijante, `exercise_pdf_exported` za pravljenje PDF-a i `exercise_print_clicked` za otvaranje dijaloga za štampanje. Dostupni su razred, oznake javne oblasti i lekcije, broj grupa, pismo i vrsta dokumenta kada su primenljivi. Oznaka deljene vežbe i upit za pretragu ostaju u pregledaču.
 - `educational_page_viewed` za otvaranje stranice sa materijalima. Za ukupan broj poseta koristite postojeći `$pageview`, bez sabiranja sa ovim događajem.
 - `printable_previewed` za otvaranje uvećanog prikaza i `printable_download_clicked` za klik na preuzimanje. Klik ne potvrđuje preuzimanje ili štampanje.
 - `practice_cta_clicked` za izbor predloga vežbe. Početak potvrdite događajem `practice_started`. Polja za ove događaje obuhvataju izvor, pismo i po potrebi javni materijal, kategoriju, broj zadataka, operaciju, vrstu dokumenta ili položaj veze.

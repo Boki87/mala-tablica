@@ -21,7 +21,10 @@ Sve stranice su statičke. Vercel poslužuje datoteke iz `dist/` u korenu domena
 | `/` | Postojeća vežba, meni, veze u podnožju i privremeni predlog vežbe |
 | `/tablica-mnozenja` | Mreža svih proizvoda, obrasci, veze za vežbanje jednim brojem |
 | `/tablica-deljenja` | Deset tabela, deljenje bez ostatka i provera množenjem |
-| `/materijali-za-stampanje` | Pregled 32 materijala po grupama, direktna preuzimanja |
+| `/materijali-za-stampanje` | Pretraga, razredi, knjižice, komplet za štampu i 32 ranija materijala |
+| `/matematika/3-razred` | Primer stranice razreda. Oznaka `#3-35` otvara lekciju. |
+| `/matematika/3-razred/nejednacine` | Primer oblasti sa pripremnom kontrolnom i ključem |
+| `/generator-vezbi` | Izbor gradiva, priprema grupa, štampa i deljenje |
 | `/tablica-mnozenja-za-stampanje` | Dve popunjene tablice i prazna mreža, uputstvo za štampu |
 | `/zadaci-za-mnozenje` | Radni listovi po činiocu i sa više tablica |
 | `/zadaci-za-deljenje` | Listovi po deliocu, sa više delilaca i sa obe operacije |
@@ -33,7 +36,21 @@ Sve stranice su statičke. Vercel poslužuje datoteke iz `dist/` u korenu domena
 - Veze poput `/?vezba=mnozenje&broj=7` ili `/?vezba=deljenje&minuta=5` otvaraju predlog koji korisnik potvrđuje. Dozvoljene vrednosti su `mnozenje`, `deljenje`, `mesano`, opcioni broj 1–10 za jednu operaciju i opcionih pet minuta. Jedan činilac je fiksan u oba redosleda, a kod deljenja fiksan je delilac. Vežba zadržava svoj algoritam ponavljanja i ne prati tačan redosled zadataka sa papira. Redovni izbor tablica i trajanje ostaju sačuvani.
 - Samo aplikacija za vežbanje ulazi u keš za rad bez mreže. Za pristup novim materijalima potrebna je veza. Sačuvani PDF dokumenti mogu se koristiti bez mreže.
 
-## Ponovna izrada materijala
+## Matematika za 1–4. razred
+
+Za uobičajeno pokretanje sajta dovoljni su Node i datoteke iz repozitorijuma. [Plan i spisak lekcija](../materijali/plan-objave.md) i [uputstvo za pripremu knjižica](../materijali/pregled-knjizica.md) opisuju lokalnu izradu. Posle izmene zbirke pokrenite redom sve komande iz uputstva. Zatim u tom istom Python okruženju pokrenite sledeće komande.
+
+```sh
+npm run prepare:school
+npm run vercel-build
+npm run preview
+```
+
+Uz pokrenut server i instaliran Python Playwright i Chromium, u drugom terminalu pokrenite `python3 -B materijali/provera_sajta.py`. Pregledajte izmene u `materijali/izdanje.json` i `printables/matematika/` i uključite ih u Git uz izvorne datoteke. `output/` sadrži zasebno lokalno izdanje. Posle izmene samo generatora ili pretrage osvežite lokalno izdanje komandom `python3 -B materijali/katalog.py --html`.
+
+`scripts/school.cjs` proverava zbirku i priprema adrese i datoteke za objavu. `scripts/math-pages.cjs` i `scripts/topics.cjs` daju prikaz i savete. `materijali/search.js` sadrži zajedničku obradu pojmova. Veza ka generatoru prima `lekcija`, `oblast` i `pismo`. Ako je prisutna oznaka vežbe posle znaka #, ona ima prednost. Sačuvajte kompatibilnost ranijih oznaka pri promeni zadataka.
+
+## Ponovna izrada tablica množenja i deljenja
 
 Fajlovi u `printables/` ulaze u Git uz kod. Vercel ih samo kopira. Python, fontovi, Poppler i pregledač nisu potrebni za objavu. Za lokalnu izradu koristite Python 3.12, Poppler sa komandom `pdftoppm` i statičke fontove Noto Sans Regular i Bold (korišćena verzija 2.015, The Noto Project Authors, SIL OFL 1.1). U PDF se ugrađuju podskupovi znakova. `NOTO_DIR` je direktorijum sa datotekama `NotoSans-Regular.ttf` i `NotoSans-Bold.ttf`.
 
@@ -60,4 +77,4 @@ npm run vercel-build
 - [ ] Posle odobrene objave proverite svaki URL iz mape sajta, HTTPS, www, preusmerenje za `.html` i završnu kosu crtu. Proverite da nepostojeća stranica i PDF vraćaju 404. Otvorite PDF i proverite zaglavlje `application/pdf`, oba pisma, QR kod na odštampanom primerku, prelazak u vežbu i ažuriranje instalirane aplikacije.
 - [ ] Prijavite se u [Google Search Console](https://search.google.com/search-console). Dodajte svojstvo tipa Domain za `tablica.rs`. Kopirajte dobijeni DNS TXT zapis u vrh zone kod provajdera koji upravlja autoritativnim DNS zapisima. Sačuvajte postojeće zapise i novi TXT zadržite i nakon verifikacije. Po osvežavanju DNS-a kliknite Verify. Potreban je pristup Google nalogu i DNS zoni. [Uputstvo za verifikaciju](https://support.google.com/webmasters/answer/9008080).
 - [ ] Za alternativnu verifikaciju svojstva tipa URL prefix preko HTML oznake postavite samo vrednost atributa `content` kao `GOOGLE_SITE_VERIFICATION` u Vercel-u i ponovite izradu. Ovo nije potrebno za Domain verifikaciju.
-- [ ] U Sitemaps pošaljite [https://tablica.rs/sitemap.xml](https://tablica.rs/sitemap.xml). U URL Inspection proverite početnu stranu i svih šest stranica. Po potrebi zatražite indeksiranje najvažnijih stranica. Pratite Pages i Performance, posebno upite, prikaze i klikove. Objavljivanje mape ili strukturiranih podataka ne garantuje indeksiranje ili poseban prikaz u pretrazi.
+- [ ] U Sitemaps pošaljite [https://tablica.rs/sitemap.xml](https://tablica.rs/sitemap.xml). U URL Inspection proverite početnu stranu, biblioteku, po jednu oblast za svaki razred i generator. Po potrebi zatražite indeksiranje najvažnijih stranica. Pratite Pages i Performance, posebno upite, prikaze i klikove. Objavljivanje mape ili strukturiranih podataka ne garantuje indeksiranje ili poseban prikaz u pretrazi.

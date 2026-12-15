@@ -744,7 +744,7 @@ def shape(g,kind,area=False):
     answer=('4 · 4 = 16 cm²' if square else '4 · 6 = 24 cm²') if area else '4 + 5 + 6 = 15 cm' if triangle else '4 · 4 = 16 cm' if square else '2 · (4 + 6) = 20 cm'
     unit(g,title,M if area else G,'formula obrazac računanje '+kind,
          'Računam meru i pronalazim nepoznatu stranicu.',rule,
-         f'{title} treba izračunati za {"stranicu" if square else "stranice"} dužine {side}. Kako ćeš to uraditi?',
+         f'{"Kolika je površina" if area else "Koliki je obim"} {kind} '+(f'ako je stranica duga {side}?' if square else f'ako su dužine {"stranica" if triangle else "dve susedne stranice"} {side}?'),
          rule+' '+answer+'.',
          'Nacrtajte skicu i obeležite poznate mere. Na kraju proverite jedinicu u odgovoru.',
          'Za izračunatu meru cele figure dajte 1 bod. Za završni račun sa odgovarajućom jedinicom još 1.',make)
@@ -870,7 +870,7 @@ def solid(cube,surface):
     rule=('Pomnoži površinu jedne strane sa šest.' if cube else 'Izračunaj površine tri različito postavljene strane, saberi ih i udvostruči zbir.') if surface else 'Pomnoži dužinu i širinu za broj jediničnih kockica u sloju. Zatim pomnoži visinom za sve slojeve.'
     unit(4,what+' '+noun,M,'ivica strane tela formula '+('kubne jedinice' if not surface else 'omotač kvadratne jedinice'),
         'Računam koliko materijala pokriva celo telo.' if surface else 'Računam koliko prostora telo zauzima.',
-        rule,f'{what} {noun} '+('ivice 2 cm' if cube else 'ivica 2 cm, 3 cm i 4 cm')+' je nepoznata. Kako je nalaziš?',
+        rule,f'Kolika je {what.lower()} {noun} '+('ako je ivica duga 2 cm?' if cube else 'ako su njegove dimenzije 2 cm, 3 cm i 4 cm?'),
         (('6 · 4 = 24 cm².' if cube else '2 · (6 + 8 + 12) = 52 cm².') if surface else ('4 · 2 = 8 cm³.' if cube else '6 · 4 = 24 cm³.'))+' '+rule,
         'Uzmite kutiju i pokažite koje površine ili slojeve dete računa.',
         'Za tačan račun za jednu kutiju dajte 1 bod, za obe kutije još 1.',make)
