@@ -4,13 +4,20 @@
   "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
   "buildCommand": "npm run vercel-build",
   "outputDirectory": "dist",
-  "cleanUrls": false,
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
         { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
+      "source": "/printables/(.*).pdf",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" }
       ]
     },
     {

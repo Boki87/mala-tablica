@@ -6,3 +6,5 @@
 *.webmanifest text eol=lf
 *.md text eol=lf
 *.png binary
+*.pdf binary
+*.webp binary

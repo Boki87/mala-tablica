@@ -4,6 +4,8 @@ Samostalna aplikacija na srpskom (latinica ili ćirilica) za vežbanje tablice m
 
 ## Pokretanje
 
+Za svih sedam stranica pokrenite `npm run build` i `npm run preview`. [Izrada materijala, održavanje stranica i provera pre objave](docs/resources.md).
+
 Otvorite `index.html` u pregledaču dvoklikom za osnovno vežbanje. Nalog i backend nisu potrebni. Za instalaciju na telefonu i rad bez interneta preko veb-adrese, posluživanje mora biti preko HTTPS-a. Prenosite ceo folder da biste sačuvali podršku za instalaciju.
 
 ## GitHub i Vercel
@@ -32,21 +34,21 @@ U Vercel-u izaberite **Add New → Project**, uvezite taj GitHub repozitorijum i
 
 Ove vrednosti su već u `vercel.json` i `package.json`; nisu potrebna ručna prepisivanja ili dodatni paketi. Kliknite **Deploy**. Vercel će pokrenuti testove, pripremiti statičke datoteke i dodeliti HTTPS adresu. Za naredne izmene pošaljite commit na `main`; povezan Vercel projekat automatski pravi novu produkcionu verziju. Prilagođeni domen dodajete u **Settings → Domains**, uz DNS zapise koje Vercel prikaže. [Vercel podešavanja](https://vercel.com/docs/project-configuration/vercel-json), [GitHub integracija](https://vercel.com/docs/git/vercel-for-github).
 
-`npm run build` pravi `dist/` samo od aplikacije, manifesta, service worker-a i ikonica. Testovi, README, Git podaci i lokalne kopije rezultata ne ulaze u objavljeni folder. Verzija offline keša automatski se izvodi iz sadržaja aplikacije, pa na Vercel-u nije potrebno ručno menjati `CACHE_NAME`. Ažuriranje i dalje čeka zatvaranje stare verzije aplikacije; rezultati i PIN se ne brišu.
+`npm run build` pravi `dist/` od aplikacije, stranica za učenje i štampanje, PDF dokumenata, slika pregleda, ikonica, manifesta, service worker-a i datoteka za pretraživače. Testovi, README, Git podaci i lokalne kopije rezultata ne ulaze u objavljeni folder. Verzija offline keša automatski se izvodi iz sadržaja aplikacije, pa na Vercel-u nije potrebno ručno menjati `CACHE_NAME`. Ažuriranje i dalje čeka zatvaranje stare verzije aplikacije; rezultati i PIN se ne brišu.
 
 Za lokalnu proveru istog paketa koji ide na Vercel koristite Node.js 26 i npm:
 
 ```bash
 npm ci --ignore-scripts --no-audit --no-fund
 npm run vercel-build
-python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+npm run preview
 ```
 
 Otvorite `http://127.0.0.1:8080/`. Folderi `dist/`, `node_modules/`, `.vercel/`, lokalni `.env` fajlovi i izvezene kopije rezultata nisu deo Git repozitorijuma.
 
 ## Instalacija na telefonu (PWA)
 
-Postavite sadržaj ovog foldera na statički hosting sa važećim HTTPS sertifikatom. Može biti na korenu domena ili u potfolderu: manifest, putanje i opseg keša su relativni. Nije potreban serverski program ili baza. Objavite `index.html`, `pwa.js`, `sw.js`, `manifest.webmanifest` i ceo folder `icons/`; testove ne morate da objavljujete. Za `sw.js` i HTML preporučuje se `Cache-Control: no-cache`; za manifest tip `application/manifest+json`. Ne preusmeravajte nepostojeće datoteke na HTML.
+Objavite sadržaj `dist/` u korenu domena sa važećim HTTPS sertifikatom i podrškom za adrese bez nastavka `.html`. Nije potrebna baza ili serverski program. Za `sw.js` i HTML preporučuje se `Cache-Control: no-cache`; za manifest tip `application/manifest+json`. Ne preusmeravajte nepostojeće datoteke na HTML.
 
 - **Android:** otvorite HTTPS adresu u Chrome-u, dodirnite „Instaliraj aplikaciju”, pa „Instaliraj” ako pregledač ponudi dugme. Možete i kroz meni ⋮ → „Instaliraj aplikaciju” / „Dodaj na početni ekran”.
 - **iPhone / iPad:** otvorite HTTPS adresu u Safari-ju → „Podeli” → „Dodaj na početni ekran”. Ako se prikaže „Otvori kao veb-aplikaciju”, uključite je.
@@ -114,7 +116,7 @@ Rezultati, izbor tablica, podsetnici i aktivna dečja sesija pamte se zajedno u 
 
 Kod direktno otvorenih HTML datoteka ponašanje skladištenja zavisi od pregledača. Koristite isti pregledač i istu putanju. Pre prenosa ili preimenovanja aplikacije kliknite „Sačuvaj kopiju rezultata”, pa na novom mestu „Učitaj kopiju”. Učitavanje proverava format i traži potvrdu pre zamene podataka. Ako čuvanje nije dostupno, aplikacija prikazuje obaveštenje i nastavlja da radi u memoriji.
 
-Ako je potrebno posluživanje na lokalnoj adresi, iz ovog foldera pokrenite `python3 -m http.server 8080 --bind 127.0.0.1` i otvorite `http://127.0.0.1:8080`. Podaci sa te adrese odvojeni su od podataka direktno otvorene datoteke; prenesite ih kopijom.
+Za lokalni pregled pokrenite `npm run build` i `npm run preview`, pa otvorite `http://127.0.0.1:8080`. Podaci sa te adrese odvojeni su od podataka direktno otvorene datoteke; prenesite ih kopijom.
 
 ## Provera
 
@@ -130,16 +132,20 @@ U Vercel-u otvorite **Settings → Environment Variables** i dodajte za **Produc
 - `POSTHOG_PROJECT_TOKEN`: javni Project token iz PostHog podešavanja projekta (počinje sa `phc_`, nikada lični API ključ).
 - `POSTHOG_HOST`: ingestion host iz podešavanja projekta. Za ovaj projekat: `https://eu.i.posthog.com`.
 
-Posle promene promenljivih uradite novi deployment. Lokalni `.env.local` već sadrži konfiguraciju i ne ulazi u Git. `npm run build` ubacuje samo ove javne vrednosti u `dist/analytics-config.js`; ostale promenljive i env datoteke ne ulaze u objavu. Bez konfiguracije build radi normalno, a analitika je isključena. Samostalni HTML i server koji poslužuje izvorne datoteke takođe nemaju uključenu analitiku.
+Posle promene promenljivih uradite novi deployment. Opcioni lokalni `.env.local` ne ulazi u Git. `npm run build` ubacuje samo ove javne vrednosti u `dist/analytics-config.js`; ostale promenljive i env datoteke ne ulaze u objavu. Bez konfiguracije build radi normalno, a analitika je isključena. Samostalni HTML i server koji poslužuje izvorne datoteke takođe nemaju uključenu analitiku.
 
 Analitika radi samo na `https://tablica.rs` i `https://www.tablica.rs`. Vercel preview adrese i lokalni serveri ne ulaze u statistiku. Za izričito lokalno testiranje postavite `POSTHOG_DEBUG=true` u `.env.local`, napravite build i poslužite `dist/` preko localhost-a. Takvi događaji imaju `is_test=true`; isključite ih filterom u izveštajima. Ne postavljajte debug promenljivu u Vercel-u.
 
-Beleže se:
+Statistika je podrazumevano isključena. U podnožju roditelj može dati ili povući dozvolu. Ako postoji PIN, dozvola se daje u otključanoj aplikaciji. Izbor se čuva kao `mala-tablica.statistics.v1`. Bez saglasnosti se SDK ne učitava. Pre i posle ove promene razlikuje se obuhvat poseta, što treba uzeti u obzir prilikom poređenja.
+
+Uz saglasnost se beleže sledeći događaji.
+
+- `educational_page_viewed` za otvaranje stranice sa materijalima. Za ukupan broj poseta koristite postojeći `$pageview`, bez sabiranja sa ovim događajem.
+- `printable_previewed` za otvaranje uvećanog prikaza i `printable_download_clicked` za klik na preuzimanje. Klik ne potvrđuje preuzimanje ili štampanje.
+- `practice_cta_clicked` za izbor predloga vežbe. Početak potvrdite događajem `practice_started`. Polja za ove događaje obuhvataju izvor, pismo i po potrebi javni materijal, kategoriju, broj zadataka, operaciju, vrstu dokumenta ili položaj veze.
 
 - `$pageview` / `$pageleave`: posete i trajanje posete; nasumičan ID pregledača služi za procenu broja jedinstvenih posetilaca i ponovnih dolazaka.
 - Ograničeni `$autocapture`: klikovi na navigaciju i početak vežbe, bez sadržaja elemenata i bez unosa iz forme.
 - `practice_started` / `practice_finished`: režim, operacija, izabrano trajanje, da li je vežba ciljana i da li je završena istekom vremena ili ručno. Osvežavanje obnavlja vežbu bez ponovnog događaja početka.
 
 Ne šalju se zadaci, odgovori, tačnost, istorija grešaka, rezervne kopije ni PIN. Nema identifikacije naloga, snimanja sesija, sadržaja formi, konzolnih logova ili praćenja grešaka. Nasumičan ID čuva se u lokalnom skladištu pregledača, bez PostHog kolačića. Broj jedinstvenih posetilaca predstavlja pregledače, ne nužno pojedinačne osobe: deljeni uređaj može koristiti više ljudi. Poštuju se Do Not Track i Global Privacy Control. Blokirana analitika i rad bez interneta ne prekidaju vežbu; offline korišćenje se ne meri pouzdano.
-
-PostHog ne uvodi baner za saglasnost ovim povezivanjem. Način pribavljanja saglasnosti možete podesiti naknadno; implementacija trenutno prati podešavanja privatnosti pregledača. Obrnuti proksi može se dodati ako želite da ublažite blokiranje analitike. [Dokumentacija instalacije](https://posthog.com/docs/web-analytics/installation/html-snippet).

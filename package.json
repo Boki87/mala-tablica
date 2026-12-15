@@ -6,7 +6,10 @@
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "build": "node scripts/build.cjs",
-    "vercel-build": "npm test && npm run build"
+    "vercel-build": "npm test && npm run build",
+    "generate:printables": "node scripts/printables.cjs",
+    "check:printables": "node scripts/printables.cjs --check",
+    "preview": "node scripts/preview.cjs"
   },
   "engines": {
     "node": "26.x"

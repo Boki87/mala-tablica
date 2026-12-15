@@ -7,18 +7,23 @@ const vm = require('node:vm');
 const source = readFileSync(path.join(__dirname, '..', 'analytics.js'), 'utf8');
 const config = { token: 'phc_test_project', host: 'https://eu.i.posthog.com' };
 
-function browser({ hostname = 'tablica.rs', protocol = 'https:', settings = config, navigator = {}, posthog } = {}) {
+function browser({ hostname = 'tablica.rs', protocol = 'https:', settings = config, navigator = {}, consent = true, posthog } = {}) {
   const inserted = [];
   const notice = { hidden: true };
   const window = { TablicaAnalyticsConfig: settings, posthog };
+  const controls = { 'analytics-notice': notice, 'allow-stats': {}, 'deny-stats': {}, 'stats-state': {} };
+  const localStorage = {
+    getItem: key => key === 'mala-tablica.statistics.v1' && consent ? 'yes' : null,
+    setItem: () => { consent = true; }, removeItem: () => { consent = false; }
+  };
   const document = {
-    getElementById: () => notice,
+    getElementById: id => controls[id],
     createElement: () => ({}),
     getElementsByTagName: () => [{ parentNode: { insertBefore: element => inserted.push(element) } }]
   };
-  const context = vm.createContext({ window, document, navigator, location: { hostname, protocol }, URL });
+  const context = vm.createContext({ window, document, localStorage, navigator, location: { hostname, protocol }, URL });
   vm.runInContext(source, context);
-  return { window, inserted, notice, context, options: window.posthog?._i?.[0]?.[1] };
+  return { window, inserted, notice, controls, context, options: window.posthog?._i?.[0]?.[1] };
 }
 
 test('PostHog starts once on production with private inputs and recordings excluded', () => {
@@ -77,7 +82,7 @@ test('outgoing events remove DOM payloads and URL queries; unrelated automatic e
     $current_url: 'https://tablica.rs/?answer=56#pin=1234',
     $referrer: 'https://example.com/path?private=value',
     $elements: [{ text: '56' }], $elements_chain: 'secret', $set: { email: 'private' },
-    $set_once: { name: 'private' }, $ip: '127.0.0.1'
+    $set_once: { name: 'private' }, gclid: 'private', $initial_fbclid: 'private', $ip: '127.0.0.1'
   } });
   assert.deepEqual(JSON.parse(JSON.stringify(event.properties)), {
     $current_url: 'https://tablica.rs/', $referrer: 'https://example.com/path', app: 'mala-tablica', is_test: false
@@ -89,4 +94,24 @@ test('a blocked or failed SDK never throws into practice code', () => {
   assert.doesNotThrow(() => app.window.TablicaAnalytics.capture('practice_started', { learner_mode: 'child' }));
   const failed = browser({ posthog: { __loaded: true, init() { throw new Error('unavailable storage'); } } });
   assert.doesNotThrow(() => failed.window.TablicaAnalytics.capture('practice_started', {}));
+});
+
+test('analytics waits for consent and stops on withdrawal', () => {
+  const app = browser({ consent: false });
+  assert.equal(app.inserted.length, 0);
+  app.controls['allow-stats'].onclick();
+  assert.equal(app.inserted.length, 1);
+  const options = app.window.posthog._i[0][1];
+  assert.ok(options.before_send({ event: 'practice_started' }));
+  app.controls['deny-stats'].onclick();
+  assert.equal(options.before_send({ event: 'practice_started' }), null);
+});
+
+test('download intent allows only fixed metadata, never arbitrary fields or names', () => {
+  const { window } = browser();
+  const safe = { resource_id: 'deljenje-brojem-7-zadaci', question_count: 20, script: 'cyrl', file_type: 'key', source_page: 'library' };
+  window.TablicaAnalytics.capture('printable_download_clicked', { ...safe, name: 'private', answer: '7' });
+  assert.deepEqual(JSON.parse(JSON.stringify(window.posthog[0][2])), safe);
+  window.TablicaAnalytics.capture('printable_previewed', { resource_id: 'private', category: 'private', script: 'private' });
+  assert.deepEqual(Object.keys(window.posthog[1][2]), []);
 });

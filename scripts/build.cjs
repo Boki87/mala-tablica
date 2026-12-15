@@ -7,9 +7,18 @@ const root = path.join(__dirname, '..');
 const output = path.join(root, 'dist');
 const files = [
   'index.html', 'pwa.js', 'analytics.js', 'analytics-config.js', 'manifest.webmanifest', 'sw.js',
-  'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/share.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/maskable-512.png', 'icons/apple-touch-icon.png'
 ];
+const { items, scripts, filename } = require('./printables.cjs');
+files.push('learn.css', 'learn.js');
+for (const item of items) {
+  for (const script of Object.keys(scripts)) {
+    const base = 'printables/' + filename(item, script);
+    files.push(base + '.pdf', base + '.webp');
+    if (item.count) files.push('printables/' + filename(item, script, true) + '.pdf');
+  }
+}
 const contents = new Map(files.map(file => [file, readFileSync(path.join(root, file))]));
 const envFile = path.join(root, '.env.local');
 const env = { ...(existsSync(envFile) ? parseEnv(readFileSync(envFile, 'utf8')) : {}), ...process.env };
@@ -24,6 +33,7 @@ if (token && host) {
   console.warn('PostHog is disabled: configure POSTHOG_PROJECT_TOKEN and POSTHOG_HOST to enable tracking.');
 }
 contents.set('analytics-config.js', Buffer.from(`window.TablicaAnalyticsConfig = ${JSON.stringify(analyticsConfig)};\n`));
+require('./site.cjs').addSite(contents, env);
 const hash = createHash('sha256');
 for (const [file, content] of contents) {
   hash.update(file).update('\0').update(String(content.length)).update('\0').update(content);
@@ -40,4 +50,4 @@ for (const [file, content] of contents) {
   mkdirSync(path.dirname(destination), { recursive: true });
   writeFileSync(destination, content);
 }
-process.stdout.write(`Built ${files.length} app files in dist/ (offline version ${version}).\n`);
+process.stdout.write(`Built ${contents.size} app files in dist/ (offline version ${version}).\n`);

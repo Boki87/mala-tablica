@@ -210,6 +210,40 @@
     @media (max-width: 380px) { .tables { grid-template-columns: repeat(5, 1fr); } .session-head { padding: 16px; gap: 8px; } .timer-block { gap: 8px; } .timer { font-size: 1.7rem; } .session-head .btn { padding: 8px 10px; } .live-counts { gap: 12px; } .equation { font-size: 2.6rem; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
     @media print { body { background: #fff; } nav, .setup, footer, .review-toolbar, .review-actions, td:first-child, th:first-child, td:last-child, th:last-child { display: none; } .shell { width: 100%; } .card { border: 0; box-shadow: none; } }
+    /* Resource links */
+    .resource-links { display: flex; flex-wrap: wrap; gap: 12px 22px; flex-basis: 100%; font-size: .9rem; }
+    .resource-links a, .learn-menu a { color: var(--teal); text-underline-offset: 4px; }
+    .learn-menu { position: relative; }
+    .learn-menu summary { cursor: pointer; color: var(--teal); font-weight: 650; padding: 10px 0; }
+    .learn-menu div { position: absolute; z-index: 5; top: 100%; right: 0; padding: 8px; background: white; border: 1px solid var(--line); box-shadow: 0 8px 24px #1738341c; border-radius: 16px; width: min(270px, 84vw); }
+    .learn-menu a { display: block; font-size: .95rem; padding: 11px; border-radius: 9px; text-decoration: none; }
+    .learn-menu a:hover { background: var(--mint); }
+    .session-running :is(.learn-menu,.resource-links,#suggestion,#analytics-notice) { display: none; }
+    #suggestion { background: var(--mint); padding: 18px; margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    #suggestion div { flex: 1 1 220px; }
+    @media(max-width: 1020px) {
+      .topbar-inner { flex-wrap: wrap; gap: 10px; padding: 12px 0; }
+      .topbar-inner nav { order: 4; width: 100%; }
+      .tab { flex: 1; }
+      .learn-menu { margin-left: auto; }
+    }
+    @media(max-width: 600px) {
+      .learn-menu { order: 5; margin: auto; font-size: .92rem; }
+      .learn-menu summary { padding: 6px; }
+      .learn-menu div { right: 50%; transform: translateX(50%); }
+      .tab { white-space: normal; }
+      .brand-tag { display: none; }
+    }
+    @media(max-width: 600px) {
+      #practice-tab { flex: 0 1 auto; }
+      #review-tab { flex: 1 1 auto; }
+    }
+    @media(max-width: 380px) {
+      .brand { gap: 6px; }
+      .brand-name { font-size: 1.05rem; }
+      #parent-access { padding: 8px; }
+    }
+    @media print { .learn-menu, .resource-links, #suggestion { display: none; } }
   </style>
 </head>
 <body>
@@ -217,6 +251,7 @@
     <div class="shell topbar-inner">
       <div class="brand"><div class="brandmark" aria-hidden="true"><span>×</span><span>÷</span><span>=</span><span>?</span></div><div><div class="brand-name">Mala tablica</div><div class="brand-tag">Veliki pomaci, po malo.</div></div></div>
       <nav aria-label="Glavna navigacija"><button class="tab" id="practice-tab" aria-current="page">Vežbanje</button><button class="tab" id="review-tab">Pregled grešaka <span class="count" id="weak-count">0</span></button></nav>
+      <details class="learn-menu"><summary>Učenje i štampanje</summary><div><a href="/tablica-mnozenja">Tablica množenja</a><a href="/tablica-deljenja">Tablica deljenja</a><a href="/materijali-za-stampanje">Materijali za štampanje</a><a href="/tablica-mnozenja-za-stampanje">Tablice za štampanje</a><a href="/zadaci-za-mnozenje">Zadaci za množenje</a><a href="/zadaci-za-deljenje">Zadaci za deljenje</a></div></details>
       <button class="btn" id="parent-access">Roditelj</button>
     </div>
   </header>
@@ -235,6 +270,11 @@
   </dialog>
   <main class="shell">
     <section id="practice-view" aria-label="Vežbanje tablice">
+      <section id="suggestion" class="card" hidden aria-labelledby="suggestion-title">
+        <div><h2 id="suggestion-title"></h2><p class="small" id="suggestion-note"></p></div>
+        <button id="suggestion-start" class="btn primary">Započni vežbu</button>
+        <button id="suggestion-dismiss" class="link-button">Ukloni predlog</button>
+      </section>
       <div class="intro"><div><div class="eyebrow">Množenje i deljenje · tablice 1–10</div><h1>Malo vežbe.<br>Više sigurnosti.</h1><p id="intro-description">Vi čitate zadatak, dete odgovara naglas. Zabeležite kako je prošlo i vežbajte svojim tempom.</p></div><div class="intro-note"><strong>Bez žurbe i pritiska.</strong>Sat je tu da vežba ostane kratka. Slobodno napravite pauzu.</div></div>
       <div class="workspace">
         <aside class="card setup" aria-labelledby="setup-title">
@@ -298,13 +338,13 @@
       </div>
     </section>
   </main>
-  <footer class="shell"><div><details><summary>Kako radi ponavljanje?</summary>
+  <footer class="shell"><div class="resource-links"><a href="/tablica-mnozenja">Tablica množenja</a><a href="/tablica-deljenja">Tablica deljenja</a><a href="/materijali-za-stampanje">Materijali za štampanje</a><a href="/tablica-mnozenja-za-stampanje">Tablice za štampanje</a><a href="/zadaci-za-mnozenje">Zadaci za množenje</a><a href="/zadaci-za-deljenje">Zadaci za deljenje</a></div><div><details><summary>Kako radi ponavljanje?</summary>
     <p>U redovnoj vežbi slabi zadaci dobijaju prednost. Posle greške sledi bar 3 druga pitanja, a posle tačnog odgovora razmak raste. Ako izaberete mali broj zadataka, razmak se prilagođava tom broju.</p>
     <p>Za naredne dane pamti se termin ponavljanja: posle tačnog odgovora za 1, 3, 7, 14, pa 30 dana. Ako vežbate ranije, mogu se pojaviti i ti zadaci. Ciljana vežba koristi samo izabrane zadatke.</p>
     <p>Za množenje se 7 × 8 i 8 × 7 pamte odvojeno. U dečjem režimu pauza, raniji izlazak i roditeljska podešavanja traže PIN samo ako je postavljen. Osvežavanje nastavlja istu dečju sesiju sa istim prvim pokušajem i preostalim vremenom. Svaka ocena i stanje dečje sesije čuvaju se zajedno.</p>
     <p>Prečice u roditeljskom režimu: <kbd>Space</kbd> odgovor, <kbd>1</kbd> tačno, <kbd>2</kbd> pogrešno, <kbd>3</kbd> preskoči, <kbd>P</kbd> pauza. Tačnost ne uključuje preskočene zadatke.</p>
     <p>U dečjem režimu odgovor se unosi numeričkom tastaturom u aplikaciji ili fizičkom tastaturom. <kbd>Enter</kbd> proverava unos ili prelazi na sledeći zadatak kada je nastavak omogućen. Računa se samo prvi pokušaj. Pomoć pre odgovora beleži se posebno; ispravke ne menjaju prvi rezultat. Blagi podsetnik ne daje ocenu niti otkriva rešenje.</p>
-  </details><div class="footer-tools"><button class="link-button" id="export-button">Sačuvaj kopiju rezultata</button><button class="link-button" id="import-button">Učitaj kopiju</button><button class="link-button" id="reset-button">Obriši rezultate</button></div><input type="file" id="import-file" accept="application/json,.json" hidden><p id="data-message" role="status" class="small" style="margin-top:8px"></p></div><div class="privacy"><strong>Vaši rezultati ostaju kod vas.</strong><br>Bez naloga · bez reklama · radi bez interneta<br>Rezultati i PIN čuvaju se samo u ovom pregledaču.<details id="analytics-notice" hidden><summary>Statistika korišćenja</summary><p>PostHog nam pomaže da vidimo koliko se aplikacija koristi. Pamti nasumičan identifikator pregledača i beleži posete, navigaciju i početak ili kraj vežbe. Odgovori, rezultati i PIN se ne šalju. Nema snimanja ekrana.</p></details></div></footer>
+  </details><div class="footer-tools"><button class="link-button" id="export-button">Sačuvaj kopiju rezultata</button><button class="link-button" id="import-button">Učitaj kopiju</button><button class="link-button" id="reset-button">Obriši rezultate</button></div><input type="file" id="import-file" accept="application/json,.json" hidden><p id="data-message" role="status" class="small" style="margin-top:8px"></p></div><div class="privacy"><strong>Vaši rezultati ostaju kod vas.</strong><br>Potpuno besplatno, bez registracije.<br>Vežbanje radi i bez interneta.<br>Rezultati i PIN čuvaju se samo u ovom pregledaču.<details id="analytics-notice" hidden><summary>Statistika korišćenja za roditelje</summary><p>Ako dozvolite, PostHog čuva nasumičan identifikator u pregledaču i beleži posete, otvaranje pregleda, klikove za preuzimanje i vežbanje, kao i početak i kraj vežbe. To nam pomaže da razumemo koji se materijali koriste. Ne šaljemo odgovore, ocene ni PIN. Nema snimanja ekrana.</p><p>Izbor je dobrovoljan i možete ga promeniti ovde. Bez dozvole sve funkcije rade.</p><button class="btn" id="allow-stats">Dozvoli statistiku</button> <button class="btn" id="deny-stats">Odbij</button><p role="status" id="stats-state"></p></details></div></footer>
   <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="actions"><button class="btn" id="dialog-cancel">Otkaži</button><button class="btn danger" id="dialog-confirm">Potvrdi</button></div></dialog>
   <dialog id="pin-dialog" aria-labelledby="pin-title" aria-describedby="pin-description"><form id="pin-form" novalidate><h2 id="pin-title">Roditeljski PIN</h2><p id="pin-description"></p><label class="pin-field" id="current-pin-field">PIN<input id="current-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label><div id="new-pin-fields"><label class="pin-field">Novi PIN (4–6 cifara)<input id="new-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label><label class="pin-field">Ponovite novi PIN<input id="confirm-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label></div><p id="pin-error" class="selection-error" role="alert"></p><div class="actions"><button class="btn" type="button" id="pin-cancel">Otkaži</button><button class="btn primary" type="submit" id="pin-submit">Otključaj</button></div></form></dialog>
   <noscript><p class="shell storage-notice">Za ovu aplikaciju je potrebno da omogućite JavaScript u pregledaču.</p></noscript>
@@ -330,6 +370,20 @@
       function makePool(settings) {
         const prefixes = settings.operation === 'mixed' ? ['m', 'd'] : [settings.operation === 'multiply' ? 'm' : 'd'];
         return prefixes.flatMap(prefix => settings.tables.flatMap(table => settings.tables.map(factor => `${prefix}:${table}:${factor}`)));
+      }
+      // A lesson is a one-off pool. The regular selector still limits both operands.
+      function lessonFromSearch(search) {
+        const params = new URLSearchParams(search);
+        const operation = new Map([['mnozenje', 'multiply'], ['deljenje', 'divide'], ['mesano', 'mixed']]).get(params.get('vezba'));
+        if (!operation || ['vezba', 'broj', 'minuta'].some(key => params.getAll(key).length > 1)) return null;
+        if (params.has('minuta') && params.get('minuta') !== '5') return null;
+        if (params.has('broj') && (operation === 'mixed' || !/^(10|[1-9])$/.test(params.get('broj')))) return null;
+        const number = Number(params.get('broj'));
+        const pool = makePool({ operation, tables: DEFAULT_SETTINGS.tables }).filter(id => {
+          const problem = problemFromId(id);
+          return !number || problem.table === number || (operation === 'multiply' && problem.factor === number);
+        });
+        return { operation, pool, number, minutes: Number(params.get('minuta')) };
       }
       function isWeak(record) {
         return Boolean(record && (record.wrong > 0 || record.skipped > 0 || record.helped > 0) && record.streak < 3);
@@ -514,7 +568,7 @@
         if (!reminder || !Number.isInteger(reminder.count) || reminder.count < 0 || reminder.count > 2 || !Number.isFinite(reminder.progressRemaining) || reminder.progressRemaining < 0 || reminder.progressRemaining > durationMs) throw new Error('Sačuvani podsetnik nije ispravan.');
         return { version: 1, mode: 'child', targeted: Boolean(value.targeted), pool: [...value.pool], currentId: value.currentId, history: value.history.map(entry => ({ id: entry.id, outcome: entry.outcome })), questionNumber: value.history.length + (question.firstOutcome ? 0 : 1), childQuestion: { attempts: question.attempts, firstOutcome: question.firstOutcome, helpLevel: question.helpLevel, solved: question.solved }, durationMs, deadline: value.deadline, remainingMs: value.remainingMs, paused: value.paused, answerText: value.answerText, replaceAnswer: Boolean(value.replaceAnswer), retryAfterHelp: Boolean(value.retryAfterHelp && !question.solved && question.helpLevel >= 2), reminder: { count: reminder.count, progressRemaining: reminder.progressRemaining, visible: Boolean(reminder.visible) } };
       }
-      globalThis.TablicaCore = Object.freeze({ DAY, SESSION_MS, DEFAULT_SETTINGS, problemFromId, makePool, isWeak, gradeRecord, nextProblem, validRecord, normalizeData, sessionCounts, remainingTime, createChildQuestion, submitChildAnswer, requestChildHelp, canAdvanceChild, childHint, editDigits, shouldNudge, validPin, normalizePinCredential, createPinCredential, verifyPin, failedPinAttempt, normalizeChildSession });
+      globalThis.TablicaCore = Object.freeze({ DAY, SESSION_MS, DEFAULT_SETTINGS, problemFromId, makePool, lessonFromSearch, isWeak, gradeRecord, nextProblem, validRecord, normalizeData, sessionCounts, remainingTime, createChildQuestion, submitChildAnswer, requestChildHelp, canAdvanceChild, childHint, editDigits, shouldNudge, validPin, normalizePinCredential, createPinCredential, verifyPin, failedPinAttempt, normalizeChildSession });
     })();
   </script>
   <script id="tablica-text">
@@ -526,7 +580,7 @@
       const cyrillic = 'абцчћдђефгхијклмнопрсштувзж';
       const letters = Object.fromEntries([...latin].flatMap((letter, index) => [[letter, cyrillic[index]], [letter.toUpperCase(), cyrillic[index].toUpperCase()]]));
       const digraphs = { nj: 'њ', Nj: 'Њ', NJ: 'Њ', lj: 'љ', Lj: 'Љ', LJ: 'Љ', dž: 'џ', Dž: 'Џ', DŽ: 'Џ' };
-      const protectedText = /(https?:\/\/[^\s<>]+|\b(?:PostHog|JavaScript|Android|Chrome|Safari|iPhone|iPad|PIN|PWA|JSON|HTTPS|HTTP|HTML|CSS|JS|URL)\b)/g;
+      const protectedText = /(https?:\/\/[^\s<>]+|\b(?:PostHog|JavaScript|Android|Chrome|Safari|iPhone|iPad|PIN|PWA|JSON|HTTPS|HTTP|PDF|QR|A4|HTML|CSS|JS|URL)\b)/g;
       function toCyrillic(text) {
         return String(text).split(protectedText).map((part, index) => index % 2 ? part : part.replace(/dž|Dž|DŽ|nj|Nj|NJ|lj|Lj|LJ|[a-zčćđšž]/gi, letter => digraphs[letter] || letters[letter] || letter)).join('');
       }
@@ -587,6 +641,10 @@
         observer.disconnect();
         document.documentElement.lang = script === 'cyrl' ? 'sr-Cyrl' : 'sr-Latn';
         updateTree(document.documentElement);
+        document.querySelectorAll('meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[property="og:image:alt"]').forEach(tag => {
+          if (!originals.has(tag)) originals.set(tag, tag.content);
+          tag.content = render(originals.get(tag));
+        });
         observe();
       };
       Object.freeze(api);
@@ -604,6 +662,14 @@
       let data;
       let session = null;
       let summary = null;
+      let lesson = Core.lessonFromSearch(location.search);
+      function resourceAvailability() {
+        const unavailable = location.protocol === 'file:' || navigator.onLine === false;
+        document.querySelectorAll('.learn-menu, .resource-links').forEach(el => { el.hidden = unavailable; });
+      }
+      resourceAvailability();
+      window.addEventListener('online', resourceAvailability);
+      window.addEventListener('offline', resourceAvailability);
       let interval = null;
       let answerVisible = false;
       let selected = new Set();
@@ -824,6 +890,13 @@
       function renderSettingsState() {
         const childMode = data.settings.mode === 'child';
         const locked = settingsLocked();
+        if (lesson && !session) {
+          byId('suggestion').hidden = false;
+          const operation = { multiply: 'Množenje', divide: 'Deljenje', mixed: 'Množenje i deljenje' }[lesson.operation];
+          byId('suggestion-title').textContent = lesson.number ? `${operation} brojem ${lesson.number}` : operation;
+          byId('suggestion-note').textContent = `${childMode ? 'Dečji' : 'Roditeljski'} režim · ${durationLabel(lesson.minutes || data.settings.durationMinutes)} · brojevi od 1 do 10. Sačuvana podešavanja ostaju ista.`;
+          byId('suggestion-start').disabled = securityCorrupt;
+        }
         const count = Core.makePool(data.settings).length;
         byId('selection-info').textContent = count ? `${taskCountLabel(count)} · ${durationLabel(data.settings.durationMinutes)}` : 'Izaberite bar jednu tablicu';
         byId('selection-error').hidden = count > 0;
@@ -843,6 +916,8 @@
         byId('ready-foot').textContent = childMode ? 'Računa se prvi pokušaj. Pomoć je uvek dostupna.' : 'Nema upisivanja odgovora. Samo razgovor i malo vežbe.';
         byId('practice-tip-text').textContent = childMode ? 'Pokušaj samostalno. Ako je zadatak težak, zatraži pomoć. Ispravka služi za vežbu; u rezultatu ostaje prvi pokušaj.' : 'Recite tačan odgovor i nastavite. Zadatak će se vratiti posle nekoliko drugih — da dete pokuša ponovo, iz sećanja.';
         setDataActionsDisabled(Boolean(session) || locked);
+        byId('allow-stats').disabled = Boolean(session) || locked;
+        byId('allow-stats').title = locked ? 'Otključajte roditeljska podešavanja.' : '';
         globalThis.TablicaText.apply(data.settings.script);
       }
       function showView(view) {
@@ -859,23 +934,29 @@
         else { byId('review-tab').setAttribute('aria-current', 'page'); renderReview(); }
         byId('review-paused').hidden = !session;
       }
-      function startSession(ids) {
+      function startSession(ids, minutes = data.settings.durationMinutes) {
         if (session) return;
         if (securityCorrupt) return;
         if (data.settings.mode === 'child' && !storageAvailable) { showStorageNotice('Za čuvanje dečje vežbe potrebno je lokalno čuvanje. Omogućite ga u pregledaču pre početka.'); return; }
-        if (data.settings.mode === 'parent' && settingsLocked()) { requireParent(() => { enterParent(); startSession(ids); }); return; }
+        if (data.settings.mode === 'parent' && settingsLocked()) { requireParent(() => { enterParent(); startSession(ids, minutes); }); return; }
         const pool = ids ? [...new Set(ids)].filter(id => Core.problemFromId(id)) : Core.makePool(data.settings);
         if (!pool.length) { byId('selection-error').hidden = false; return; }
         const now = Date.now();
-        const durationMs = data.settings.durationMinutes * 60000;
+        const durationMs = minutes * 60000;
         session = { version: 1, pool, targeted: Boolean(ids), mode: data.settings.mode, history: [], questionNumber: 1, childQuestion: Core.createChildQuestion(), currentId: Core.nextProblem(pool, data.records, [], now), durationMs, deadline: now + durationMs, remainingMs: durationMs, paused: false, answerText: '', replaceAnswer: false, reminder: { count: 0, progressRemaining: durationMs, visible: false } };
+        dismissLesson();
         mountSession();
         trackPractice('practice_started', session);
       }
       function trackPractice(event, practice, completion) {
         if (!practice) return;
         try {
-          globalThis.TablicaAnalytics?.capture(event, { learner_mode: practice.mode, operation: data.settings.operation, duration_minutes: practice.durationMs / 60000, targeted: practice.targeted, completion });
+          const operations = new Set(practice.pool.map(id => id[0]));
+          const operation = operations.size > 1 ? 'mixed' : operations.has('m') ? 'multiply' : 'divide';
+          globalThis.TablicaAnalytics?.capture(event, {
+            learner_mode: practice.mode, operation, duration_minutes: practice.durationMs / 60000,
+            targeted: practice.targeted, completion
+          });
         } catch { /* Analytics must never interrupt a practice session. */ }
       }
       function mountSession() {
@@ -1204,6 +1285,21 @@
         button.addEventListener('click', () => editChildAnswer(key));
         byId('child-keypad').append(button);
       }
+      function dismissLesson() {
+        if (!lesson) return;
+        lesson = null;
+        byId('suggestion').hidden = true;
+        try { history.replaceState(null, '', location.pathname); } catch { /* Local files may restrict history. */ }
+      }
+      byId('suggestion-dismiss').onclick = dismissLesson;
+      byId('suggestion-start').onclick = () => requireParent(() => {
+        if (lesson && !session) startSession(lesson.pool, lesson.minutes || data.settings.durationMinutes);
+      }, 'Unesite roditeljski PIN za vežbu iz materijala.');
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const menu = document.querySelector('.learn-menu[open]');
+        if (menu) { menu.open = false; menu.querySelector('summary').focus(); }
+      });
       byId('parent-access').onclick = parentAccess;
       byId('manage-pin').onclick = () => openPin(security.credential ? 'change' : 'setup', () => { parentUnlocked = true; syncSettings(); });
       byId('pin-form').onsubmit = submitPin;
@@ -1297,6 +1393,12 @@
         renderSettingsState();
         showStorageNotice('Podaci su promenjeni u drugom prozoru. Vežba je pauzirana i podešavanja su zaključana. Osvežite stranicu da učitate važeće podatke.');
       });
+      if (savedChildSession) dismissLesson();
+      try {
+        const preferred = sessionStorage.getItem('mala-tablica.reader');
+        if (!settingsLocked() && !savedChildSession && ['latn','cyrl'].includes(preferred)) data.settings.script = preferred;
+        sessionStorage.removeItem('mala-tablica.reader');
+      } catch { /* Storage is optional for reading. */ }
       syncSettings(); updateWeakCount();
       if (savedChildSession && !securityCorrupt) {
         session = savedChildSession;

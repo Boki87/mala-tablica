@@ -1,0 +1,5 @@
+reportlab==5.1.3
+pillow==13.0.0
+# Offline quality checks only
+pypdf==7.4.0
+zxing-cpp==3.2.2

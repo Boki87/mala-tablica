@@ -9,7 +9,7 @@ test('deployment contains only public app files and cache version follows app ch
   const root = path.join(__dirname, '..');
   const temporary = mkdtempSync(path.join(os.tmpdir(), 'mala-tablica-build-'));
   context.after(() => rmSync(temporary, { recursive: true, force: true }));
-  for (const file of ['index.html', 'pwa.js', 'analytics.js', 'analytics-config.js', 'sw.js', 'manifest.webmanifest', 'icons', 'scripts']) {
+  for (const file of ['index.html', 'pwa.js', 'analytics.js', 'analytics-config.js', 'sw.js', 'manifest.webmanifest', 'icons', 'scripts', 'learn.css', 'learn.js', 'printables']) {
     cpSync(path.join(root, file), path.join(temporary, file), { recursive: true });
   }
   writeFileSync(path.join(temporary, '.env'), 'PRIVATE=not-public');
@@ -25,7 +25,10 @@ test('deployment contains only public app files and cache version follows app ch
     return readFileSync(path.join(temporary, 'dist', 'sw.js'), 'utf8');
   };
   const firstWorker = build();
-  assert.deepEqual(readdirSync(path.join(temporary, 'dist')).sort(), ['analytics-config.js', 'analytics.js', 'icons', 'index.html', 'manifest.webmanifest', 'pwa.js', 'sw.js']);
+  assert.deepEqual(readdirSync(path.join(temporary, 'dist')).sort(), ['analytics-config.js', 'analytics.js', 'icons', 'index.html', 'manifest.webmanifest', 'pwa.js', 'sw.js',
+    'learn.js', 'learn.css', 'text.js', 'printables', 'robots.txt', 'sitemap.xml',
+    'tablica-mnozenja.html', 'tablica-deljenja.html', 'tablica-mnozenja-za-stampanje.html',
+    'zadaci-za-mnozenje.html', 'zadaci-za-deljenje.html', 'materijali-za-stampanje.html'].sort());
   assert.match(readFileSync(path.join(temporary, 'dist', 'analytics-config.js'), 'utf8'), /phc_test_project/);
   assert.doesNotMatch(readFileSync(path.join(temporary, 'dist', 'analytics-config.js'), 'utf8'), /PRIVATE|not-public/);
   assert.match(firstWorker, /const CACHE_NAME = `\$\{CACHE_PREFIX\}[0-9a-f]{20}`;/);
@@ -37,7 +40,7 @@ test('deployment contains only public app files and cache version follows app ch
   assert.match(readFileSync(path.join(temporary, 'dist', 'analytics-config.js'), 'utf8'), /= null;/);
   assert.notEqual(noAnalyticsWorker, firstWorker);
   const source = readFileSync(path.join(temporary, 'index.html'), 'utf8');
-  writeFileSync(path.join(temporary, 'index.html'), source.replace('Mala tablica —', 'Mala tablica nova —'));
+  writeFileSync(path.join(temporary, 'index.html'), source.replace('Malo vežbe.', 'Malo vežbe!'));
   assert.notEqual(build(), firstWorker);
   assert.equal(readFileSync(path.join(temporary, 'sw.js'), 'utf8'), readFileSync(path.join(root, 'sw.js'), 'utf8'));
 });
